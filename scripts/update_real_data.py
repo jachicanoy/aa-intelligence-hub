@@ -592,8 +592,51 @@ def fetch_all_glofas_and_rain(stations):
     return results
 
 
+def _load_existing_gdacs_map():
+    """Map GDACS IDs (e.g. DR-1027450, FL-1103798, EQ-1577962) to existing Events/*.json records."""
+    mapping = {}
+    ev_dir = BASE_DIR / "Events"
+    if not ev_dir.exists():
+        return mapping
+    pat = re.compile(r"\b(FL|DR|EQ|TC|VO|WF)-(\d+)\b", re.I)
+    for fp in ev_dir.glob("*.json"):
+        try:
+            obj = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        blob = " ".join(str(obj.get(k) or "") for k in ("PRIMARY_SOURCE", "PRIMARY_SOURCE_URL", "GDACS_URL", "NOTES_EN"))
+        for m in pat.finditer(blob):
+            gid = f"{m.group(1).upper()}-{m.group(2)}"
+            mapping[gid] = {
+                "event_id": obj.get("EVENT_ID"),
+                "status": obj.get("EVENT_STATUS"),
+                "end_date": obj.get("EVENT_END_DATE"),
+            }
+        # Also detect eventid=<num>&...&eventtype=<type> in URLs
+        m_id = re.search(r"eventid=(\d+)", blob, re.I)
+        m_tp = re.search(r"eventtype=([A-Z]{2})", blob, re.I)
+        if m_id and m_tp:
+            gid = f"{m_tp.group(1).upper()}-{m_id.group(1)}"
+            mapping[gid] = {
+                "event_id": obj.get("EVENT_ID"),
+                "status": obj.get("EVENT_STATUS"),
+                "end_date": obj.get("EVENT_END_DATE"),
+            }
+    return mapping
+
+
 def fetch_gdacs_ethiopia():
-    url = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL,DR,EQ&country=Ethiopia&alertlevel=Green;Orange;Red"
+    """
+    Fetch Ethiopia GDACS candidates inspecting official GDACS status & date fields
+    (iscurrent, fromdate, todate, datemodified, severitydata, glide).
+    Filters out expired historical events (>14 days past todate with iscurrent=false)
+    and cross-checks against existing Events/*.json to avoid resurfacing closed events.
+    """
+    from_cut = (NOW_UTC - datetime.timedelta(days=180)).strftime("%Y-%m-%d")
+    url = (
+        "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
+        f"?eventlist=FL,DR,EQ&country=Ethiopia&alertlevel=Green;Orange;Red&fromDate={from_cut}"
+    )
     gdacs = None
     for attempt in range(2):
         try:
@@ -606,33 +649,82 @@ def fetch_gdacs_ethiopia():
     if gdacs is None:
         print("GDACS unavailable right now; preserving existing GDACS_Candidates/candidates.json")
         return []
+
+    existing_map = _load_existing_gdacs_map()
+    cutoff_recent = (NOW_UTC - datetime.timedelta(days=14)).date()
     cands = []
-    for f in (gdacs.get("features") or [])[:20]:
+    skipped_expired = 0
+
+    for f in (gdacs.get("features") or [])[:30]:
         p = f.get("properties") or {}
         g = f.get("geometry") or {}
         coords = g.get("coordinates") if g.get("type") == "Point" else None
-        evtype = p.get("eventtype")
-        haz = {"FL": "FLOOD", "DR": "DROUGHT", "EQ": "EARTHQUAKE"}.get(evtype, str(evtype))
+        evtype = str(p.get("eventtype") or "").upper()
+        evid = p.get("eventid")
+        gid = f"{evtype}-{evid}"
+        haz = {"FL": "FLOOD", "DR": "DROUGHT", "EQ": "EARTHQUAKE"}.get(evtype, evtype)
+
+        is_current = str(p.get("iscurrent", "")).strip().lower() == "true"
+        from_s = str(p.get("fromdate") or "")
+        to_s = str(p.get("todate") or "")
+        mod_s = str(p.get("datemodified") or "")
+
+        # Parse effective end date to drop expired non-current alerts (>14 days old)
+        to_dt = None
+        for ds in (to_s, from_s):
+            if len(ds) >= 10:
+                try:
+                    to_dt = datetime.date.fromisoformat(ds[:10])
+                    break
+                except ValueError:
+                    pass
+        if not is_current and (to_dt is None or to_dt < cutoff_recent):
+            skipped_expired += 1
+            continue
+
+        matched = existing_map.get(gid)
+        if matched and matched.get("status") == "ENDED" and not is_current:
+            skipped_expired += 1
+            continue
+
+        match_type = "POSSIBLE_UPDATE" if matched else "POSSIBLE_NEW_EVENT"
+        lat = round(coords[1], 4) if coords else None
+        lon = round(coords[0], 4) if coords else None
+        in_eth_bbox = (lat is not None and lon is not None and 3.2 <= lat <= 15.0 and 32.8 <= lon <= 48.2)
+
+        sev = p.get("severitydata") or {}
+        sev_text = sev.get("severitytext") if isinstance(sev, dict) else ""
+
         cands.append({
-            "gdacs_id": f"{evtype}-{p.get('eventid')}",
+            "gdacs_id": gid,
             "event_name": p.get("name") or p.get("htmldescription") or f"GDACS {haz}",
             "hazard_type_guess": haz,
             "country": "Ethiopia",
             "iso3": "ETH",
             "alert_level": p.get("alertlevel") or "Green",
-            "gdacs_fromdate": p.get("fromdate") or "",
-            "gdacs_todate": p.get("todate") or "",
+            "episode_alert_level": p.get("episodealertlevel") or p.get("alertlevel") or "Green",
+            "is_current": is_current,
+            "gdacs_fromdate": from_s,
+            "gdacs_todate": to_s,
+            "gdacs_datemodified": mod_s,
+            "glide": p.get("glide") or "",
+            "severity_text": sev_text or "",
             "region_reported": p.get("country") or "Ethiopia",
-            "coordinates": {"lat": round(coords[1], 4), "lon": round(coords[0], 4)} if coords else None,
-            "match_type": "POSSIBLE_NEW_EVENT",
+            "coordinates": {"lat": lat, "lon": lon} if (lat is not None and lon is not None) else None,
+            "in_ethiopia_bbox": in_eth_bbox,
+            "match_type": match_type,
+            "matched_event_id": matched.get("event_id") if matched else None,
             "source_url": (p.get("url") or {}).get("report") or "https://www.gdacs.org/"
         })
+
     (GDACS_DIR / "candidates.json").write_text(json.dumps({
         "generated_utc": NOW_STR,
+        "filter_rule": "is_current == true OR gdacs_todate within last 14 days (excludes expired historical alerts & already-ended matched events)",
+        "skipped_expired_count": skipped_expired,
         "count": len(cands),
         "candidates": cands
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"GDACS saved: {len(cands)} real Ethiopia candidates")
+    print(f"GDACS saved: {len(cands)} active/recent candidates (filtered out {skipped_expired} expired/closed)")
     return cands
 
 

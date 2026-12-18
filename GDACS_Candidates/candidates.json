@@ -1,6 +1,8 @@
 {
-  "generated_utc": "2026-12-18 16:53 UTC",
-  "count": 10,
+  "generated_utc": "2026-12-18 17:10 UTC",
+  "filter_rule": "is_current == true OR gdacs_todate within last 14 days (excludes expired historical alerts & already-ended matched events)",
+  "skipped_expired_count": 5,
+  "count": 1,
   "candidates": [
     {
       "gdacs_id": "DR-1027450",
@@ -9,168 +11,22 @@
       "country": "Ethiopia",
       "iso3": "ETH",
       "alert_level": "Orange",
+      "episode_alert_level": "Orange",
+      "is_current": false,
       "gdacs_fromdate": "2026-05-21T00:00:00",
       "gdacs_todate": "2026-12-16T00:00:00",
+      "gdacs_datemodified": "2026-12-18T05:55:09",
+      "glide": "DR-2026-000117-ETH",
+      "severity_text": "Medium impact for agricultural drought in 1394167 km2",
       "region_reported": "Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
       "coordinates": {
         "lat": 8.791,
         "lon": 30.392
       },
-      "match_type": "POSSIBLE_NEW_EVENT",
+      "in_ethiopia_bbox": false,
+      "match_type": "POSSIBLE_UPDATE",
+      "matched_event_id": "ETH-20261208-001",
       "source_url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=16&eventtype=DR"
-    },
-    {
-      "gdacs_id": "EQ-1577962",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-11-17T22:52:05",
-      "gdacs_todate": "2026-11-17T22:52:05",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 8.868,
-        "lon": 40.0032
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1577962&episodeid=1747399&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1574362",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-10-28T13:31:54",
-      "gdacs_todate": "2026-10-28T13:31:54",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 8.9241,
-        "lon": 40.0638
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1574362&episodeid=1743267&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1569664",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-10-05T19:47:55",
-      "gdacs_todate": "2026-10-05T19:47:55",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 8.9608,
-        "lon": 40.0091
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1569664&episodeid=1737905&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1566510",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-09-16T12:33:23",
-      "gdacs_todate": "2026-09-16T12:33:23",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 9.0247,
-        "lon": 40.13
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1566510&episodeid=1734328&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1557113",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-08-09T17:11:42",
-      "gdacs_todate": "2026-08-09T17:11:42",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 8.8103,
-        "lon": 40.0706
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1557113&episodeid=1724065&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1540610",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-05-14T00:14:01",
-      "gdacs_todate": "2026-05-14T00:14:01",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 5.0578,
-        "lon": 36.842
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1540610&episodeid=1705709&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "FL-1103798",
-      "event_name": "Flood in Ethiopia",
-      "hazard_type_guess": "FLOOD",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Orange",
-      "gdacs_fromdate": "2026-03-09T01:00:00",
-      "gdacs_todate": "2026-03-11T01:00:00",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 6.1701,
-        "lon": 37.2621
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1103798&episodeid=1&eventtype=FL"
-    },
-    {
-      "gdacs_id": "EQ-1524756",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-02-15T19:39:18",
-      "gdacs_todate": "2026-02-15T19:39:18",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 9.1031,
-        "lon": 39.8944
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1524756&episodeid=1688177&eventtype=EQ"
-    },
-    {
-      "gdacs_id": "EQ-1518066",
-      "event_name": "Earthquake in Ethiopia",
-      "hazard_type_guess": "EARTHQUAKE",
-      "country": "Ethiopia",
-      "iso3": "ETH",
-      "alert_level": "Green",
-      "gdacs_fromdate": "2026-01-04T20:05:36",
-      "gdacs_todate": "2026-01-04T20:05:36",
-      "region_reported": "Ethiopia",
-      "coordinates": {
-        "lat": 13.815,
-        "lon": 39.9253
-      },
-      "match_type": "POSSIBLE_NEW_EVENT",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1518066&episodeid=1680615&eventtype=EQ"
     }
   ]
 }

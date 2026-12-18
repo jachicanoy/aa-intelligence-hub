@@ -1780,8 +1780,16 @@ var GDACS_BEACON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 function renderGdacsLayer(){
   if (!gdacsLayer) return;
   gdacsLayer.clearLayers();
+  var nowMs = Date.now(), maxAgeMs = 14 * 86400 * 1000;
   (GDACS_CANDIDATES || []).forEach(function(c){
     if (!c.coordinates || typeof c.coordinates.lat !== 'number') return;
+    if (c.in_ethiopia_bbox === false) return;
+    // Only display current GDACS alerts or ones ending within the last 14 days
+    var toStr = String(c.gdacs_todate || c.gdacs_fromdate || '').slice(0, 10);
+    if (c.is_current === false && toStr) {
+      var age = nowMs - new Date(toStr + 'T00:00:00Z').getTime();
+      if (!isNaN(age) && age > maxAgeMs) return;
+    }
     var icon = L.divIcon({
       className: '',
       html: '<div class="gdacs-beacon-icon">' + GDACS_BEACON_SVG + '</div>',
@@ -1789,8 +1797,11 @@ function renderGdacsLayer(){
       iconAnchor: [11, 11],
       popupAnchor: [0, -12]
     });
+    var fromStr = String(c.gdacs_fromdate || '').slice(0, 10);
+    var dateLine = fromStr ? (esc(t('eventDateLbl')) + ': ' + esc(fromStr) + (toStr && toStr !== fromStr ? ' → ' + esc(toStr) : '') + '<br>') : '';
+    var statusLine = 'GDACS: <b>' + esc(c.alert_level || '') + '</b> · ' + (c.is_current ? 'ACTIVE' : 'RECENT (ended)') + (c.matched_event_id ? ' · ' + esc(c.matched_event_id) : '') + '<br>';
     var m = L.marker([c.coordinates.lat, c.coordinates.lon], { icon: icon });
-    m.bindPopup('<div style="font-size:12.5px;line-height:1.45;max-width:250px"><b style="color:#5b21b6">' + esc(t('gdacsUnverified')) + '</b><br><b>' + esc(c.event_name || c.hazard_type_guess) + '</b><br>' + (c.gdacs_fromdate ? esc(t('eventDateLbl')) + ': ' + esc(String(c.gdacs_fromdate).slice(0,10)) + '<br>' : '') + '<i>' + esc(t('gdacsMatch_' + (c.match_type || 'POSSIBLE_NEW_EVENT'))) + '</i><br>' + (c.source_url ? '<a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">GDACS ↗</a>' : '') + '</div>');
+    m.bindPopup('<div style="font-size:12.5px;line-height:1.45;max-width:265px"><b style="color:#5b21b6">' + esc(t('gdacsUnverified')) + '</b><br><b>' + esc(c.event_name || c.hazard_type_guess) + '</b><br>' + statusLine + dateLine + '<i>' + esc(t('gdacsMatch_' + (c.match_type || 'POSSIBLE_NEW_EVENT'))) + '</i><br>' + (c.source_url ? '<a href="' + esc(c.source_url) + '" target="_blank" rel="noopener">GDACS ↗</a>' : '') + '</div>');
     gdacsLayer.addLayer(m);
   });
 }

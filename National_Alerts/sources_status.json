@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-18 16:53 UTC",
+  "checked_utc": "2026-12-18 17:10 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -17,7 +17,7 @@
       "name": "Ethiopian DRM Commission (EDRMC)",
       "category": "National DRM",
       "url": "https://drmfss.gov.et/",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "<urlopen error [Errno -2] Name or service not known>"
@@ -27,7 +27,7 @@
       "name": "Ministry of Water and Energy (MoWE)",
       "category": "National Hydrology",
       "url": "https://www.mowe.gov.et/",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "<urlopen error [Errno -5] No address associated with hostname>"
@@ -37,7 +37,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "HTTP Error 403: Forbidden"
@@ -47,7 +47,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -83,7 +83,7 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -119,7 +119,7 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-18 16:53 UTC",
+      "checked_utc": "2026-12-18 17:10 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200
