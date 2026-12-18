@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18 17:10 UTC",
+  "generated_utc": "2026-12-18 17:47 UTC",
   "filter_rule": "is_current == true OR gdacs_todate within last 14 days (excludes expired historical alerts & already-ended matched events)",
   "skipped_expired_count": 5,
   "count": 1,

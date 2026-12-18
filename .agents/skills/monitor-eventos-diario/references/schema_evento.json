@@ -1,18 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Evento (Events/<ID>.json) — 50 claves en orden fijo",
+  "title": "Evento Etiopía (Events/<ID>.json) — 49 claves en orden fijo",
   "x-key-order": [
     "EVENT_ID",
     "FIRST_DETECTED_DATE",
     "LAST_UPDATED_DATE",
     "UPDATE_COUNT",
     "COUNTRY",
-    "TERRITORY",
-    "ADMINISTRATIVE_LEVEL_1",
-    "ADMINISTRATIVE_LEVEL_2",
-    "MUNICIPALITY",
-    "LOCALITY",
-    "AMAZON_BASIN_STATUS",
+    "REGION",
+    "ZONE",
+    "WOREDA",
+    "KEBELE_OR_LOCALITY",
     "HAZARD_TYPE",
     "HAZARD_SUBTYPE",
     "EVENT_STATUS",
@@ -23,17 +21,19 @@
     "LONGITUDE",
     "COORDINATE_ACCURACY",
     "GEOGRAPHIC_CONFIDENCE",
-    "EVENT_TITLE_ES",
-    "EVENT_TITLE_PT",
     "EVENT_TITLE_EN",
-    "EVENT_DESCRIPTION_ES",
-    "EVENT_DESCRIPTION_PT",
+    "EVENT_TITLE_ES",
     "EVENT_DESCRIPTION_EN",
+    "EVENT_DESCRIPTION_ES",
     "DEATHS",
     "INJURIES",
+    "MISSING",
     "AFFECTED_POPULATION",
+    "AFFECTED_HOUSEHOLDS",
     "DISPLACED_POPULATION",
     "EVACUATED_POPULATION",
+    "IMPACT_AS_OF_DATE",
+    "INFRASTRUCTURE_IMPACT",
     "AGRICULTURAL_IMPACT",
     "LIVESTOCK_IMPACT",
     "FOREST_IMPACT",
@@ -48,443 +48,75 @@
     "SECONDARY_SOURCE",
     "SECONDARY_SOURCE_URL",
     "GDACS_URL",
+    "RELIEFWEB_URL",
     "OTHER_SOURCE_URLS",
-    "NOTES_ES",
-    "NOTES_PT",
-    "NOTES_EN"
+    "NOTES"
   ],
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "EVENT_ID",
-    "FIRST_DETECTED_DATE",
-    "LAST_UPDATED_DATE",
-    "UPDATE_COUNT",
-    "COUNTRY",
-    "TERRITORY",
-    "ADMINISTRATIVE_LEVEL_1",
-    "ADMINISTRATIVE_LEVEL_2",
-    "MUNICIPALITY",
-    "LOCALITY",
-    "AMAZON_BASIN_STATUS",
-    "HAZARD_TYPE",
-    "HAZARD_SUBTYPE",
-    "EVENT_STATUS",
-    "EVENT_DATE",
-    "EVENT_START_DATE",
-    "EVENT_END_DATE",
-    "LATITUDE",
-    "LONGITUDE",
-    "COORDINATE_ACCURACY",
-    "GEOGRAPHIC_CONFIDENCE",
-    "EVENT_TITLE_ES",
-    "EVENT_TITLE_PT",
-    "EVENT_TITLE_EN",
-    "EVENT_DESCRIPTION_ES",
-    "EVENT_DESCRIPTION_PT",
-    "EVENT_DESCRIPTION_EN",
-    "DEATHS",
-    "INJURIES",
-    "AFFECTED_POPULATION",
-    "DISPLACED_POPULATION",
-    "EVACUATED_POPULATION",
-    "AGRICULTURAL_IMPACT",
-    "LIVESTOCK_IMPACT",
-    "FOREST_IMPACT",
-    "WATER_IMPACT",
-    "FOOD_SECURITY_IMPACT",
-    "ALERT_PRIORITY",
-    "AA_RELEVANCE",
-    "VERIFICATION_STATUS",
-    "CONFIDENCE",
-    "PRIMARY_SOURCE",
-    "PRIMARY_SOURCE_URL",
-    "SECONDARY_SOURCE",
-    "SECONDARY_SOURCE_URL",
-    "GDACS_URL",
-    "OTHER_SOURCE_URLS",
-    "NOTES_ES",
-    "NOTES_PT",
-    "NOTES_EN"
-  ],
   "properties": {
-    "EVENT_ID": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "FIRST_DETECTED_DATE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "LAST_UPDATED_DATE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "UPDATE_COUNT": {
-      "type": [
-        "integer",
-        "string"
-      ],
-      "pattern": "^\\d+$"
-    },
-    "COUNTRY": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "TERRITORY": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "ADMINISTRATIVE_LEVEL_1": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "ADMINISTRATIVE_LEVEL_2": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "MUNICIPALITY": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "LOCALITY": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "AMAZON_BASIN_STATUS": {
-      "enum": [
-        "INSIDE",
-        "PARTIALLY_INSIDE",
-        "OUTSIDE",
-        "UNCERTAIN"
-      ]
-    },
-    "HAZARD_TYPE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "HAZARD_SUBTYPE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
+    "EVENT_ID": { "type": "string", "pattern": "^ETH-\\d{8}-\\d{3}$" },
+    "FIRST_DETECTED_DATE": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "LAST_UPDATED_DATE": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "UPDATE_COUNT": { "type": ["integer", "string"], "pattern": "^\\d+$" },
+    "COUNTRY": { "enum": ["Ethiopia"] },
+    "REGION": { "type": ["string", "null"] },
+    "ZONE": { "type": ["string", "null"] },
+    "WOREDA": { "type": ["string", "null"] },
+    "KEBELE_OR_LOCALITY": { "type": ["string", "null"] },
+    "HAZARD_TYPE": { "type": ["string", "null"] },
+    "HAZARD_SUBTYPE": { "type": ["string", "null"] },
     "EVENT_STATUS": {
-      "enum": [
-        "FORECAST",
-        "WARNING",
-        "OBSERVED",
-        "CONFIRMED",
-        "ONGOING",
-        "RECOVERING",
-        "ENDED"
-      ]
+      "enum": ["FORECAST", "WARNING", "OBSERVED", "CONFIRMED", "ONGOING", "RECOVERING", "ENDED"]
     },
-    "EVENT_DATE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_START_DATE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_END_DATE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "LATITUDE": {
-      "type": [
-        "number",
-        "string",
-        "null"
-      ],
-      "x-range": [
-        -90,
-        90
-      ]
-    },
-    "LONGITUDE": {
-      "type": [
-        "number",
-        "string",
-        "null"
-      ],
-      "x-range": [
-        -180,
-        180
-      ]
-    },
+    "EVENT_DATE": { "type": ["string", "null"] },
+    "EVENT_START_DATE": { "type": ["string", "null"] },
+    "EVENT_END_DATE": { "type": ["string", "null"] },
+    "LATITUDE": { "type": ["number", "string", "null"], "x-range": [3.0, 15.5] },
+    "LONGITUDE": { "type": ["number", "string", "null"], "x-range": [32.5, 48.5] },
     "COORDINATE_ACCURACY": {
       "type": "string",
-      "x-recommended": [
-        "PRECISE",
-        "APPROXIMATE",
-        "MUNICIPALITY_APPROXIMATION",
-        "ADMINISTRATIVE_APPROXIMATION"
-      ],
-      "x-note": "En el original hay variantes con texto libre; en una réplica conviene usar solo los valores recomendados."
+      "x-recommended": ["PRECISE", "APPROXIMATE", "ADMINISTRATIVE_APPROXIMATION", "LOCATION_REQUIRES_VERIFICATION"]
     },
-    "GEOGRAPHIC_CONFIDENCE": {
-      "enum": [
-        "HIGH",
-        "MEDIUM",
-        "LOW"
-      ]
-    },
-    "EVENT_TITLE_ES": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_TITLE_PT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_TITLE_EN": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_DESCRIPTION_ES": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_DESCRIPTION_PT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVENT_DESCRIPTION_EN": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "DEATHS": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "INJURIES": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "AFFECTED_POPULATION": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "DISPLACED_POPULATION": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "EVACUATED_POPULATION": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "AGRICULTURAL_IMPACT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "LIVESTOCK_IMPACT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "FOREST_IMPACT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "WATER_IMPACT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "FOOD_SECURITY_IMPACT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "ALERT_PRIORITY": {
-      "enum": [
-        "RED",
-        "ORANGE",
-        "YELLOW",
-        "GREEN"
-      ]
-    },
-    "AA_RELEVANCE": {
-      "enum": [
-        "HIGH",
-        "MEDIUM",
-        "LOW"
-      ]
-    },
+    "GEOGRAPHIC_CONFIDENCE": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "EVENT_TITLE_EN": { "type": "string" },
+    "EVENT_TITLE_ES": { "type": "string" },
+    "EVENT_DESCRIPTION_EN": { "type": "string" },
+    "EVENT_DESCRIPTION_ES": { "type": "string" },
+    "DEATHS": { "type": ["string", "number", "null"] },
+    "INJURIES": { "type": ["string", "number", "null"] },
+    "MISSING": { "type": ["string", "number", "null"] },
+    "AFFECTED_POPULATION": { "type": ["string", "number", "null"] },
+    "AFFECTED_HOUSEHOLDS": { "type": ["string", "number", "null"] },
+    "DISPLACED_POPULATION": { "type": ["string", "number", "null"] },
+    "EVACUATED_POPULATION": { "type": ["string", "number", "null"] },
+    "IMPACT_AS_OF_DATE": { "type": ["string", "null"] },
+    "INFRASTRUCTURE_IMPACT": { "type": ["string", "null"] },
+    "AGRICULTURAL_IMPACT": { "type": ["string", "null"] },
+    "LIVESTOCK_IMPACT": { "type": ["string", "null"] },
+    "FOREST_IMPACT": { "type": ["string", "null"] },
+    "WATER_IMPACT": { "type": ["string", "null"] },
+    "FOOD_SECURITY_IMPACT": { "type": ["string", "null"] },
+    "ALERT_PRIORITY": { "enum": ["RED", "ORANGE", "YELLOW", "GREEN"] },
+    "AA_RELEVANCE": { "enum": ["HIGH", "MEDIUM", "LOW"] },
     "VERIFICATION_STATUS": {
-      "enum": [
-        "MULTIPLE_SOURCES",
-        "SINGLE_SOURCE",
-        "CONFLICTING_INFORMATION",
-        "CONFIRMED"
-      ]
+      "enum": ["CONFIRMED", "MULTIPLE_SOURCES", "SINGLE_SOURCE", "CONFLICTING_INFORMATION"]
     },
-    "CONFIDENCE": {
-      "enum": [
-        "HIGH",
-        "MEDIUM-HIGH",
-        "MEDIUM",
-        "LOW"
-      ]
-    },
-    "PRIMARY_SOURCE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "PRIMARY_SOURCE_URL": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "SECONDARY_SOURCE": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "SECONDARY_SOURCE_URL": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "GDACS_URL": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "OTHER_SOURCE_URLS": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "NOTES_ES": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "NOTES_PT": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    },
-    "NOTES_EN": {
-      "type": [
-        "string",
-        "number",
-        "null"
-      ]
-    }
+    "CONFIDENCE": { "enum": ["HIGH", "MEDIUM-HIGH", "MEDIUM", "LOW"] },
+    "PRIMARY_SOURCE": { "type": ["string", "null"] },
+    "PRIMARY_SOURCE_URL": { "type": ["string", "null"] },
+    "SECONDARY_SOURCE": { "type": ["string", "null"] },
+    "SECONDARY_SOURCE_URL": { "type": ["string", "null"] },
+    "GDACS_URL": { "type": ["string", "null"] },
+    "RELIEFWEB_URL": { "type": ["string", "null"] },
+    "OTHER_SOURCE_URLS": { "type": ["string", "null"] },
+    "NOTES": { "type": ["string", "null"] }
   },
   "x-rules": {
-    "EVENT_ID": "^[A-Z]{3}-\\d{8}-\\d{3}$ ; la fecha es la del primer registro",
-    "dates": "YYYY-MM-DD",
-    "LATITUDE/LONGITUDE": "número WGS84 en grados decimales o null (con COORDINATE_ACCURACY explicando)",
-    "faltantes": "NOT_REPORTED (impacto en texto), UNAVAILABLE (URL)",
-    "NOTES_*": "bitácora en modo append: ACTUALIZACIÓN <fecha>: <dato>, fuente: <medio>",
-    "AMAZON_BASIN_STATUS": "nombre heredado del original; en otra región representa la pertenencia al polígono del proyecto",
-    "tipos": "En el original los números se guardan como texto para mantener paridad con el CSV de 50 columnas; el validador acepta número o texto numérico."
+    "EVENT_ID": "^ETH-\\d{8}-\\d{3}$ ; fecha del primer registro",
+    "dates": "YYYY-MM-DD (convertir siempre calendario etíope a gregoriano ISO)",
+    "LATITUDE/LONGITUDE": "WGS84 decimal dentro de Etiopía [3.0..15.5, 32.5..48.5] o null",
+    "faltantes": "NOT_REPORTED (impactos), UNAVAILABLE (URLs)",
+    "NOTES": "bitácora append: ACTUALIZACIÓN <fecha>: <dato>, fuente: <medio>"
   }
 }

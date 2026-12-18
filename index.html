@@ -581,7 +581,7 @@ const DICT = {
     /* Quick Layer Chips */
     chipRivers: 'Major Rivers', chipBasins: 'River Basins', chipGlofasPoints: 'GloFAS Stations',
     chipGlofasFlood: 'GloFAS Flood WMS', chipGlofasRain: 'GloFAS Rain Forecast', chipImerg: 'NASA IMERG Sat. Rain',
-    chipSpi3: 'SPI-3 Drought (90d)', chipSpi1: 'SPI-1 Anomaly (30d)', chipSst: 'NASA SST (ENSO/IOD)', chipGdacs: 'GDACS Alerts',
+    chipSpi3: 'SPI-3 Drought (90d)', chipSpi1: 'SPI-1 Anomaly (30d)', chipSst: 'NASA SST (ENSO/IOD)', chipEmiCap: 'EMI CAP Warnings', chipGdacs: 'GDACS Alerts',
     /* Stats & Impacts */
     statEvents: 'Verified events', statEventsNote: 'Matching filters & time window',
     statRed: 'Red alerts (WMO-1150)', statRedNote: 'Confirmed severe impact',
@@ -612,7 +612,7 @@ const DICT = {
     layerSpi3: 'Quantitative SPI-3 Drought (90d)', layerSpi1: 'Quantitative SPI-1 Anomaly (30d)',
     layerGlofas: 'GloFAS — Flood risk WMS (1–15d)', layerGlofasRain: 'GloFAS — Rainfall forecast WMS (mm)',
     layerImerg: 'NASA GIBS — GPM IMERG Satellite Rain', layerGwis: 'GWIS — Fire Weather Index WMS',
-    layerSst: 'NASA GIBS — SST Anomaly (ENSO / IOD)', layerGdacs: 'GDACS — Unverified global candidates',
+    layerSst: 'NASA GIBS — SST Anomaly (ENSO / IOD)', layerEmiCap: 'EMI — Official CAP 1.2 Warnings (Active)', layerGdacs: 'GDACS — Unverified global candidates',
     extLegendTitle: 'Active thematic layers', extForecastWarn: 'Forecast or climate index — NOT a confirmed disaster event.',
     extGlofasNote: 'Copernicus GloFAS flood alert summary (2/5/20-yr RP), clipped to Ethiopia.',
     extGlofasRainNote: 'Copernicus GloFAS accumulated rainfall forecast (mm), clipped to Ethiopia.',
@@ -738,7 +738,7 @@ const DICT = {
     qNowLbl: 'Actual', qPeakLbl: 'Pico 15d', rp5Lbl: 'TR 5a', rain7dLbl: 'Pronóstico 7d', past7dLbl: 'Últimos 7d',
     chipRivers: 'Ríos principales', chipBasins: 'Cuencas', chipGlofasPoints: 'Estaciones GloFAS',
     chipGlofasFlood: 'GloFAS Inundación WMS', chipGlofasRain: 'GloFAS Lluvia Pron.', chipImerg: 'NASA IMERG Sat.',
-    chipSpi3: 'SPI-3 Sequía (90d)', chipSpi1: 'SPI-1 Anomalía (30d)', chipSst: 'NASA SST (ENSO/IOD)', chipGdacs: 'Alertas GDACS',
+    chipSpi3: 'SPI-3 Sequía (90d)', chipSpi1: 'SPI-1 Anomalía (30d)', chipSst: 'NASA SST (ENSO/IOD)', chipEmiCap: 'Avisos EMI CAP', chipGdacs: 'Alertas GDACS',
     statEvents: 'Eventos verificados', statEventsNote: 'Según filtros y ventana',
     statRed: 'Alertas rojas (WMO-1150)', statRedNote: 'Impacto grave confirmado',
     statPointsMet: 'Puntos GloFAS ≥ 50%', statPointsMetNote: 'Superando retorno de 5 años',
@@ -767,7 +767,7 @@ const DICT = {
     layerSpi3: 'SPI-3 Sequía cuantitativo (90d)', layerSpi1: 'SPI-1 Anomalía cuantitativa (30d)',
     layerGlofas: 'GloFAS — Riesgo de inundación WMS (1–15d)', layerGlofasRain: 'GloFAS — Lluvia pronosticada WMS (mm)',
     layerImerg: 'NASA GIBS — GPM IMERG Lluvia Satelital', layerGwis: 'GWIS — Índice de peligro de incendio WMS',
-    layerSst: 'NASA GIBS — Anomalía SST (ENSO / IOD)', layerGdacs: 'GDACS — Candidatos globales sin verificar',
+    layerSst: 'NASA GIBS — Anomalía SST (ENSO / IOD)', layerEmiCap: 'EMI — Avisos oficiales CAP 1.2 (Vigentes)', layerGdacs: 'GDACS — Candidatos globales sin verificar',
     extLegendTitle: 'Capas temáticas activas', extForecastWarn: 'Pronóstico o índice climático — NO es un evento de desastre confirmado.',
     extGlofasNote: 'Copernicus GloFAS resumen de alerta de inundación (TR 2/5/20 años), recortado a Etiopía.',
     extGlofasRainNote: 'Copernicus GloFAS lluvia acumulada pronosticada (mm), recortada a Etiopía.',
@@ -893,7 +893,7 @@ const DICT = {
     qNowLbl: 'Actuel', qPeakLbl: 'Pic 15 j', rp5Lbl: 'TR 5a', rain7dLbl: 'Prévision 7 j', past7dLbl: '7 j écoulés',
     chipRivers: 'Fleuves majeurs', chipBasins: 'Bassins', chipGlofasPoints: 'Stations GloFAS',
     chipGlofasFlood: 'GloFAS Crue WMS', chipGlofasRain: 'GloFAS Pluie Prév.', chipImerg: 'NASA IMERG Sat.',
-    chipSpi3: 'SPI-3 Sécheresse (90 j)', chipSpi1: 'SPI-1 Anomalie (30 j)', chipSst: 'NASA SST (ENSO/IOD)', chipGdacs: 'Alertes GDACS',
+    chipSpi3: 'SPI-3 Sécheresse (90 j)', chipSpi1: 'SPI-1 Anomalie (30 j)', chipSst: 'NASA SST (ENSO/IOD)', chipEmiCap: 'Alertes EMI CAP', chipGdacs: 'Alertes GDACS',
     statEvents: 'Événements vérifiés', statEventsNote: 'Selon filtres et période',
     statRed: 'Alertes rouges (OMM-1150)', statRedNote: 'Impact grave confirmé',
     statPointsMet: 'Points GloFAS ≥ 50%', statPointsMetNote: 'Dépassant la crue quinquennale',
@@ -922,7 +922,7 @@ const DICT = {
     layerSpi3: 'SPI-3 Sécheresse quantitatif (90 j)', layerSpi1: 'SPI-1 Anomalie quantitative (30 j)',
     layerGlofas: 'GloFAS — Alerte crue WMS (1–15 j)', layerGlofasRain: 'GloFAS — Pluie prévue WMS (mm)',
     layerImerg: 'NASA GIBS — GPM IMERG Pluie Sat.', layerGwis: 'GWIS — Indice feu WMS',
-    layerSst: 'NASA GIBS — Anomalie SST (ENSO / IOD)', layerGdacs: 'GDACS — Candidats mondiaux non vérifiés',
+    layerSst: 'NASA GIBS — Anomalie SST (ENSO / IOD)', layerEmiCap: 'EMI — Alertes officielles CAP 1.2 (Actives)', layerGdacs: 'GDACS — Candidats mondiaux non vérifiés',
     extLegendTitle: 'Couches thématiques actives', extForecastWarn: 'Prévision ou indice climatique — PAS un événement confirmé.',
     extGlofasNote: 'Copernicus GloFAS alerte inondation (TR 2/5/20 ans), découpé à l’Éthiopie.',
     extGlofasRainNote: 'Copernicus GloFAS cumul de pluie prévu (mm), découpé à l’Éthiopie.',
@@ -1015,9 +1015,9 @@ let windyOverlay = 'rain';
 let EVENTS = [], LAST_UPDATED = '';
 let BOUNDARY_GEOJSON = null, ADMIN1_GEOJSON = null, BASINS_GEOJSON = null, RIVERS_GEOJSON = null;
 let GDACS_CANDIDATES = [], NATIONAL_META = null, TRIGGERS_SNAPSHOT = null, GAUGES_GEOJSON = null;
-let SPI_REGIONS = null, SOURCES_STATUS = null, LATEST_REPORT = null;
+let SPI_REGIONS = null, SOURCES_STATUS = null, LATEST_REPORT = null, EMI_CAP_GEOJSON = null;
 
-let map, layersControl, boundaryLayer, regionsLayer, basinsLayer, riversLayer, spi3Layer, spi1Layer, eventsLayer, gaugesLayer, gdacsLayer;
+let map, layersControl, boundaryLayer, regionsLayer, basinsLayer, riversLayer, spi3Layer, spi1Layer, eventsLayer, gaugesLayer, emiCapLayer, gdacsLayer;
 let glofasFloodLayer, glofasRainLayer, imergLayer, gwisLayer, sstLayer, extLegendControl, highlightLayer;
 let gaugeMarkersById = {}, regionLayersByName = {};
 
@@ -1528,6 +1528,7 @@ function initMap(){
   spi1Layer = L.layerGroup();
   highlightLayer = L.layerGroup().addTo(map);
   gaugesLayer = L.layerGroup().addTo(map);
+  emiCapLayer = L.layerGroup().addTo(map);
   eventsLayer = L.layerGroup().addTo(map);
   gdacsLayer = L.layerGroup();
 
@@ -1544,6 +1545,7 @@ function initMap(){
   renderBasinsLayer();
   renderRiversLayer();
   renderSpiLayers();
+  renderEmiCapLayer();
   renderGaugesLayer();
   buildLayersControl();
   updateQuickLayerChips();
@@ -1565,6 +1567,7 @@ function buildLayersControl(){
   ov[t('layerImerg')] = imergLayer;
   ov[t('layerSst')] = sstLayer;
   ov[t('layerGwis')] = gwisLayer;
+  ov[t('layerEmiCap')] = emiCapLayer;
   ov[t('layerGdacs')] = gdacsLayer;
   ov[t('layerRegions')] = regionsLayer;
   ov[t('layerBoundary')] = boundaryLayer;
@@ -1583,6 +1586,7 @@ function updateQuickLayerChips(){
     { lyr: spi3Layer, key: 'chipSpi3', dot: '#B91C1C' },
     { lyr: spi1Layer, key: 'chipSpi1', dot: '#3182BD' },
     { lyr: sstLayer, key: 'chipSst', dot: '#F58320' },
+    { lyr: emiCapLayer, key: 'chipEmiCap', dot: '#E5B822' },
     { lyr: gdacsLayer, key: 'chipGdacs', dot: '#7c3aed' }
   ];
   var wrap = document.getElementById('quickLayerChips');
@@ -1773,6 +1777,33 @@ function renderEventsLayer(filtered){
     });
     L.marker([e.lat, e.lon], { icon: icon }).bindPopup(eventPopupHtml(e), { maxWidth: 315 }).addTo(eventsLayer);
   });
+}
+
+function renderEmiCapLayer(){
+  if (!emiCapLayer) return;
+  emiCapLayer.clearLayers();
+  if (!EMI_CAP_GEOJSON || !Array.isArray(EMI_CAP_GEOJSON.features)) return;
+  L.geoJSON(EMI_CAP_GEOJSON, {
+    pane: 'geoPane',
+    style: function(f){
+      var sev = String((f.properties && f.properties.severity) || '').toLowerCase();
+      var col = (sev === 'extreme' || sev === 'severe') ? '#D9383A' : '#E5B822';
+      return { color: col, weight: 2.2, dashArray: '5,4', fillColor: col, fillOpacity: 0.16 };
+    },
+    onEachFeature: function(f, lyr){
+      var p = f.properties || {};
+      lyr.bindPopup(
+        '<div style="font-size:12.5px;line-height:1.45;max-width:290px">' +
+          '<b style="color:#9A4800">EMI CAP 1.2 · ' + esc(p.event || 'Warning') + '</b><br>' +
+          '<b>' + esc(p.severity || '') + '</b> · ' + esc(p.urgency || '') + ' · ' + esc(p.certainty || '') + '<br>' +
+          '<div style="margin:4px 0">' + esc(p.headline || '') + '</div>' +
+          '<div style="font-size:11.5px;color:#545454">' + esc(String(p.onset || p.effective || '').slice(0,16)) + ' → ' + esc(String(p.expires || '').slice(0,16)) + '</div>' +
+          (p.areas ? '<div style="font-size:11.5px;color:#545454"><b>Areas:</b> ' + esc(p.areas) + '</div>' : '') +
+          (p.url ? '<div style="margin-top:4px"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">EMI CAP XML ↗</a></div>' : '') +
+        '</div>'
+      );
+    }
+  }).addTo(emiCapLayer);
 }
 
 var GDACS_BEACON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13"/><path d="M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>';
@@ -2078,10 +2109,28 @@ function closeLegendModal(){ document.getElementById('legendModal').hidden = tru
 /* ==================== CSV EXPORT ==================== */
 function csvEscape(v){ if (v == null) return ''; var s = String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function exportEventsCsv(){
-  var filtered = getFiltered(), cols = ['id','region','basin','woreda','hazard','priority','status','eventDate','lastUpdated','lat','lon','title','affectedPersons','displaced','deaths','primarySourceUrl'], rows = [cols.join(',')];
+  var filtered = getFiltered();
+  var cols = [
+    'EVENT_ID','FIRST_DETECTED_DATE','LAST_UPDATED_DATE','COUNTRY','REGION','ZONE','WOREDA',
+    'HAZARD_TYPE','HAZARD_SUBTYPE','EVENT_DATE','LATITUDE','LONGITUDE','EVENT_STATUS',
+    'ALERT_PRIORITY','AA_RELEVANCE','VERIFICATION_STATUS','CONFIDENCE',
+    'DEATHS','AFFECTED_POPULATION','DISPLACED_POPULATION','PRIMARY_SOURCE','PRIMARY_SOURCE_URL'
+  ];
+  var rows = [cols.join(',')];
   filtered.forEach(function(e){
-    var im = e.impact || {}, title = (e.title && (e.title[currentLang] || e.title.en)) || e.id, srcUrl = (e.sources && e.sources[0]) ? e.sources[0].url : '';
-    rows.push([e.id, e.region || e.adminLevel1, e.basin, e.woreda, e.hazard, e.priority, e.status, e.eventDate, e.lastUpdated, e.lat, e.lon, title, im.affectedPersons, im.displaced, im.deaths, srcUrl].map(csvEscape).join(','));
+    var im = e.impact || {};
+    var src = (e.sources && e.sources[0]) || {};
+    rows.push([
+      e.id, e.firstDetected || '', e.lastUpdated || '', e.country || 'Ethiopia',
+      e.region || e.adminLevel1 || '', e.zone || e.adminLevel2 || '', e.woreda || '',
+      e.hazard || '', e.hazardSubtype || '', e.eventDate || '', e.lat, e.lon,
+      e.status || '', e.priority || '', e.aaRelevance || '', e.verification || '',
+      e.confidence || 'HIGH',
+      im.deaths != null ? im.deaths : 'NOT_REPORTED',
+      im.affectedPersons != null ? im.affectedPersons : 'NOT_REPORTED',
+      im.displaced != null ? im.displaced : 'NOT_REPORTED',
+      src.label || '', src.url || 'UNAVAILABLE'
+    ].map(csvEscape).join(','));
   });
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
   a.download = 'ethiopia-monitor-events-' + new Date().toISOString().slice(0,10) + '.csv';
@@ -2138,7 +2187,8 @@ document.addEventListener('DOMContentLoaded', function(){
     './National_Alerts/gauges.geojson',
     './National_Alerts/spi_regions.json',
     './National_Alerts/sources_status.json',
-    './Reports/latest.json'
+    './Reports/latest.json',
+    './National_Alerts/emi_cap_alerts.geojson'
   ];
 
   Promise.all([Promise.allSettled(mandUrls.map(fetchRequired)), Promise.all(optUrls.map(fetchOptional))]).then(function(res){
@@ -2152,7 +2202,7 @@ document.addEventListener('DOMContentLoaded', function(){
     ADMIN1_GEOJSON = opt[0]; BASINS_GEOJSON = opt[1]; RIVERS_GEOJSON = opt[2];
     GDACS_CANDIDATES = (opt[3] && opt[3].candidates) || [];
     NATIONAL_META = opt[4]; TRIGGERS_SNAPSHOT = opt[5]; GAUGES_GEOJSON = opt[6];
-    SPI_REGIONS = opt[7]; SOURCES_STATUS = opt[8]; LATEST_REPORT = opt[9];
+    SPI_REGIONS = opt[7]; SOURCES_STATUS = opt[8]; LATEST_REPORT = opt[9]; EMI_CAP_GEOJSON = opt[10];
 
     if (LATEST_REPORT && LATEST_REPORT.period) document.getElementById('reportPeriod').textContent = ' (' + LATEST_REPORT.period + ')';
     LAST_UPDATED = computeMaxTimestamp([meta && meta.lastUpdated, NATIONAL_META && NATIONAL_META.last_run_utc, opt[3] && opt[3].generated_utc]);

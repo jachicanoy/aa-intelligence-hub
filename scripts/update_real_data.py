@@ -36,7 +36,9 @@ GEO_DIR = BASE_DIR / "data" / "geo"
 NAT_DIR.mkdir(parents=True, exist_ok=True)
 GDACS_DIR.mkdir(parents=True, exist_ok=True)
 
-HEADERS = {"User-Agent": "Ethiopia-AA-Monitor/3.1 (EDRMC real-data pipeline)"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36 Ethiopia-AA-Monitor/3.1"
+}
 NOW_UTC = datetime.datetime.now(datetime.timezone.utc)
 NOW_STR = NOW_UTC.strftime("%Y-%m-%d %H:%M UTC")
 TODAY_ISO = NOW_UTC.strftime("%Y-%m-%d")
@@ -604,7 +606,7 @@ def _load_existing_gdacs_map():
             obj = json.loads(fp.read_text(encoding="utf-8"))
         except Exception:
             continue
-        blob = " ".join(str(obj.get(k) or "") for k in ("PRIMARY_SOURCE", "PRIMARY_SOURCE_URL", "GDACS_URL", "NOTES_EN"))
+        blob = " ".join(str(obj.get(k) or "") for k in ("PRIMARY_SOURCE", "PRIMARY_SOURCE_URL", "GDACS_URL", "NOTES", "NOTES_EN"))
         for m in pat.finditer(blob):
             gid = f"{m.group(1).upper()}-{m.group(2)}"
             mapping[gid] = {
@@ -728,13 +730,148 @@ def fetch_gdacs_ethiopia():
     return cands
 
 
-def scan_ethiopia_national_and_press():
+def _parse_iso_dt(val):
+    if not val:
+        return None
+    s = str(val).strip()
+    try:
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def _cap_polygon_to_ring(poly_str):
+    """Convert CAP 'lat,lon lat,lon ...' string into GeoJSON [[lon, lat], ...] closed ring."""
+    ring = []
+    for pair in re.split(r"\s+", (poly_str or "").strip()):
+        if "," not in pair:
+            continue
+        parts = pair.split(",")
+        try:
+            lat, lon = float(parts[0]), float(parts[1])
+            ring.append([round(lon, 5), round(lat, 5)])
+        except ValueError:
+            continue
+    if len(ring) >= 3 and ring[0] != ring[-1]:
+        ring.append(ring[0])
+    return ring if len(ring) >= 4 else None
+
+
+def fetch_emi_cap_alerts():
     """
-    Multi-source daily scan following the global WMO-No. 1150 methodology:
-    National Meteorology (EMI), DRM (EDRMC), Water (MoWE), Health (EPHI),
-    Humanitarian (IFRC GO, OCHA ReliefWeb RSS), and Verified Press (The Ethiopian Reporter).
+    Fetch official Ethiopian Meteorology Institute (EMI) OASIS CAP 1.2 alerts from
+    https://www.ethiomet.gov.et/api/cap/rss.xml, inspect exact onset/expires timestamps,
+    and export currently ACTIVE CAP polygons to National_Alerts/emi_cap_alerts.geojson.
     """
-    HAZ_RE = re.compile(r"(flood|drought|landslide|earthquake|locust|cholera|malaria|rainfall|el ni[nñ]o|displaced|famine|food insecurity|storm)", re.I)
+    rss_url = "https://www.ethiomet.gov.et/api/cap/rss.xml"
+    features = []
+    recent_summary = []
+    active_count = 0
+    ns = {"c": "urn:oasis:names:tc:emergency:cap:1.2"}
+    try:
+        raw_rss = urllib.request.urlopen(urllib.request.Request(rss_url, headers=HEADERS), timeout=20).read()
+        rss_root = ET.fromstring(raw_rss)
+        items = rss_root.findall(".//item")[:10]
+        for it in items:
+            link = (it.findtext("link") or "").strip()
+            pub = (it.findtext("pubDate") or "").strip()
+            title = (it.findtext("title") or "").strip()
+            if not link:
+                continue
+            try:
+                raw_cap = urllib.request.urlopen(urllib.request.Request(link, headers=HEADERS), timeout=15).read()
+                cap_root = ET.fromstring(raw_cap)
+                info = cap_root.find("c:info", ns)
+                if info is None:
+                    continue
+                ev_name = (info.findtext("c:event", "", ns) or "").strip()
+                urgency = (info.findtext("c:urgency", "", ns) or "").strip()
+                severity = (info.findtext("c:severity", "", ns) or "").strip()
+                certainty = (info.findtext("c:certainty", "", ns) or "").strip()
+                effective = (info.findtext("c:effective", "", ns) or "").strip()
+                onset = (info.findtext("c:onset", "", ns) or "").strip()
+                expires = (info.findtext("c:expires", "", ns) or "").strip()
+                headline = (info.findtext("c:headline", "", ns) or title).strip()
+                desc = (info.findtext("c:description", "", ns) or "").strip()
+                exp_dt = _parse_iso_dt(expires)
+                is_active = bool(exp_dt and exp_dt > NOW_UTC)
+
+                recent_summary.append({
+                    "date": (effective or onset or pub)[:16],
+                    "expires": expires[:19],
+                    "is_active": is_active,
+                    "event": ev_name,
+                    "severity": severity,
+                    "title": f"[{ev_name} · {'ACTIVE' if is_active else 'EXPIRED'}] {headline[:110]}",
+                    "url": link,
+                })
+
+                if not is_active:
+                    continue
+                active_count += 1
+                rings = []
+                area_names = []
+                for area in info.findall("c:area", ns):
+                    ad = (area.findtext("c:areaDesc", "", ns) or "").strip()
+                    if ad:
+                        area_names.append(ad)
+                    for pel in area.findall("c:polygon", ns):
+                        ring = _cap_polygon_to_ring(pel.text)
+                        if ring:
+                            rings.append([ring])
+                if rings:
+                    geom = {"type": "Polygon", "coordinates": rings[0]} if len(rings) == 1 else {"type": "MultiPolygon", "coordinates": rings}
+                    features.append({
+                        "type": "Feature",
+                        "properties": {
+                            "source": "Ethiopian Meteorology Institute (EMI CAP 1.2)",
+                            "event": ev_name,
+                            "severity": severity,
+                            "urgency": urgency,
+                            "certainty": certainty,
+                            "effective": effective,
+                            "onset": onset,
+                            "expires": expires,
+                            "is_active": True,
+                            "headline": headline,
+                            "description": desc[:400],
+                            "areas": ", ".join(area_names[:6]),
+                            "url": link,
+                        },
+                        "geometry": geom,
+                    })
+            except Exception as ex:
+                print(f"EMI CAP item warning ({link}):", ex)
+    except Exception as e:
+        print("EMI CAP RSS warning:", e)
+
+    out = {
+        "type": "FeatureCollection",
+        "generated_utc": NOW_STR,
+        "source_url": rss_url,
+        "filter_rule": "Only EMI CAP 1.2 alerts with expires > NOW_UTC are plotted as active polygons.",
+        "active_count": active_count,
+        "checked_count": len(recent_summary),
+        "latest_alerts": recent_summary[:5],
+        "features": features,
+    }
+    (NAT_DIR / "emi_cap_alerts.geojson").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"EMI CAP saved: {active_count} active alerts ({len(features)} polygons) out of {len(recent_summary)} checked")
+    return out
+
+
+def scan_ethiopia_national_and_press(emi_cap=None):
+    """
+    Multi-source daily scan aligned with official Ethiopia disaster monitoring channels:
+    EMI (CAP 1.2 RSS + warnings), EDRMC (edrmc.gov.et bulletins), MoWE (HYDRO-MET-Flood Forecast PDFs),
+    EPHI, IFRC GO/ERCS, OCHA ReliefWeb RSS, ICPAC, and Verified Press (The Ethiopian Reporter).
+    """
+    HAZ_RE = re.compile(r"(flood|drought|landslide|earthquake|locust|cholera|malaria|rainfall|el ni[nñ]o|displaced|famine|food insecurity|storm|volcan)", re.I)
     channels = []
 
     def check_channel(cid, name, category, url, mode="html"):
@@ -763,6 +900,52 @@ def scan_ethiopia_national_and_press():
                             entry["items"].append({"date": dt, "title": ttl, "url": lnk})
                             if len(entry["items"]) >= 5:
                                 break
+                elif mode == "edrmc_bulletins":
+                    txt = body.decode("utf-8", errors="replace")
+                    links = re.findall(r'href=["\'](/early-warning-response/bulletins/[^"\'#?]+/\d{4}/[^"\'#?]+)["\']', txt, re.I)
+                    seen = set()
+                    for rel in links:
+                        if rel in seen:
+                            continue
+                        seen.add(rel)
+                        slug = rel.rstrip("/").split("/")[-1].replace("-", " ").title()
+                        yr = rel.rstrip("/").split("/")[-2]
+                        entry["items"].append({
+                            "date": yr,
+                            "title": f"EDRMC Bulletin: {slug}",
+                            "url": f"https://edrmc.gov.et{rel}"
+                        })
+                        if len(entry["items"]) >= 5:
+                            break
+                elif mode == "mowe_pdfs":
+                    txt = body.decode("utf-8", errors="replace")
+                    pdfs = re.findall(r'href=["\']((?:https?://mowe\.gov\.et)?/sites/default/files/[^"\']+\.pdf)["\']', txt, re.I)
+                    seen = set()
+                    # Prioritize HYDRO-MET / Flood Forecast PDFs first
+                    pdfs_sorted = sorted(set(pdfs), key=lambda p: (0 if re.search(r"flood|hydro|met|forecast", p, re.I) else 1, p))
+                    for rel in pdfs_sorted[:5]:
+                        full = rel if rel.startswith("http") else f"https://mowe.gov.et{rel}"
+                        if full in seen:
+                            continue
+                        seen.add(full)
+                        fname = urllib.request.unquote(full.split("/")[-1])
+                        entry["items"].append({
+                            "date": "PDF",
+                            "title": fname,
+                            "url": full
+                        })
+                elif mode == "emi_cap":
+                    if emi_cap and emi_cap.get("latest_alerts"):
+                        for al in emi_cap["latest_alerts"][:5]:
+                            entry["items"].append({
+                                "date": al.get("date", ""),
+                                "title": al.get("title", ""),
+                                "url": al.get("url", url)
+                            })
+                    txt = body.decode("utf-8", errors="replace")
+                    m = re.search(r"<title[^>]*>(.*?)</title>", txt, re.I | re.S)
+                    if m:
+                        entry["portal_title"] = re.sub(r"\s+", " ", m.group(1)).strip()[:120]
                 elif mode == "html":
                     txt = body.decode("utf-8", errors="replace")
                     m = re.search(r"<title[^>]*>(.*?)</title>", txt, re.I | re.S)
@@ -772,10 +955,11 @@ def scan_ethiopia_national_and_press():
             entry["error"] = str(e)[:120]
         channels.append(entry)
 
-    check_channel("emi", "Ethiopian Meteorology Institute (EMI)", "National Met", "https://www.ethiomet.gov.et/", "html")
-    check_channel("edrmc", "Ethiopian DRM Commission (EDRMC)", "National DRM", "https://drmfss.gov.et/", "html")
-    check_channel("mowe", "Ministry of Water and Energy (MoWE)", "National Hydrology", "https://www.mowe.gov.et/", "html")
+    check_channel("emi", "Ethiopian Meteorology Institute (EMI · CAP 1.2)", "National Met", "https://www.ethiomet.gov.et/weather-warnings/", "emi_cap")
+    check_channel("edrmc", "Ethiopian DRM Commission (EDRMC · Bulletins)", "National DRM", "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin", "edrmc_bulletins")
+    check_channel("mowe", "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)", "National Hydrology", "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1", "mowe_pdfs")
     check_channel("ephi", "Ethiopian Public Health Institute (EPHI)", "National Health", "https://ephi.gov.et/", "html")
+    check_channel("icpac", "ICPAC / IGAD Regional Climate Center", "Regional Climate", "https://www.icpac.net/", "html")
     check_channel("ifrc_go", "IFRC GO / Ethiopian Red Cross (ERCS)", "Humanitarian", "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date", "ifrc")
     check_channel("reliefweb_rss", "OCHA ReliefWeb Ethiopia RSS", "Humanitarian", "https://reliefweb.int/updates/rss.xml?country=87", "rss")
     check_channel("ethiopian_reporter", "The Ethiopian Reporter (Press RSS)", "Verified Press", "https://www.thereporterethiopia.com/feed/", "rss")
@@ -1111,8 +1295,9 @@ def main():
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     fetch_gdacs_ethiopia()
-    scan_ethiopia_national_and_press()
-    print("\nDONE! Real v3.1 hydromet, SPI-1/SPI-3, BoM IOD, and multi-source scan complete.")
+    emi_cap = fetch_emi_cap_alerts()
+    scan_ethiopia_national_and_press(emi_cap=emi_cap)
+    print("\nDONE! Real v3.1 hydromet, EMI CAP 1.2, EDRMC/MoWE bulletins, SPI-1/SPI-3, BoM IOD, and multi-source scan complete.")
 
 
 if __name__ == "__main__":

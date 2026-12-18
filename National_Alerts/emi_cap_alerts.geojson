@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "generated_utc": "2026-12-18 17:47 UTC",
+  "source_url": "https://www.ethiomet.gov.et/api/cap/rss.xml",
+  "filter_rule": "Only EMI CAP 1.2 alerts with expires > NOW_UTC are plotted as active polygons.",
+  "active_count": 0,
+  "checked_count": 5,
+  "latest_alerts": [
+    {
+      "date": "2026-12-03T09:00",
+      "expires": "2026-12-06T09:00:00",
+      "is_active": false,
+      "event": "Heat wave",
+      "severity": "Severe",
+      "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Western Tigray,Western Amhara,Benishangul-Gumuz ",
+      "url": "https://www.ethiomet.gov.et/api/cap/9cdcf743-3493-49d0-becb-5d3ae9567398.xml"
+    },
+    {
+      "date": "2026-11-05T09:00",
+      "expires": "2026-11-08T09:00:00",
+      "is_active": false,
+      "event": "Frost",
+      "severity": "Moderate",
+      "title": "[Frost · EXPIRED] Daily minimum temperature is expected below 5 degree Celsius over pocket area of central and Southern highland",
+      "url": "https://www.ethiomet.gov.et/api/cap/81ba5f97-e7f0-450e-9ca3-8c5cccac2e1c.xml"
+    },
+    {
+      "date": "2026-07-16T14:00",
+      "expires": "2026-07-18T14:00:00",
+      "is_active": false,
+      "event": "Heat wave",
+      "severity": "Severe",
+      "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Afar and Gambella Region for three consecutive d",
+      "url": "https://www.ethiomet.gov.et/api/cap/6122cf8f-2b96-4357-aeb8-eb2367238b18.xml"
+    },
+    {
+      "date": "2026-07-07T14:00",
+      "expires": "2026-07-09T14:00:00",
+      "is_active": false,
+      "event": "Heat wave",
+      "severity": "Severe",
+      "title": "[Heat wave · EXPIRED] Daily Maximum temperature greater than 36°C is expected over Afar and Gambella Region",
+      "url": "https://www.ethiomet.gov.et/api/cap/ef7b80c4-931a-48ac-a0ec-b0fe85b6f3a1.xml"
+    },
+    {
+      "date": "2026-06-09T14:00",
+      "expires": "2026-06-12T14:00:00",
+      "is_active": false,
+      "event": "Heat wave",
+      "severity": "Severe",
+      "title": "[Heat wave · EXPIRED] Daily maximum temperature greater than 36°C is expected over Afar, Gambella, western Amhara, and western Tigra",
+      "url": "https://www.ethiomet.gov.et/api/cap/008111ed-983f-40bc-b3a7-80bd3ad9b6e9.xml"
+    }
+  ],
+  "features": []
+}
