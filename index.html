@@ -188,6 +188,26 @@ main { padding: 14px 0 10px; min-height: 70vh; }
 .monitor-grid { display: grid; grid-template-columns: minmax(0, 1fr) 355px; gap: 16px; align-items: start; }
 .map-col { min-width: 0; }
 .map-shell { position: relative; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; background: var(--primary-light); }
+body.map-expanded { overflow: hidden; }
+.map-shell.expanded {
+  position: fixed; inset: 0; z-index: 2600; border: 0; border-radius: 0;
+  width: 100vw; height: 100vh; background: var(--primary-light);
+}
+.map-shell.expanded #map { height: 100vh !important; width: 100vw !important; }
+.map-ctrl-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.96); color: var(--caption);
+  border: 1px solid var(--rule); border-radius: 4px;
+  padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(28,71,103,.22); font-family: var(--font);
+}
+.map-ctrl-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.map-ctrl-btn.active { background: var(--caption); color: #fff; border-color: var(--caption); }
+.map-ctrl-btn svg { width: 14px; height: 14px; flex: none; }
+.ext-legend-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ext-legend-close { border: 0; background: none; font-size: 17px; line-height: 1; cursor: pointer; color: var(--gray-dark); padding: 0 3px; }
+.ext-legend-close:hover { color: var(--emergency); }
+.map-bar-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 #map { height: 550px; width: 100%; background: var(--primary-light); z-index: 0; }
 .leaflet-container { font-family: var(--font); }
 .leaflet-popup-content-wrapper { border-radius: 4px; border: 1px solid var(--rule); color: var(--ink); }
@@ -392,17 +412,28 @@ footer.foot .foot-row { display: flex; justify-content: space-between; align-ite
       <div class="map-col">
         <div class="map-layer-bar">
           <div class="layer-chips" id="quickLayerChips"></div>
-          <button type="button" id="openLegendInfoBarBtn" class="info-icon-btn">
-            <span>ⓘ</span> <span data-i18n="legendExplainShort">Explain legends</span>
-          </button>
+          <div class="map-bar-actions">
+            <button type="button" id="toggleBelowLegendBtn" class="info-icon-btn" aria-expanded="false">
+              <span>▤</span> <span data-i18n="mapLegendBtn">Legend</span>
+            </button>
+            <button type="button" id="expandMapBarBtn" class="info-icon-btn" aria-pressed="false">
+              <span>⤢</span> <span data-i18n="expandMapBtn">Full map</span>
+            </button>
+            <button type="button" id="openLegendInfoBarBtn" class="info-icon-btn">
+              <span>ⓘ</span> <span data-i18n="legendExplainShort">Explain legends</span>
+            </button>
+          </div>
         </div>
-        <div class="map-shell"><div id="map"></div></div>
-        <div class="map-legend-box">
+        <div class="map-shell" id="mapShell"><div id="map"></div></div>
+        <div class="map-legend-box" id="mapLegendBox" hidden>
           <div class="map-legend-top">
             <strong data-i18n="mapLegendTitle">Map legend</strong>
-            <button type="button" id="openLegendInfoBtn" class="info-icon-btn">
-              <span>ⓘ</span> <span data-i18n="legendExplainBtn">What do these symbols &amp; colors mean?</span>
-            </button>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" id="openLegendInfoBtn" class="info-icon-btn">
+                <span>ⓘ</span> <span data-i18n="legendExplainBtn">What do these symbols &amp; colors mean?</span>
+              </button>
+              <button type="button" id="closeBelowLegendBtn" class="ext-legend-close" aria-label="Close legend">&times;</button>
+            </div>
           </div>
           <div class="map-legend-groups" id="mapLegend"></div>
         </div>
@@ -605,7 +636,7 @@ const DICT = {
     natSourcesTitle: 'National Agencies, Humanitarian & Press Monitoring Channels (Global WMO-No. 1150 Methodology)',
     natSourcesSub: 'Live daily availability check across Ethiopian meteorology (EMI), DRM (EDRMC), water (MoWE), health (EPHI), IFRC GO, OCHA ReliefWeb RSS, and verified national press.',
     /* Map Legends */
-    mapLegendTitle: 'Map legend', legendExplainShort: 'Explain legends', legendExplainBtn: 'What do these symbols & colors mean?',
+    mapLegendTitle: 'Map legend', mapLegendBtn: 'Legend', expandMapBtn: 'Full map', exitFullMapBtn: 'Exit full map', legendExplainShort: 'Explain legends', legendExplainBtn: 'What do these symbols & colors mean?',
     legendModalTitle: 'Map Legends, SPI Scale & Trigger Thresholds Explained',
     layerEvents: 'Verified events', layerGauges: 'GloFAS / MoWE Monitoring Points', layerRivers: 'Ethiopia Major Rivers (HDX/OSM)',
     layerBoundary: 'Ethiopia boundary (ADM0)', layerRegions: 'Regions (Admin 1)', layerBasins: 'River basins (EDRMC Annex 1)',
@@ -760,7 +791,7 @@ const DICT = {
     lastUpdatedPrefix: 'Última actualización: ',
     natSourcesTitle: 'Canales Nacionales, Humanitarios y Prensa Verificada (Metodología Global WMO-No. 1150)',
     natSourcesSub: 'Verificación diaria de disponibilidad en meteorología nacional (EMI), gestión del riesgo (EDRMC), agua (MoWE), salud (EPHI), IFRC GO, ReliefWeb RSS y prensa etíope.',
-    mapLegendTitle: 'Leyenda del mapa', legendExplainShort: 'Explicar leyendas', legendExplainBtn: '¿Qué significan estos símbolos y colores?',
+    mapLegendTitle: 'Leyenda del mapa', mapLegendBtn: 'Leyenda', expandMapBtn: 'Ampliar mapa', exitFullMapBtn: 'Salir de mapa', legendExplainShort: 'Explicar leyendas', legendExplainBtn: '¿Qué significan estos símbolos y colores?',
     legendModalTitle: 'Guía de Leyendas, Escala SPI y Umbrales del Mapa',
     layerEvents: 'Eventos verificados', layerGauges: 'Puntos de monitoreo GloFAS / MoWE', layerRivers: 'Ríos principales de Etiopía (HDX/OSM)',
     layerBoundary: 'Límite nacional (ADM0)', layerRegions: 'Regiones (Admin 1)', layerBasins: 'Cuencas hidrográficas (EDRMC Anexo 1)',
@@ -915,7 +946,7 @@ const DICT = {
     lastUpdatedPrefix: 'Dernière mise à jour : ',
     natSourcesTitle: 'Agences Nationales, Humanitaires et Presse Vérifiée (Méthodologie Mondiale OMM-1150)',
     natSourcesSub: 'Contrôle quotidien de disponibilité : météorologie (EMI), gestion des risques (EDRMC), eau (MoWE), santé (EPHI), IFRC GO, ReliefWeb RSS et presse éthiopienne.',
-    mapLegendTitle: 'Légende de la carte', legendExplainShort: 'Expliquer légendes', legendExplainBtn: 'Que signifient ces symboles et couleurs ?',
+    mapLegendTitle: 'Légende de la carte', mapLegendBtn: 'Légende', expandMapBtn: 'Plein écran', exitFullMapBtn: 'Quitter plein écran', legendExplainShort: 'Expliquer légendes', legendExplainBtn: 'Que signifient ces symboles et couleurs ?',
     legendModalTitle: 'Explication des Légendes, Échelle SPI et Seuils',
     layerEvents: 'Événements vérifiés', layerGauges: 'Points de suivi GloFAS / MoWE', layerRivers: 'Fleuves majeurs d’Éthiopie (HDX/OSM)',
     layerBoundary: 'Frontière nationale (ADM0)', layerRegions: 'Régions (Admin 1)', layerBasins: 'Bassins versants (EDRMC Annexe 1)',
@@ -1018,8 +1049,9 @@ let GDACS_CANDIDATES = [], NATIONAL_META = null, TRIGGERS_SNAPSHOT = null, GAUGE
 let SPI_REGIONS = null, SOURCES_STATUS = null, LATEST_REPORT = null, EMI_CAP_GEOJSON = null;
 
 let map, layersControl, boundaryLayer, regionsLayer, basinsLayer, riversLayer, spi3Layer, spi1Layer, eventsLayer, gaugesLayer, emiCapLayer, gdacsLayer;
-let glofasFloodLayer, glofasRainLayer, imergLayer, gwisLayer, sstLayer, extLegendControl, highlightLayer;
+let glofasFloodLayer, glofasRainLayer, imergLayer, gwisLayer, sstLayer, extLegendControl, expandMapControl, highlightLayer;
 let gaugeMarkersById = {}, regionLayersByName = {};
+let mapExpanded = false, extLegendOpen = false;
 
 /* ==================== HELPERS ==================== */
 const ALL_PROTOCOL_IDS = ['edrmc_flood', 'fao_flood', 'edrmc_drought', 'cerf_drought'];
@@ -1548,8 +1580,45 @@ function initMap(){
   renderEmiCapLayer();
   renderGaugesLayer();
   buildLayersControl();
+  buildExpandMapControl();
   updateQuickLayerChips();
+  updateExternalLegend();
   updateClipMask();
+}
+
+function setMapExpanded(on){
+  mapExpanded = !!on;
+  document.body.classList.toggle('map-expanded', mapExpanded);
+  var shell = document.getElementById('mapShell');
+  if (shell) shell.classList.toggle('expanded', mapExpanded);
+  var barBtn = document.getElementById('expandMapBarBtn');
+  if (barBtn) barBtn.setAttribute('aria-pressed', String(mapExpanded));
+  updateExpandMapControl();
+  if (map) setTimeout(function(){ map.invalidateSize(); updateClipMask(); }, 60);
+}
+
+function buildExpandMapControl(){
+  if (!map || expandMapControl) return;
+  expandMapControl = L.control({ position: 'topright' });
+  expandMapControl.onAdd = function(){
+    var d = L.DomUtil.create('div');
+    L.DomEvent.disableClickPropagation(d);
+    L.DomEvent.disableScrollPropagation(d);
+    return d;
+  };
+  expandMapControl.addTo(map);
+  updateExpandMapControl();
+}
+
+function updateExpandMapControl(){
+  if (!expandMapControl) return;
+  var el = expandMapControl.getContainer();
+  var ico = mapExpanded
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  el.innerHTML = '<button type="button" class="map-ctrl-btn' + (mapExpanded ? ' active' : '') + '" id="mapExpandBtn" title="' + esc(t(mapExpanded ? 'exitFullMapBtn' : 'expandMapBtn')) + '">' + ico + '<span>' + esc(t(mapExpanded ? 'exitFullMapBtn' : 'expandMapBtn')) + '</span></button>';
+  var btn = el.querySelector('#mapExpandBtn');
+  if (btn) btn.onclick = function(){ setMapExpanded(!mapExpanded); };
 }
 
 function buildLayersControl(){
@@ -1571,7 +1640,7 @@ function buildLayersControl(){
   ov[t('layerGdacs')] = gdacsLayer;
   ov[t('layerRegions')] = regionsLayer;
   ov[t('layerBoundary')] = boundaryLayer;
-  layersControl = L.control.layers(map._baseLayers, ov, { collapsed: true }).addTo(map);
+  layersControl = L.control.layers(map._baseLayers, ov, { collapsed: true, position: 'topleft' }).addTo(map);
 }
 
 function updateQuickLayerChips(){
@@ -1851,15 +1920,39 @@ function updateExternalLegend(){
   if (!extLegendControl) {
     extLegendControl = L.control({ position: 'bottomright' });
     extLegendControl.onAdd = function(){
-      var d = L.DomUtil.create('div', 'ext-legend');
+      var d = L.DomUtil.create('div', 'ext-legend-wrap');
       L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
       return d;
     };
     extLegendControl.addTo(map);
   }
   var el = extLegendControl.getContainer();
-  el.style.display = (items.length || hasSpi) ? 'block' : 'none';
-  if (!items.length && !hasSpi) return;
+  var activeCount = items.length + (hasSpi ? 1 : 0);
+  var btnIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>';
+  var countBadge = activeCount > 0 ? (' (' + activeCount + ')') : '';
+  var toggleBtnHtml = '<button type="button" class="map-ctrl-btn' + (extLegendOpen ? ' active' : '') + '" id="mapLegendToggleBtn" aria-expanded="' + String(extLegendOpen) + '">' + btnIco + '<span>' + esc(t('mapLegendBtn')) + countBadge + '</span></button>';
+
+  if (!extLegendOpen) {
+    el.innerHTML = toggleBtnHtml;
+    var tb = el.querySelector('#mapLegendToggleBtn');
+    if (tb) tb.onclick = function(){ extLegendOpen = true; updateExternalLegend(); };
+    return;
+  }
+
+  var faoActive = isProtocolActive('fao_flood');
+  var baseSymHtml =
+    '<div style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #DCE3EA">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:4px">' +
+        PRIORITY_ORDER.map(function(p){ return '<span class="leg-item"><span class="leg-dot" style="background:' + PRIORITY_COLOR[p] + '"></span>' + esc(t(p)) + '</span>'; }).join('') +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:4px 8px">' +
+        '<span class="leg-item"><span class="leg-diamond" style="background:#D9383A"></span>' + esc(t('st_MET')) + '</span>' +
+        '<span class="leg-item"><span class="leg-diamond" style="background:#F58320"></span>' + esc(t('st_WATCH')) + '</span>' +
+        '<span class="leg-item"><span class="leg-diamond" style="background:#116AAB"></span>' + esc(t('st_NOT_MET')) + '</span>' +
+        '<span class="leg-item"><span style="display:inline-block;width:13px;height:3px;background:#0B63A8"></span>' + esc(t('legendRivers')) + '</span>' +
+        '<span class="leg-item"><span style="display:inline-block;width:11px;height:8px;border:1.5px solid ' + (faoActive ? '#F58320' : '#116AAB') + ';background:rgba(87,146,201,.16)"></span>' + esc(t(faoActive ? 'legendBasinFao' : 'legendBasinEdrmc')) + '</span>' +
+      '</div>' +
+    '</div>';
 
   var spiHtml = hasSpi ? (
     '<div style="margin-top:4px"><b style="font-size:11.5px;color:#1C4767">' + esc(t(map.hasLayer(spi3Layer) ? 'layerSpi3' : 'layerSpi1')) + '</b>' +
@@ -1870,13 +1963,24 @@ function updateExternalLegend(){
     '<div style="color:#545454;font-size:10px;margin-top:2px">' + esc(t('extSpiNote')) + '</div></div>'
   ) : '';
 
-  el.innerHTML =
-    '<div class="ext-legend-head"><b style="color:#1C4767">' + esc(t('extLegendTitle')) + '</b><button type="button" class="info-icon-btn js-open-legend-modal" style="padding:1px 6px;font-size:11px">ⓘ</button></div>' +
+  var thematicHtml = (items.length || hasSpi) ? (
     '<div style="color:#B85C10;font-size:10px;margin-bottom:4px">' + esc(t('extForecastWarn')) + '</div>' +
     spiHtml +
     items.map(function(it){
       return '<div style="margin-top:6px"><b style="font-size:11px;color:#1C4767">' + esc(t(it[1])) + '</b><div><img src="' + it[3] + '" alt="" style="display:block;max-height:95px;max-width:225px;margin:3px 0" onerror="this.style.display=\'none\'"></div><div style="color:#545454;font-size:10px">' + esc(t(it[2])) + '</div></div>';
-    }).join('');
+    }).join('')
+  ) : '';
+
+  el.innerHTML =
+    '<div class="ext-legend">' +
+      '<div class="ext-legend-head"><b style="color:#1C4767">' + esc(t('mapLegendTitle')) + '</b><div style="display:flex;align-items:center;gap:4px"><button type="button" class="info-icon-btn js-open-legend-modal" style="padding:1px 6px;font-size:11px">ⓘ</button><button type="button" class="ext-legend-close" id="mapLegendCloseBtn" aria-label="Close">&times;</button></div></div>' +
+      baseSymHtml + thematicHtml +
+    '</div>' + toggleBtnHtml;
+
+  var cb = el.querySelector('#mapLegendCloseBtn');
+  if (cb) cb.onclick = function(){ extLegendOpen = false; updateExternalLegend(); };
+  var tb2 = el.querySelector('#mapLegendToggleBtn');
+  if (tb2) tb2.onclick = function(){ extLegendOpen = false; updateExternalLegend(); };
 }
 
 /* ==================== KPI, IMPACT, ALERTS & SOURCES ==================== */
@@ -2084,6 +2188,7 @@ function applyI18n(){
   document.querySelectorAll('#langSeg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)); });
   populateSelects();
   buildLayersControl();
+  updateExpandMapControl();
   renderMapLegend();
   updateQuickLayerChips();
   updateExternalLegend();
@@ -2164,7 +2269,30 @@ function wireControls(){
   document.addEventListener('click', function(ev){ if (ev.target && ev.target.closest && ev.target.closest('.js-open-legend-modal')) openLegendModal(); });
   document.getElementById('closeLegendModal').addEventListener('click', closeLegendModal);
   document.getElementById('legendModal').addEventListener('click', function(ev){ if (ev.target === this) closeLegendModal(); });
-  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeLegendModal(); });
+  var toggleBelowBtn = document.getElementById('toggleBelowLegendBtn');
+  var belowBox = document.getElementById('mapLegendBox');
+  var closeBelowBtn = document.getElementById('closeBelowLegendBtn');
+  if (toggleBelowBtn && belowBox) {
+    toggleBelowBtn.addEventListener('click', function(){
+      var open = belowBox.hidden;
+      belowBox.hidden = !open;
+      toggleBelowBtn.setAttribute('aria-expanded', String(open));
+    });
+  }
+  if (closeBelowBtn && belowBox) {
+    closeBelowBtn.addEventListener('click', function(){
+      belowBox.hidden = true;
+      if (toggleBelowBtn) toggleBelowBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  var expMapBarBtn = document.getElementById('expandMapBarBtn');
+  if (expMapBarBtn) expMapBarBtn.addEventListener('click', function(){ setMapExpanded(!mapExpanded); });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') {
+      closeLegendModal();
+      if (mapExpanded) setMapExpanded(false);
+    }
+  });
   var expBtn = document.getElementById('exportMenuBtn'), expPanel = document.getElementById('exportMenuPanel');
   expBtn.addEventListener('click', function(ev){ ev.stopPropagation(); var open = !expPanel.classList.contains('open'); expPanel.classList.toggle('open', open); expBtn.setAttribute('aria-expanded', String(open)); });
   document.getElementById('exportCsvBtn').addEventListener('click', function(){ exportEventsCsv(); expPanel.classList.remove('open'); expBtn.setAttribute('aria-expanded', 'false'); });
