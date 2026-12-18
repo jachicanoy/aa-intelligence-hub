@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-17 23:57 UTC",
+  "checked_utc": "2026-12-18 16:53 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -17,27 +17,27 @@
       "name": "Ethiopian DRM Commission (EDRMC)",
       "category": "National DRM",
       "url": "https://drmfss.gov.et/",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "OFFLINE",
       "items": [],
-      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "id": "mowe",
       "name": "Ministry of Water and Energy (MoWE)",
       "category": "National Hydrology",
       "url": "https://www.mowe.gov.et/",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "OFFLINE",
       "items": [],
-      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      "error": "<urlopen error [Errno -5] No address associated with hostname>"
     },
     {
       "id": "ephi",
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "HTTP Error 403: Forbidden"
@@ -47,7 +47,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -83,33 +83,33 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "ONLINE",
       "items": [
         {
-          "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Somali",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-somali"
+          "date": "Fri, 18 Dec 2026",
+          "title": "Sudan Emergency: Population movements from Sudan (14 December 2026)",
+          "url": "https://reliefweb.int/report/sudan/sudan-emergency-population-movements-sudan-14-december-2026"
         },
         {
           "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Tigrigna",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-tigrigna"
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern [EN/SO/Tigrigna/Afaan Oromo/Amharic]",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-ensotigrignaafaan-oromoamharic"
         },
         {
           "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Afaan Oromo",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-afaan-oromo"
+          "title": "UNICEF Ethiopia Situation Report No. 5 (September - October 2026)",
+          "url": "https://reliefweb.int/report/ethiopia/unicef-ethiopia-situation-report-no-5-september-october-2026"
         },
         {
           "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Amharic",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-amharic"
+          "title": "Kenya: Humanitarian situation of displaced people in Moyale, Marsabit County Flash Update No. 3 (17 December 2026)",
+          "url": "https://reliefweb.int/report/kenya/kenya-humanitarian-situation-displaced-people-moyale-marsabit-county-flash-update-no-3-17-december-2026"
         },
         {
           "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern ENG",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-eng"
+          "title": "Sudan | Conflict and population displacement (November 2026) - DG ECHO Daily Map | 02/12/2026",
+          "url": "https://reliefweb.int/map/sudan/sudan-conflict-and-population-displacement-november-2026-dg-echo-daily-map-02122026"
         }
       ],
       "http_status": 200
@@ -119,7 +119,7 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-17 23:57 UTC",
+      "checked_utc": "2026-12-18 16:53 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200
