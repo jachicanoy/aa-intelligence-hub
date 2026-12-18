@@ -1,0 +1,614 @@
+{
+  "season": "Bega (OND) 2026",
+  "updated_utc": "2026-12-17 23:57 UTC",
+  "is_sample_evaluation": false,
+  "active_protocols": [
+    "edrmc_flood"
+  ],
+  "scope_note": {
+    "en": "Official active protocol confirmed with Ethiopia team: EDRMC National Flood Anticipatory Action Framework (September 2026). Additional frameworks (FAO Flood, EDRMC Drought, OCHA/CERF Drought) are kept modularly disabled and can be re-enabled in configuration as confirmed.",
+    "es": "Protocolo oficial vigente confirmado con el equipo de Etiopía: Marco Nacional de Acción Anticipatoria por Inundaciones de EDRMC (septiembre de 2026). Los demás marcos (FAO Inundaciones, EDRMC Sequía, OCHA/CERF Sequía) permanecen desactivados de forma reversible y pueden reactivarse en configuración si se confirman.",
+    "fr": "Protocole officiel actif confirmé avec l’équipe Éthiopie : Cadre national d’Action Anticipatoire Inondations EDRMC (septembre 2026). Les autres cadres restent désactivés de manière réversible et peuvent être réactivés par configuration si confirmés."
+  },
+  "data_provenance": "Live ECMWF 7d rainfall forecast + Copernicus GloFAS v4 (1991–2025 RP5 + 15d ensemble) + ERA5/Open-Meteo quantitative SPI-1/SPI-3 + NOAA CPC Niño 3.4 + BoM weekly IOD + official EDRMC National Flood AA Framework (Sep 2026, Annex 1) thresholds.",
+  "noaa_nino34": {
+    "date": "09DEC2026",
+    "nino34_anom_c": 3.6,
+    "source": "NOAA CPC wksst9120.for"
+  },
+  "bom_iod": {
+    "week_start": "2026-12-07",
+    "week_end": "2026-12-13",
+    "dmi_c": 0.41,
+    "prev_dmi_c": 0.44,
+    "phase": "POSITIVE",
+    "source": "BoM IDCK000072/iod_1.txt"
+  },
+  "protocols": {
+    "fao_flood": {
+      "id": "fao_flood",
+      "enabled": false,
+      "hazard": "FLOOD",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "lead_time_p1": "1–2 months",
+      "lead_time_p2": "7–15 days (MoWE 1–3d)",
+      "basins_count": 4,
+      "woredas_count": 26,
+      "logic_p1": {
+        "en": "FAO Bega OND 2026 Readiness: GHACOF ≥ 60% above-normal AND (ENSO ≥ 60% El Niño OR Positive IOD ≥ +0.40°C) + SPI-1 wet-tail signal across 4 priority basins (26 woredas).",
+        "es": "Preparación FAO Bega OND 2026: GHACOF ≥ 60% sobre lo normal Y (ENSO El Niño O IOD positivo ≥ +0,40 °C) + señal húmeda SPI-1 en 4 cuencas prioritarias (26 woredas).",
+        "fr": "Préparation FAO Bega OND 2026 : GHACOF ≥ 60% au-dessus de la normale ET (ENSO El Niño OU IOD positif ≥ +0,40 °C) + signal humide SPI-1 sur 4 bassins prioritaires (26 woredas)."
+      },
+      "logic_p2": {
+        "en": "FAO Activation: Copernicus GloFAS v4 ensemble prob. ≥ 50% exceeding 5-year RP (1991–2025 reanalysis) OR Google Flood Hub warning level, confirmed by MoWE river gauges.",
+        "es": "Activación FAO: probabilidad del ensamble Copernicus GloFAS v4 ≥ 50% superando el TR de 5 años (reanálisis 1991–2025) O alerta Google Flood Hub, confirmado por MoWE.",
+        "fr": "Activation FAO : probabilité d’ensemble Copernicus GloFAS v4 ≥ 50% dépassant la période de retour 5 ans (1991–2025) OU alerte Google Flood Hub, confirmée par MoWE."
+      },
+      "indicators_p1": [
+        {
+          "id": "ghacof",
+          "name": {
+            "en": "GHACOF74 Seasonal Outlook (ICPAC)",
+            "es": "Pronóstico estacional GHACOF74 (ICPAC)",
+            "fr": "Prévision saisonnière GHACOF74 (ICPAC)"
+          },
+          "threshold": "≥ 60% prob. above-normal OND rainfall",
+          "current_value": "90% probability of enhanced OND rainfall over southern Ethiopia (GHACOF74)",
+          "status": "MET"
+        },
+        {
+          "id": "enso_iod_fao",
+          "name": {
+            "en": "ENSO (NOAA CPC live) / IOD (BoM live)",
+            "es": "ENSO (NOAA CPC en vivo) / IOD (BoM en vivo)",
+            "fr": "ENSO (NOAA CPC en direct) / IOD (BoM en direct)"
+          },
+          "threshold": "El Niño (Niño 3.4 ≥ +0.5°C) OR Positive IOD (DMI ≥ +0.40°C)",
+          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD)",
+          "status": "MET"
+        },
+        {
+          "id": "spi1_wet",
+          "name": {
+            "en": "SPI-1 Wet-Tail Signal (30-day live)",
+            "es": "Señal húmeda SPI-1 (30 días en vivo)",
+            "fr": "Signal humide SPI-1 (30 jours en direct)"
+          },
+          "threshold": "SPI-1 ≥ +1.0 wet anomaly in upstream/priority basins",
+          "current_value": "0 of 14 regions with wet SPI-1 ≥ +1.0 (max: Somali = +0.92)",
+          "status": "NOT_MET"
+        }
+      ],
+      "indicators_p2": [
+        {
+          "id": "glofas_fao",
+          "name": {
+            "en": "Copernicus GloFAS v4 Discharge (4 FAO basins)",
+            "es": "Caudal Copernicus GloFAS v4 (4 cuencas FAO)",
+            "fr": "Débit Copernicus GloFAS v4 (4 bassins FAO)"
+          },
+          "threshold": "Ensemble prob. ≥ 50% exceeding empirical 5-yr RP",
+          "current_value": "0 of 8 points ≥ 50% (FAO 4 priority basins: 0/4; max prob: 0%)",
+          "status": "NOT_MET"
+        },
+        {
+          "id": "flood_hub",
+          "name": {
+            "en": "Google Flood Hub Gauges (~7d lead)",
+            "es": "Estaciones Google Flood Hub (~7 días)",
+            "fr": "Stations Google Flood Hub (~7 j)"
+          },
+          "threshold": "Multi-gauge warning level reached",
+          "current_value": "Direct verification link provided per station (no public unauthenticated JSON feed)",
+          "status": "WATCH"
+        },
+        {
+          "id": "mowe",
+          "name": {
+            "en": "MoWE Hydrometric Confirmation (1–3d)",
+            "es": "Confirmación hidrométrica MoWE (1–3 días)",
+            "fr": "Confirmation hydrométrique MoWE (1–3 j)"
+          },
+          "threshold": "Observed/forecast level above MoWE warning threshold",
+          "current_value": "Pending institutional MoWE endpoint (portal checked daily)",
+          "status": "WATCH"
+        }
+      ]
+    },
+    "edrmc_flood": {
+      "id": "edrmc_flood",
+      "enabled": true,
+      "hazard": "FLOOD",
+      "hazard_scope": "Riverine floods (8 national river basins — Annex 1)",
+      "document_ref": "EDRMC National Flood Anticipatory Action Framework for Ethiopia (September 2026)",
+      "alert_level": "Advisory",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "lead_time_p1": "1 month pre-season",
+      "lead_time_p2": "7-day lead time (exceptional rainfall)",
+      "basins_count": 8,
+      "stop_mechanism": {
+        "en": "Day-4 Stopping Mechanism (Section 5.3): High-regret actions are halted on day 4 of the 7–0d implementation window if real-time monitoring shows reduced flood risk. Deactivation is formally issued by EDRMC on AAsTWG consensus, followed by an After-Action Review (AAR) within 30 days.",
+        "es": "Mecanismo de Parada al Día 4 (Sección 5.3): Las acciones de alto riesgo («high-regret») se detienen al 4.º día de la ventana de implementación (7–0 días) si el monitoreo en tiempo real muestra reducción del riesgo. La desactivación es formalizada por EDRMC por consenso del AAsTWG, con revisión post-acción (AAR) en 30 días.",
+        "fr": "Mécanisme d’arrêt au Jour 4 (Section 5.3) : Les actions à fort regret sont suspendues au 4e jour de la fenêtre de mise en œuvre (7–0 j) si le suivi en temps réel indique une baisse du risque. Désactivation officielle par l’EDRMC sur consensus de l’AAsTWG, suivie d’une revue après action (AAR) sous 30 jours."
+      },
+      "alert_levels_table": [
+        {
+          "level": "Advisory",
+          "status": "Elevated risk",
+          "actor": "MoWE and EMI",
+          "action": "Technical update and monitoring"
+        },
+        {
+          "level": "Watch",
+          "status": "Pre-activation / Readiness",
+          "actor": "AA Technical Group (AAsTWG)",
+          "action": "Coordination and preparedness meeting"
+        },
+        {
+          "level": "Activation",
+          "status": "Trigger reached",
+          "actor": "EDRMC / RDRMCs",
+          "action": "Release trigger statement & activate anticipatory actions"
+        },
+        {
+          "level": "Implementation",
+          "status": "Trigger reached (7–0d)",
+          "actor": "Sub-national DRM & partners",
+          "action": "Full operational delivery of AA (Day-4 stop check for high-regret)"
+        }
+      ],
+      "logic_p1": {
+        "en": "EDRMC National Flood AA Framework (September 2026) — Stage I General Readiness (Section 4.1.1): Triggered 1 month pre-season by EMI seasonal tercile probabilities (dominant homogeneity box per basin): Kiremt (JJAS) & Belg (FMAM): AN+N ≥ 75% & AN ≥ 25%; Bega (OND): AN+N ≥ 85% & AN ≥ 25%.",
+        "es": "Marco Nacional de AA por Inundaciones EDRMC (septiembre de 2026) — Fase I Preparación General (Sección 4.1.1): Activada 1 mes antes de la temporada con terciles estacionales de EMI (caja homogénea dominante por cuenca): Kiremt (JJAS) y Belg (FMAM): SN+N ≥ 75% y SN ≥ 25%; Bega (OND): SN+N ≥ 85% y SN ≥ 25%.",
+        "fr": "Cadre national AA Inondations EDRMC (septembre 2026) — Phase I Préparation générale (Section 4.1.1) : Déclenchée 1 mois avant la saison via terciles EMI (boîte homogène dominante par bassin) : Kiremt (JJAS) & Belg (FMAM) : SN+N ≥ 75% et SN ≥ 25% ; Bega (OND) : SN+N ≥ 85% et SN ≥ 25%."
+      },
+      "logic_p2": {
+        "en": "EDRMC Stage II Activation Phase (Section 4.1.2 & Annex 1): 7-day lead-time forecast of exceptional rainfall exceeding monthly basin-level P90 (peak months) or P99 (onset/cessation months) thresholds across the 8 national river basins, validated by AAsTWG and cross-checked with hydrological models & MoWE river gauges.",
+        "es": "Fase II Activación EDRMC (Sección 4.1.2 y Anexo 1): Pronóstico a 7 días de lluvia excepcional que supere los umbrales mensuales por cuenca P90 (meses pico) o P99 (inicio y fin de temporada) en las 8 cuencas nacionales, validado por el AAsTWG y contrastado con modelos hidrológicos y aforos de MoWE.",
+        "fr": "Phase II Activation EDRMC (Section 4.1.2 & Annexe 1) : Prévision à 7 jours de pluies exceptionnelles dépassant les seuils mensuels par bassin P90 (mois de pic) ou P99 (début/fin de saison) sur les 8 bassins nationaux, validée par l’AAsTWG et recoupée avec les modèles hydrologiques et stations MoWE."
+      },
+      "indicators_p1": [
+        {
+          "id": "emi_terciles",
+          "name": {
+            "en": "EMI Seasonal Tercile Outlook (1-month lead, Stage I)",
+            "es": "Pronóstico estacional por terciles EMI (1 mes, Fase I)",
+            "fr": "Prévision saisonnière par terciles EMI (1 mois, Phase I)"
+          },
+          "threshold": "Bega OND: AN+N ≥ 85% & AN ≥ 25% · Kiremt/Belg: ≥ 75% & ≥ 25%",
+          "current_value": "Bega OND readiness active across Annex 1 basins · Climate context: Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD)",
+          "status": "MET"
+        }
+      ],
+      "indicators_p2": [
+        {
+          "id": "ecmwf_7d",
+          "name": {
+            "en": "7-Day Exceptional Rainfall Forecast vs Annex 1 P90/P99 (live ECMWF)",
+            "es": "Pronóstico de lluvia excepcional a 7 días vs P90/P99 Anexo 1 (ECMWF en vivo)",
+            "fr": "Prévision pluie exceptionnelle 7 j vs P90/P99 Annexe 1 (ECMWF en direct)"
+          },
+          "threshold": "Basin & month P90/P99 threshold (39.0–111.0 mm, Annex 1)",
+          "current_value": "Max 7d ECMWF forecast: 12.4 mm in Omo-Gibe (past 7d max: 9.8 mm)",
+          "status": "NOT_MET"
+        },
+        {
+          "id": "glofas_mowe_support",
+          "name": {
+            "en": "Hydrological Cross-Check: Copernicus GloFAS v4 (15d) & MoWE Gauges",
+            "es": "Contrastación hidrológica: Copernicus GloFAS v4 (15d) y estaciones MoWE",
+            "fr": "Recoupement hydrologique : Copernicus GloFAS v4 (15 j) & stations MoWE"
+          },
+          "threshold": "River level / discharge verification (empirical 5-yr RP reference)",
+          "current_value": "0/8 stations ≥ 50% > RP5 (max prob: 0%) · MoWE telemetry pending institutional feed",
+          "status": "NOT_MET"
+        },
+        {
+          "id": "imerg_obs",
+          "name": {
+            "en": "Satellite Rainfall Observation (NASA GPM IMERG + Past 7d)",
+            "es": "Observación satelital de lluvia (NASA GPM IMERG + últimos 7d)",
+            "fr": "Observation satellitaire pluie (NASA GPM IMERG + 7 j écoulés)"
+          },
+          "threshold": "Spatial confirmation of heavy rainfall over upstream catchments",
+          "current_value": "NASA GIBS IMERG active on map · Max past-7d observed: 9.8 mm",
+          "status": "NOT_MET"
+        }
+      ]
+    },
+    "edrmc_drought": {
+      "id": "edrmc_drought",
+      "enabled": false,
+      "hazard": "DROUGHT",
+      "phase1_status": "MET",
+      "phase2_status": "MET",
+      "lead_time_p1": "4–6 months",
+      "lead_time_p2": "3 → 1 months (NTWG rule)",
+      "logic_p1": {
+        "en": "EDRMC Common Framework for Drought AA (May 2024): Stage I Readiness uses NOAA CPC ENSO (El Niño → Kiremt JJAS drought watch; La Niña → Bega OND / Belg FMAM watch) + BoM IOD (Negative/Neutral amplifies OND/Belg drought).",
+        "es": "Marco Común de AA por Sequía EDRMC (mayo 2024): Fase I usa ENSO NOAA CPC (El Niño → sequía Kiremt JJAS; La Niña → Bega OND / Belg FMAM) + IOD BoM (Negativo/Neutro amplifica sequía OND/Belg).",
+        "fr": "Cadre commun AA Sécheresse EDRMC (mai 2024) : Phase I via ENSO NOAA CPC (El Niño → Kiremt JJAS ; La Niña → Bega OND / Belg FMAM) + IOD BoM (Négatif/Neutre amplifie la sécheresse OND/Belg)."
+      },
+      "logic_p2": {
+        "en": "EDRMC Zonal Trigger (Admin 2): >50% of zone with ≥45% prob. below-normal rainfall (EMI) AND SPI-3 < -1.0 (ICPAC/observed), governed by the NTWG 3m/2m/1m Stopping Rule.",
+        "es": "Disparador Zonal EDRMC (Admin 2): >50% de la zona con ≥45% prob. bajo lo normal (EMI) Y SPI-3 < -1,0, regido por la Regla de Parada NTWG (3m / 2m / 1m).",
+        "fr": "Déclencheur zonal EDRMC (Admin 2) : >50% de la zone avec ≥45% prob. déficitaire (EMI) ET SPI-3 < -1,0, encadré par la règle d’arrêt NTWG (3m / 2m / 1m)."
+      },
+      "indicators_p1": [
+        {
+          "id": "drought_enso_live",
+          "name": {
+            "en": "NOAA CPC ENSO Weekly Niño 3.4 (live)",
+            "es": "ENSO Semanal Niño 3.4 NOAA CPC (en vivo)",
+            "fr": "ENSO Hebdomadaire Niño 3.4 NOAA CPC (en direct)"
+          },
+          "threshold": "Kiremt: El Niño ≥ +0.5°C · Bega/Belg: La Niña ≤ -0.5°C",
+          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) — Active readiness watch for Kiremt drought risk",
+          "status": "MET"
+        },
+        {
+          "id": "drought_iod_live",
+          "name": {
+            "en": "BoM Weekly Indian Ocean Dipole — IOD / DMI (live)",
+            "es": "Dipolo del Océano Índico semanal — BoM IOD/DMI (en vivo)",
+            "fr": "Dipôle de l’océan Indien hebdomadaire — BoM IOD/DMI (en direct)"
+          },
+          "threshold": "Bega/Belg dry risk: Negative IOD (≤ -0.40°C) or Neutral + La Niña",
+          "current_value": "DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD) — Positive phase favors OND rainfall, NOT dry-bias",
+          "status": "NOT_MET"
+        }
+      ],
+      "indicators_p2": [
+        {
+          "id": "spi3_live",
+          "name": {
+            "en": "Quantitative SPI-3 across 14 Regions (90-day live)",
+            "es": "SPI-3 cuantitativo en 14 regiones (90 días en vivo)",
+            "fr": "SPI-3 quantitatif sur 14 régions (90 jours en direct)"
+          },
+          "threshold": "SPI-3 < -1.0 (moderate-to-extreme meteorological drought)",
+          "current_value": "8 of 14 regions with SPI-3 < -1.0 (Addis Ababa -2.92, Amhara -1.87, Benishangul-Gumuz -2.92, Central Ethiopia -2.92)",
+          "status": "MET"
+        },
+        {
+          "id": "emi_zonal",
+          "name": {
+            "en": "EMI Zonal Ensemble Forecast (2–3m lead)",
+            "es": "Pronóstico en ensamble zonal EMI (2–3 meses)",
+            "fr": "Prévision d’ensemble zonale EMI (2–3 mois)"
+          },
+          "threshold": ">50% of Admin 2 zone with ≥45% below-normal probability",
+          "current_value": "Pending institutional EMI zonal feed (portal ethiomet.gov.et monitored daily)",
+          "status": "WATCH"
+        }
+      ]
+    },
+    "cerf_drought": {
+      "id": "cerf_drought",
+      "enabled": false,
+      "hazard": "DROUGHT",
+      "phase1_status": "MET",
+      "phase2_status": "WATCH",
+      "lead_time_p1": "Seasonal outlook",
+      "lead_time_p2": "Dual Trigger (IPC + Climate)",
+      "logic_p1": {
+        "en": "OCHA / CERF Ethiopia Drought AA Framework — Climate Condition (Admin 1): ≥50% probability of below-normal rainfall in ≥2 seasonal forecasts OR confirmed drought shock driving acute food insecurity.",
+        "es": "Marco de AA por Sequía OCHA / CERF Etiopía — Condición Climática (Admin 1): ≥50% prob. de lluvia bajo lo normal en ≥2 pronósticos estacionales O choque de sequía confirmado.",
+        "fr": "Cadre AA Sécheresse OCHA / CERF Éthiopie — Condition Climatique (Admin 1) : ≥50% prob. déficitaire dans ≥2 prévisions OU choc sécheresse confirmé."
+      },
+      "logic_p2": {
+        "en": "OCHA / CERF Food Security Condition (Admin 1): ≥20% of regional population in IPC Phase 4+ OR (≥30% in IPC Phase 3+ AND ≥+5 percentage-point deterioration), paired with SPI-3 / drought driver.",
+        "es": "Condición de Seguridad Alimentaria OCHA / CERF (Admin 1): ≥20% de población en IPC Fase 4+ O (≥30% en IPC Fase 3+ Y deterioro ≥ +5 puntos porcentuales), combinado con SPI-3 / sequía.",
+        "fr": "Condition Sécurité Alimentaire OCHA / CERF (Admin 1) : ≥20% de population en IPC Phase 4+ OU (≥30% en IPC Phase 3+ ET hausse ≥ +5 pts), combinée au SPI-3 / sécheresse."
+      },
+      "indicators_p1": [
+        {
+          "id": "cerf_climate",
+          "name": {
+            "en": "Climate Driver: ENSO + SPI-3 Deficit (live)",
+            "es": "Impulsor climático: ENSO + Déficit SPI-3 (en vivo)",
+            "fr": "Facteur climatique : ENSO + Déficit SPI-3 (en direct)"
+          },
+          "threshold": "≥50% below-normal in ≥2 forecasts OR SPI-3 < -1.0 drought shock",
+          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · 8 of 14 regions with SPI-3 < -1.0 (Addis Ababa -2.92, Amhara -1.87, Benishangul-Gumuz -2.92, Central Ethiopia -2.92)",
+          "status": "MET"
+        }
+      ],
+      "indicators_p2": [
+        {
+          "id": "cerf_ipc_live",
+          "name": {
+            "en": "IPC / FEWS NET Acute Food Insecurity & GDACS Drought",
+            "es": "Inseguridad alimentaria aguda IPC/FEWS NET y GDACS Sequía",
+            "fr": "Insécurité alimentaire aiguë IPC/FEWS NET & GDACS Sécheresse"
+          },
+          "threshold": "≥20% IPC 4+ OR (≥30% IPC 3+ & +5pp increase)",
+          "current_value": "GDACS Orange Drought DR-1027450 active; IFRC DREF MDRET042 reports >3.5M affected across Oromia/Amhara/Tigray/Afar/Somali",
+          "status": "WATCH"
+        }
+      ]
+    }
+  },
+  "stage1_seasonal_thresholds": [
+    {
+      "season": "Kiremt (JJAS)",
+      "months": "Jun–Sep",
+      "an_plus_n_min": 75,
+      "an_min": 25
+    },
+    {
+      "season": "Belg (FMAM)",
+      "months": "Feb–May",
+      "an_plus_n_min": 75,
+      "an_min": 25
+    },
+    {
+      "season": "Bega (OND)",
+      "months": "Oct–Nov (Oct–Jan)",
+      "an_plus_n_min": 85,
+      "an_min": 25
+    }
+  ],
+  "basins": [
+    {
+      "basin_name": "Wabi Shebelle",
+      "fao_ond_2026": true,
+      "active_seasons": [
+        "Belg (FMAM)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Nov: 63.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 64.6,
+      "peak_forecast_m3s": 64.6,
+      "rp5_m3s": 1249.9,
+      "rain_past_7d_mm": 0.3,
+      "rain_7d_mm": 0.0,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
+      "priority_woredas_note": "Kelafo, Mustahil, Gode, Ferfer (Shabelle/Afder/Liban)",
+      "reporting_point": "Wabi Shebelle at Gode",
+      "thresholds_mm": {
+        "Mar": "59.0 (P99)",
+        "Apr": "48.0 (P90)",
+        "May": "72.0 (P99)",
+        "Oct": "40.0 (P90)",
+        "Nov": "63.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Genale-Dawa",
+      "fao_ond_2026": true,
+      "active_seasons": [
+        "Belg (FMAM)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Nov: 89.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 76.3,
+      "peak_forecast_m3s": 76.3,
+      "rp5_m3s": 2299.4,
+      "rain_past_7d_mm": 9.8,
+      "rain_7d_mm": 0.6,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.6 mm)",
+      "priority_woredas_note": "Dolo Ado, Liban & Afder lowlands",
+      "reporting_point": "Genale-Dawa at Dolo Ado",
+      "thresholds_mm": {
+        "Mar": "102.0 (P99)",
+        "Apr": "69.0 (P90)",
+        "May": "111.0 (P99)",
+        "Oct": "58.0 (P90)",
+        "Nov": "89.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Baro-Akobo",
+      "fao_ond_2026": true,
+      "active_seasons": [
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Oct: 88.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 46.5,
+      "peak_forecast_m3s": 46.5,
+      "rp5_m3s": 2002.6,
+      "rain_past_7d_mm": 0.1,
+      "rain_7d_mm": 0.4,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.4 mm)",
+      "priority_woredas_note": "Itang, Jikawo, Lare, Gog, Jor, Wanthoa, Gambella Zuria",
+      "reporting_point": "Baro River at Gambella",
+      "thresholds_mm": {
+        "Jun": "98.0 (P99)",
+        "Jul": "73.0 (P90)",
+        "Aug": "76.0 (P90)",
+        "Sep": "94.0 (P99)",
+        "Oct": "88.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Omo-Gibe",
+      "fao_ond_2026": true,
+      "active_seasons": [
+        "Belg (FMAM)",
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Nov: 65.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 521.4,
+      "peak_forecast_m3s": 521.4,
+      "rp5_m3s": 4555.2,
+      "rain_past_7d_mm": 0.8,
+      "rain_7d_mm": 12.4,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 12.4 mm)",
+      "priority_woredas_note": "Dasenech / South Omo (caution: Gibe III & Koysha regulated)",
+      "reporting_point": "Lower Omo at Omorate (Dasenech)",
+      "thresholds_mm": {
+        "Mar": "54.0 (P99)",
+        "Apr": "51.0 (P90)",
+        "May": "80.0 (P99)",
+        "Jun": "74.0 (P99)",
+        "Jul": "71.0 (P90)",
+        "Aug": "66.0 (P90)",
+        "Sep": "70.0 (P99)",
+        "Oct": "56.0 (P90)",
+        "Nov": "65.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Awash",
+      "fao_ond_2026": false,
+      "active_seasons": [
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Oct: 65.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 6.3,
+      "peak_forecast_m3s": 11.6,
+      "rp5_m3s": 1283.7,
+      "rain_past_7d_mm": 1.1,
+      "rain_7d_mm": 1.0,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 1.0 mm)",
+      "priority_woredas_note": "Amibara, Asayita, Dubti, Gewane (Afar Zones 1 & 3)",
+      "reporting_point": "Awash River at Dubti",
+      "thresholds_mm": {
+        "Jun": "42.0 (P99)",
+        "Jul": "66.0 (P90)",
+        "Aug": "69.0 (P90)",
+        "Sep": "68.0 (P99)",
+        "Oct": "65.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Abay (Blue Nile)",
+      "fao_ond_2026": false,
+      "active_seasons": [
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Oct: 67.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 107.9,
+      "peak_forecast_m3s": 107.9,
+      "rp5_m3s": 1260.8,
+      "rain_past_7d_mm": 0.0,
+      "rain_7d_mm": 1.5,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 1.5 mm)",
+      "priority_woredas_note": "Lake Tana floodplain: Fogera, Libo Kemkem, Dera, Dembia",
+      "reporting_point": "Abay / Blue Nile at Bahir Dar",
+      "thresholds_mm": {
+        "Jun": "70.6 (P99)",
+        "Jul": "84.7 (P90)",
+        "Aug": "83.0 (P90)",
+        "Sep": "76.0 (P99)",
+        "Oct": "67.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Rift Valley",
+      "fao_ond_2026": false,
+      "active_seasons": [
+        "Belg (FMAM)",
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Nov: 69.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 0.4,
+      "peak_forecast_m3s": 0.4,
+      "rp5_m3s": 5.5,
+      "rain_past_7d_mm": 1.3,
+      "rain_7d_mm": 3.1,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 3.1 mm)",
+      "priority_woredas_note": "Bilate Zuria, Siltie, Halaba, Lake Abaya / Chamo shorelines",
+      "reporting_point": "Bilate / Lake Abaya (Rift Valley)",
+      "thresholds_mm": {
+        "Mar": "52.0 (P99)",
+        "Apr": "55.0 (P90)",
+        "May": "77.0 (P99)",
+        "Jun": "54.0 (P99)",
+        "Jul": "40.0 (P90)",
+        "Aug": "39.0 (P90)",
+        "Sep": "49.0 (P99)",
+        "Oct": "73.0 (P90)",
+        "Nov": "69.0 (P99)"
+      }
+    },
+    {
+      "basin_name": "Tekeze",
+      "fao_ond_2026": false,
+      "active_seasons": [
+        "Kiremt (JJAS)",
+        "Bega (OND)"
+      ],
+      "tier": "LOW",
+      "phase1_status": "MET",
+      "phase2_status": "NOT_MET",
+      "edrmc_rain_exceeded": false,
+      "active_rain_threshold_label": "Oct: 61.0 (P99)",
+      "glofas_prob_5yr": 0,
+      "glofas_threshold_pct": 50,
+      "current_q_m3s": 186.5,
+      "peak_forecast_m3s": 186.5,
+      "rp5_m3s": 3267.9,
+      "rain_past_7d_mm": 0.0,
+      "rain_7d_mm": 0.2,
+      "mowe_status": "MoWE telemetry pending",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.2 mm)",
+      "priority_woredas_note": "Northern highland catchments",
+      "reporting_point": "Tekeze at Embamadre",
+      "thresholds_mm": {
+        "Jun": "68.0 (P99)",
+        "Jul": "80.0 (P90)",
+        "Aug": "86.0 (P90)",
+        "Sep": "78.0 (P99)",
+        "Oct": "61.0 (P99)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Impactos reportados (Impacts/<ID>.json) — 12 claves",
+  "x-key-order": [
+    "EVENT_ID",
+    "AS_OF_DATE",
+    "DEATHS",
+    "INJURIES",
+    "AFFECTED_PERSONS",
+    "AFFECTED_FAMILIES",
+    "DISPLACED_PERSONS",
+    "EVACUATED_PERSONS",
+    "SCOPE",
+    "SOURCE",
+    "SOURCE_URL",
+    "NOTES"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "EVENT_ID",
+    "AS_OF_DATE",
+    "DEATHS",
+    "INJURIES",
+    "AFFECTED_PERSONS",
+    "AFFECTED_FAMILIES",
+    "DISPLACED_PERSONS",
+    "EVACUATED_PERSONS",
+    "SCOPE",
+    "SOURCE",
+    "SOURCE_URL",
+    "NOTES"
+  ],
+  "properties": {
+    "EVENT_ID": {
+      "type": "string"
+    },
+    "AS_OF_DATE": {
+      "type": "string"
+    },
+    "SCOPE": {
+      "enum": [
+        "PARTIAL",
+        "CONSOLIDATED"
+      ]
+    },
+    "SOURCE": {
+      "type": "string"
+    },
+    "SOURCE_URL": {
+      "type": "string"
+    },
+    "NOTES": {
+      "type": "string"
+    },
+    "DEATHS": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "INJURIES": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "AFFECTED_PERSONS": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "AFFECTED_FAMILIES": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "DISPLACED_PERSONS": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "EVACUATED_PERSONS": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "x-rules": "Solo cifras reportadas. null = no reportado; 0 = reportado como cero. Enteros no negativos. Personas y familias nunca se convierten. La cifra más reciente reemplaza a la anterior."
+}

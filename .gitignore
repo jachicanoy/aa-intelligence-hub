@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+~$*.docx
+~$*.pptx
+~$*.xlsx
+.DS_Store
+Thumbs.db
+.vscode/

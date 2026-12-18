@@ -1,0 +1,128 @@
+{
+  "checked_utc": "2026-12-17 23:57 UTC",
+  "channels": [
+    {
+      "id": "emi",
+      "name": "Ethiopian Meteorology Institute (EMI)",
+      "category": "National Met",
+      "url": "https://www.ethiomet.gov.et/",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "ONLINE",
+      "items": [],
+      "http_status": 200,
+      "portal_title": "Ethiopian Meteorological Institute"
+    },
+    {
+      "id": "edrmc",
+      "name": "Ethiopian DRM Commission (EDRMC)",
+      "category": "National DRM",
+      "url": "https://drmfss.gov.et/",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "id": "mowe",
+      "name": "Ministry of Water and Energy (MoWE)",
+      "category": "National Hydrology",
+      "url": "https://www.mowe.gov.et/",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "id": "ephi",
+      "name": "Ethiopian Public Health Institute (EPHI)",
+      "category": "National Health",
+      "url": "https://ephi.gov.et/",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ifrc_go",
+      "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
+      "category": "Humanitarian",
+      "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "ONLINE",
+      "items": [
+        {
+          "date": "2026-03-10",
+          "title": "ETH: Landslide - 03-2026 - Gamo, South Ethiopia region",
+          "url": "https://go.ifrc.org/emergencies/7841"
+        },
+        {
+          "date": "2025-07-16",
+          "title": "ETH: Storm Surge - 07-2025 - Wind storm ",
+          "url": "https://go.ifrc.org/emergencies/7570"
+        },
+        {
+          "date": "2025-01-03",
+          "title": "ETH: Earthquake - 01-2025 - Ethiopia Earthquake",
+          "url": "https://go.ifrc.org/emergencies/7276"
+        },
+        {
+          "date": "2024-08-21",
+          "title": "ETH: Flood - 08-2024 - Flood AA",
+          "url": "https://go.ifrc.org/emergencies/7120"
+        },
+        {
+          "date": "2024-07-22",
+          "title": "ETH: Landslide and Windstorm - 07-2024 - ETHIOPIA LANDSLIDE",
+          "url": "https://go.ifrc.org/emergencies/7078"
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "id": "reliefweb_rss",
+      "name": "OCHA ReliefWeb Ethiopia RSS",
+      "category": "Humanitarian",
+      "url": "https://reliefweb.int/updates/rss.xml?country=87",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "ONLINE",
+      "items": [
+        {
+          "date": "Thu, 17 Dec 2026",
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Somali",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-somali"
+        },
+        {
+          "date": "Thu, 17 Dec 2026",
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Tigrigna",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-tigrigna"
+        },
+        {
+          "date": "Thu, 17 Dec 2026",
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Afaan Oromo",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-afaan-oromo"
+        },
+        {
+          "date": "Thu, 17 Dec 2026",
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern Amharic",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-amharic"
+        },
+        {
+          "date": "Thu, 17 Dec 2026",
+          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern ENG",
+          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-eng"
+        }
+      ],
+      "http_status": 200
+    },
+    {
+      "id": "ethiopian_reporter",
+      "name": "The Ethiopian Reporter (Press RSS)",
+      "category": "Verified Press",
+      "url": "https://www.thereporterethiopia.com/feed/",
+      "checked_utc": "2026-12-17 23:57 UTC",
+      "status": "ONLINE",
+      "items": [],
+      "http_status": 200
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Plantilla de workflow para una fuente oficial (GitHub Actions).
+# Autor: Jerson ACHICANOY (3iS), dic-2026.
+# - Cron en UTC: 06:15 Bogotá/Lima = 11:15 UTC. Evitar el minuto 0 (los crons son de mejor esfuerzo).
+# - Programar las fuentes ANTES de la corrida diaria de IA para que lea datos frescos.
+# - Grupo de concurrencia PROPIO + reintento: seguro porque este workflow solo escribe en su carpeta.
+name: Alertas FUENTE_X
+
+on:
+  schedule:
+    - cron: "15 11 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_fuente_x.py"
+      - ".github/workflows/fetch-fuente-x.yml"
+      - "region_proyecto.geojson"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write          # la organización puede tener el token en solo lectura por defecto
+
+concurrency:
+  group: fetch-fuente-x
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install shapely
+      - run: python scripts/fetch_fuente_x.py
+      - name: Commit y push solo si hubo cambios (con reintento)
+        run: |
+          git config user.name "monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add FUENTE_X_Alerts/
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git commit -m "Actualizacion automatica de FUENTE_X ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i*15))
+          done
+          echo "No se pudo hacer push tras 3 intentos." >&2; exit 1

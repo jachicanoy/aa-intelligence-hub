@@ -1,0 +1,10 @@
+{
+  "lastUpdated": "2026-12-17 23:57 UTC",
+  "project": "Ethiopia Anticipatory Action & Disaster Monitor",
+  "version": "3.1.0",
+  "season": "Bega (OND) 2026",
+  "activeProtocols": [
+    "edrmc_flood"
+  ],
+  "note": "Live operational monitor — Active AA framework confirmed with Ethiopia team: EDRMC National Flood Anticipatory Action Framework (September 2026, 8 national river basins). Reversible feature-flag architecture for future protocols; multi-hazard WMO-No. 1150 event monitoring powered by ECMWF 7d, Copernicus GloFAS v4, NASA IMERG/SST, NOAA CPC ENSO, BoM IOD, HOTOSM rivers, and 7 Ethiopian/humanitarian channels."
+}

@@ -1,0 +1,14 @@
+{
+  "EVENT_ID": "ETH-20261208-003",
+  "AS_OF_DATE": "2026-12-08",
+  "DEATHS": 96,
+  "INJURIES": null,
+  "AFFECTED_PERSONS": null,
+  "AFFECTED_FAMILIES": null,
+  "DISPLACED_PERSONS": 11000,
+  "EVACUATED_PERSONS": null,
+  "SCOPE": "PARTIAL",
+  "SOURCE": "GDACS FL-1103798 / WHO / ERCS / IFRC",
+  "SOURCE_URL": "https://www.gdacs.org/report.aspx?eventid=1103798&episodeid=1&eventtype=FL",
+  "NOTES": "Conservative confirmed floor of 96 fatalities (humanitarian reports range 96–125) and over 11,000 cumulatively displaced across Gamo Zone woredas (Gacho Baba, Bonke, Kamba Zuria, West Abaya)."
+}

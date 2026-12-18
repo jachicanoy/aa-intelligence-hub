@@ -1,0 +1,14 @@
+{
+  "EVENT_ID": "ETH-20261208-001",
+  "AS_OF_DATE": "2026-12-08",
+  "DEATHS": null,
+  "INJURIES": null,
+  "AFFECTED_PERSONS": 3500000,
+  "AFFECTED_FAMILIES": null,
+  "DISPLACED_PERSONS": null,
+  "EVACUATED_PERSONS": null,
+  "SCOPE": "CONSOLIDATED",
+  "SOURCE": "IFRC / ERCS DREF MDRET042 & GDACS DR-1027450",
+  "SOURCE_URL": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=14&eventtype=DR",
+  "NOTES": "Over 3.5 million people affected across northern and eastern Ethiopia (50,000 targeted by IFRC/ERCS DREF MDRET042); >250,350 ha cropland damaged/failed, >28,629 livestock deaths, and >319 dried water points."
+}

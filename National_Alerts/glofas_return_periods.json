@@ -1,0 +1,66 @@
+{
+  "GLOFAS-ETH-WS-GODE": {
+    "years": 29,
+    "rp2_m3s": 1100.5,
+    "rp5_m3s": 1249.9,
+    "rp10_m3s": 1313.7,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-GD-DOLO": {
+    "years": 29,
+    "rp2_m3s": 1852.5,
+    "rp5_m3s": 2299.4,
+    "rp10_m3s": 2519.3,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-BA-GAMB": {
+    "years": 29,
+    "rp2_m3s": 1765.0,
+    "rp5_m3s": 2002.6,
+    "rp10_m3s": 2134.1,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-OG-OMOR": {
+    "years": 29,
+    "rp2_m3s": 4110.5,
+    "rp5_m3s": 4555.2,
+    "rp10_m3s": 5137.1,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-AW-DUBT": {
+    "years": 29,
+    "rp2_m3s": 1075.5,
+    "rp5_m3s": 1283.7,
+    "rp10_m3s": 1351.1,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-AB-FOGA": {
+    "years": 29,
+    "rp2_m3s": 1098.0,
+    "rp5_m3s": 1260.8,
+    "rp10_m3s": 1283.7,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-RV-BILA": {
+    "years": 29,
+    "rp2_m3s": 2.5,
+    "rp5_m3s": 5.5,
+    "rp10_m3s": 8.0,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  },
+  "GLOFAS-ETH-TK-EMBA": {
+    "years": 29,
+    "rp2_m3s": 2903.0,
+    "rp5_m3s": 3267.9,
+    "rp10_m3s": 3314.9,
+    "period": "1991-2025",
+    "source": "Copernicus GloFAS v4 reanalysis via Open-Meteo"
+  }
+}

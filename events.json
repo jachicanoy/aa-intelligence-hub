@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ETH-20261208-001",
+    "country": "Ethiopia",
+    "region": "Oromia",
+    "basin": "Awash",
+    "hazard": "DROUGHT",
+    "hazardSubtype": "El Niño-driven agricultural & meteorological drought",
+    "priority": "RED",
+    "status": "ONGOING",
+    "basinStatus": "INSIDE",
+    "verification": "MULTIPLE_SOURCES",
+    "aaRelevance": "HIGH",
+    "isSample": false,
+    "lat": 8.95,
+    "lon": 40.85,
+    "coordAccuracy": "ADMINISTRATIVE_APPROXIMATION",
+    "firstDetected": "2026-12-08",
+    "lastUpdated": "2026-12-08",
+    "updateCount": 1,
+    "eventDate": "2026-09-01",
+    "adminLevel1": "Oromia, Amhara, Tigray, Afar, Somali",
+    "adminLevel2": "East Hararghe, West Hararghe, North Wollo, Wag Hemra",
+    "woreda": "Multiple woredas",
+    "locality": "Eastern and northern drought-affected belt",
+    "title": {
+      "en": "El Niño-driven drought affecting Oromia, Amhara, Tigray, Afar, and Somali regions",
+      "es": "Sequía asociada a El Niño en Oromia, Amhara, Tigray, Afar y Somalí",
+      "fr": "Sécheresse liée à El Niño en Oromia, Amhara, Tigré, Afar et Somali"
+    },
+    "desc": {
+      "en": "Cumulative rainfall deficits and water stress linked to El Niño conditions have affected over 3.5 million people across northern and eastern Ethiopia, including East and West Hararghe (Oromia), northern Amhara, Tigray, Afar, and parts of Somali Region. GDACS tracks the regional drought episode (DR-1027450, Orange alert) while IFRC/ERCS DREF operation MDRET042 reports >250,350 ha cropland damaged, >28,629 livestock deaths, and >319 dried water points.",
+      "es": "Déficits acumulados de lluvia y estrés hídrico asociados a El Niño afectan a más de 3,5 millones de personas en el norte y este de Etiopía, incluyendo East y West Hararghe (Oromia), norte de Amhara, Tigray, Afar y zonas de Somalí. GDACS registra el episodio regional de sequía (DR-1027450, Alerta Naranja) e IFRC/ERCS (DREF MDRET042) reporta >250.350 ha de cultivos dañados, >28.629 cabezas de ganado muertas y >319 puntos de agua secos.",
+      "fr": "Des déficits pluviométriques cumulés liés à El Niño touchent plus de 3,5 millions de personnes dans le nord et l'est de l'Éthiopie (Est et Ouest Hararghe en Oromia, nord de l'Amhara, Tigré, Afar et zones du Somali). GDACS suit l'épisode régional de sécheresse (DR-1027450, alerte Orange) et l'opération DREF IFRC/ERCS (MDRET042) signale >250 350 ha de cultures endommagés, >28 629 têtes de bétail perdues et >319 points d'eau asséchés."
+    },
+    "notes": {
+      "en": "Verified from GDACS DR-1027450 (May–Nov 2026, Orange) and IFRC/ERCS DREF MDRET042 (50,000 people targeted). Live NOAA CPC weekly Niño 3.4 anomaly: +3.50°C (02DEC2026).",
+      "es": "Verificado con GDACS DR-1027450 (mayo–noviembre 2026, Naranja) e IFRC/ERCS DREF MDRET042 (50.000 personas meta). Anomalía semanal Niño 3.4 NOAA CPC en vivo: +3,50 °C (02DEC2026).",
+      "fr": "Vérifié via GDACS DR-1027450 (mai–nov. 2026, Orange) et IFRC/ERCS DREF MDRET042 (50 000 personnes ciblées). Anomalie hebdomadaire Niño 3.4 NOAA CPC en direct : +3,50 °C (02DEC2026)."
+    },
+    "sources": [
+      {
+        "label": "GDACS DR-1027450 (Orange)",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=14&eventtype=DR"
+      }
+    ],
+    "impact": {
+      "affectedPersons": 3500000,
+      "affectedFamilies": null,
+      "deaths": null,
+      "injuries": null,
+      "displaced": null,
+      "evacuated": null,
+      "scope": "CONSOLIDATED",
+      "asOf": "2026-12-08",
+      "sourceLabel": "IFRC/ERCS DREF MDRET042 & GDACS DR-1027450",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=14&eventtype=DR"
+    }
+  },
+  {
+    "id": "ETH-20261208-002",
+    "country": "Ethiopia",
+    "region": "Oromia",
+    "basin": "Awash",
+    "hazard": "EARTHQUAKE",
+    "hazardSubtype": "Rift seismic swarm (M4.6, 10 km depth)",
+    "priority": "GREEN",
+    "status": "ENDED",
+    "basinStatus": "INSIDE",
+    "verification": "MULTIPLE_SOURCES",
+    "aaRelevance": "LOW",
+    "isSample": false,
+    "lat": 8.868,
+    "lon": 40.0032,
+    "coordAccuracy": "PRECISE",
+    "firstDetected": "2026-12-08",
+    "lastUpdated": "2026-11-17",
+    "updateCount": 1,
+    "eventDate": "2026-11-17",
+    "adminLevel1": "Oromia",
+    "adminLevel2": "East Shewa",
+    "woreda": "Fentale (Metahara)",
+    "locality": "Awash–Fentale seismic corridor near Metahara",
+    "title": {
+      "en": "M4.6 earthquake near Metahara along the Awash–Fentale seismic corridor (Oromia)",
+      "es": "Sismo M4.6 cerca de Metahara en el corredor sísmico Awash–Fentale (Oromia)",
+      "fr": "Séisme M4,6 près de Metahara dans le corridor sismique Awash–Fentale (Oromia)"
+    },
+    "desc": {
+      "en": "On 17 November 2026 at 22:52 UTC, a magnitude 4.6 earthquake struck at 10 km depth near Metahara along the Oromia/Afar border in the Awash basin, part of the ongoing 2026 Awash–Fentale Rift seismic sequence (companion GDACS tremors in Aug, Sep, Oct, and Nov 2026). Classified Green by GDACS with no reported casualties or major damage.",
+      "es": "El 17 de noviembre de 2026 a las 22:52 UTC se registró un sismo de magnitud 4.6 a 10 km de profundidad cerca de Metahara en el límite Oromia/Afar (cuenca del Awash), parte de la secuencia sísmica activa de 2026 en el corredor Awash–Fentale (sismos en ago, sep, oct y nov 2026). Clasificado en nivel Verde por GDACS sin víctimas ni daños mayores reportados.",
+      "fr": "Le 17 novembre 2026 à 22h52 UTC, un séisme de magnitude 4,6 (profondeur 10 km) a été enregistré près de Metahara à la limite Oromia/Afar (bassin de l'Awash), dans le cadre de la séquence sismique active de 2026 du corridor Awash–Fentale. Classé Vert par GDACS sans victimes ni dégâts majeurs signalés."
+    },
+    "notes": {
+      "en": "Exact GDACS/USGS epicenter (8.8680, 40.0032). Companion 2026 Awash–Fentale GDACS earthquakes: EQ-1574362 (28 Oct), EQ-1569664 (05 Oct), EQ-1566510 (16 Sep), EQ-1557113 (09 Aug).",
+      "es": "Epicentro exacto GDACS/USGS (8.8680, 40.0032). Otros sismos GDACS 2026 en la secuencia Awash–Fentale: EQ-1574362 (28 oct), EQ-1569664 (05 oct), EQ-1566510 (16 sep), EQ-1557113 (09 ago).",
+      "fr": "Épicentre exact GDACS/USGS (8.8680, 40.0032). Autres séismes GDACS 2026 de la séquence Awash–Fentale : EQ-1574362 (28 oct), EQ-1569664 (05 oct), EQ-1566510 (16 sept), EQ-1557113 (09 août)."
+    },
+    "sources": [
+      {
+        "label": "GDACS EQ-1577962 (Green)",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1577962&episodeid=1747399&eventtype=EQ"
+      }
+    ],
+    "impact": null
+  },
+  {
+    "id": "ETH-20261208-003",
+    "country": "Ethiopia",
+    "region": "South Ethiopia",
+    "basin": "Rift Valley",
+    "hazard": "FLOOD",
+    "hazardSubtype": "Flash flood & rain-triggered landslides",
+    "priority": "RED",
+    "status": "ENDED",
+    "basinStatus": "INSIDE",
+    "verification": "MULTIPLE_SOURCES",
+    "aaRelevance": "HIGH",
+    "isSample": false,
+    "lat": 6.1701,
+    "lon": 37.2621,
+    "coordAccuracy": "APPROXIMATE",
+    "firstDetected": "2026-12-08",
+    "lastUpdated": "2026-12-17",
+    "updateCount": 2,
+    "eventDate": "2026-03-10",
+    "eventEndDate": "2026-07-31",
+    "adminLevel1": "South Ethiopia",
+    "adminLevel2": "Gamo Zone",
+    "woreda": "Gacho Baba, Bonke, Kamba Zuria, West Abaya",
+    "locality": "Gamo highlands and Lake Abaya catchment slopes",
+    "title": {
+      "en": "Flash floods and landslides in Gamo Zone, South Ethiopia Region",
+      "es": "Inundaciones súbitas y deslizamientos en la Zona Gamo, Sur de Etiopía",
+      "fr": "Inondations soudaines et glissements de terrain dans la Zone Gamo, Sud-Éthiopie"
+    },
+    "desc": {
+      "en": "Intense rainfall from 9 to 11 March 2026 triggered flash floods and multiple landslides across Gamo Zone (Gacho Baba, Bonke, Kamba Zuria, and West Abaya, Rift Valley basin). GDACS issued an Orange alert (FL-1103798); WHO, ERCS, and IFRC reports confirmed at least 96 fatalities and over 11,000 displaced. Event closed: IFRC DREF operation MDRET041 (#7841) concluded on 31 July 2026.",
+      "es": "Lluvias intensas entre el 9 y el 11 de marzo de 2026 desencadenaron inundaciones súbitas y deslizamientos múltiples en la Zona Gamo (Gacho Baba, Bonke, Kamba Zuria y West Abaya, cuenca del Valle del Rift). GDACS emitió alerta Naranja (FL-1103798); reportes de OMS, ERCS e IFRC confirmaron al menos 96 fallecidos y más de 11.000 desplazados. Evento cerrado: la operación DREF de IFRC (MDRET041, #7841) concluyó el 31 de julio de 2026.",
+      "fr": "De fortes pluies du 9 au 11 mars 2026 ont déclenché des crues soudaines et plusieurs glissements de terrain dans la Zone Gamo (Gacho Baba, Bonke, Kamba Zuria et West Abaya, bassin de la vallée du Rift). GDACS a émis une alerte Orange (FL-1103798) ; l'OMS, l'ERCS et la FICR ont confirmé au moins 96 décès et plus de 11 000 déplacés. Événement clos : l'opération DREF FICR (MDRET041, #7841) s'est achevée le 31 juillet 2026."
+    },
+    "notes": {
+      "en": "Verified from GDACS FL-1103798 (Orange alert, 9–11 Mar 2026) and WHO/ERCS/IFRC reports (96–125 fatalities reported; conservative floor of 96 recorded with >11,000 displaced). Closed via IFRC GO #7841 / DREF MDRET041 (end date 2026-07-31).",
+      "es": "Verificado con GDACS FL-1103798 (Alerta Naranja, 9–11 mar 2026) y reportes OMS/ERCS/IFRC (96 a 125 fallecidos; cifra conservadora de 96 y >11.000 desplazados). Cerrado según IFRC GO #7841 / DREF MDRET041 (fin 2026-07-31).",
+      "fr": "Vérifié via GDACS FL-1103798 (alerte Orange, 9–11 mars 2026) et rapports OMS/ERCS/FICR (96 à 125 décès ; chiffre conservateur de 96 et >11 000 déplacés). Clos selon IFRC GO #7841 / DREF MDRET041 (fin 2026-07-31)."
+    },
+    "sources": [
+      {
+        "label": "GDACS FL-1103798 (Orange)",
+        "url": "https://www.gdacs.org/report.aspx?eventid=1103798&episodeid=1&eventtype=FL"
+      },
+      {
+        "label": "IFRC GO #7841 (ERCS)",
+        "url": "https://go.ifrc.org/emergencies/7841"
+      }
+    ],
+    "impact": {
+      "affectedPersons": null,
+      "affectedFamilies": null,
+      "deaths": 96,
+      "injuries": null,
+      "displaced": 11000,
+      "evacuated": null,
+      "scope": "PARTIAL",
+      "asOf": "2026-12-08",
+      "sourceLabel": "GDACS FL-1103798 / WHO / ERCS / IFRC",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1103798&episodeid=1&eventtype=FL"
+    }
+  }
+]
