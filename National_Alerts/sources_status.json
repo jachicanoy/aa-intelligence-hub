@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-18 17:47 UTC",
+  "checked_utc": "2026-12-19 11:40 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -43,7 +43,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -79,7 +79,7 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -115,7 +115,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -126,7 +126,7 @@
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -137,7 +137,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -173,7 +173,7 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-18 17:47 UTC",
+      "checked_utc": "2026-12-19 11:40 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -209,10 +209,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-18 17:47 UTC",
-      "status": "ONLINE",
+      "checked_utc": "2026-12-19 11:40 UTC",
+      "status": "OFFLINE",
       "items": [],
-      "http_status": 200
+      "error": "HTTP Error 304: Not Modified"
     }
   ]
 }
