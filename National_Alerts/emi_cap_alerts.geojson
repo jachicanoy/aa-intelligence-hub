@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-19 11:40 UTC",
+  "generated_utc": "2026-12-20 11:48 UTC",
   "source_url": "https://www.ethiomet.gov.et/api/cap/rss.xml",
   "filter_rule": "Only EMI CAP 1.2 alerts with expires > NOW_UTC are plotted as active polygons.",
   "active_count": 0,

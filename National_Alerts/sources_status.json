@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-19 11:40 UTC",
+  "checked_utc": "2026-12-20 11:48 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -43,7 +43,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -79,7 +79,7 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -115,18 +115,18 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
-      "portal_title": "Ethiopian Public Health Institute &#8211; To be Center of Excellence in Public Health in Africa"
+      "portal_title": "One moment, please..."
     },
     {
       "id": "icpac",
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -137,7 +137,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -173,46 +173,22 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-19 11:40 UTC",
+      "checked_utc": "2026-12-20 11:48 UTC",
       "status": "ONLINE",
-      "items": [
-        {
-          "date": "Fri, 18 Dec 2026",
-          "title": "Sudan Emergency: Population movements from Sudan (14 December 2026)",
-          "url": "https://reliefweb.int/report/sudan/sudan-emergency-population-movements-sudan-14-december-2026"
-        },
-        {
-          "date": "Thu, 17 Dec 2026",
-          "title": "Ethiopia: PSEA Reporting Flowchart: How we handle your concern [EN/SO/Tigrigna/Afaan Oromo/Amharic]",
-          "url": "https://reliefweb.int/report/ethiopia/psea-reporting-flowchart-how-we-handle-your-concern-ensotigrignaafaan-oromoamharic"
-        },
-        {
-          "date": "Thu, 17 Dec 2026",
-          "title": "UNICEF Ethiopia Situation Report No. 5 (September - October 2026)",
-          "url": "https://reliefweb.int/report/ethiopia/unicef-ethiopia-situation-report-no-5-september-october-2026"
-        },
-        {
-          "date": "Thu, 17 Dec 2026",
-          "title": "Kenya: Humanitarian situation of displaced people in Moyale, Marsabit County Flash Update No. 3 (17 December 2026)",
-          "url": "https://reliefweb.int/report/kenya/kenya-humanitarian-situation-displaced-people-moyale-marsabit-county-flash-update-no-3-17-december-2026"
-        },
-        {
-          "date": "Thu, 17 Dec 2026",
-          "title": "Sudan | Conflict and population displacement (November 2026) - DG ECHO Daily Map | 02/12/2026",
-          "url": "https://reliefweb.int/map/sudan/sudan-conflict-and-population-displacement-november-2026-dg-echo-daily-map-02122026"
-        }
-      ],
-      "http_status": 200
+      "items": [],
+      "http_status": 202,
+      "error": "no element found: line 1, column 0"
     },
     {
       "id": "ethiopian_reporter",
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-19 11:40 UTC",
-      "status": "OFFLINE",
+      "checked_utc": "2026-12-20 11:48 UTC",
+      "status": "ONLINE",
       "items": [],
-      "error": "HTTP Error 304: Not Modified"
+      "http_status": 202,
+      "error": "not well-formed (invalid token): line 1, column 119"
     }
   ]
 }

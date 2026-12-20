@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-19 11:40 UTC",
+  "last_run_utc": "2026-12-20 11:48 UTC",
   "source": "ECMWF 7d · Copernicus GloFAS v4 · ERA5 SPI-1/SPI-3 · NOAA CPC Niño 3.4 · BoM IOD · GDACS · IFRC GO · EMI/EPHI/Press",
   "mode": "live_pipeline",
   "active_protocols": [
