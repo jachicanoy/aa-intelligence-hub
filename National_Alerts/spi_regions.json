@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-20 11:48 UTC",
+  "generated_utc": "2026-12-21 14:37 UTC",
   "reference_period": "1992-2025",
   "method": "Non-parametric empirical SPI (Gringorten / WMO normal-quantile transform) from ERA5 1992-2025 climatology + live 90-day observed precipitation (Open-Meteo).",
   "regions": [
@@ -13,12 +13,12 @@
       "spi3_class": "EXTREME_DROUGHT",
       "edrmc_spi3_met": true,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 1.4,
+      "rain_30d_mm": 1.3,
       "normal_30d_mm": 6.3,
-      "pct_normal_30d": 22,
-      "rain_90d_mm": 43.8,
+      "pct_normal_30d": 21,
+      "rain_90d_mm": 42.3,
       "normal_90d_mm": 223.2,
-      "pct_normal_90d": 20
+      "pct_normal_90d": 19
     },
     {
       "region": "Afar",
@@ -26,31 +26,31 @@
       "lon": 40.96,
       "spi1": 0.38,
       "spi1_class": "NEAR_NORMAL",
-      "spi3": 0.82,
-      "spi3_class": "MILD_WET",
+      "spi3": 0.38,
+      "spi3_class": "NEAR_NORMAL",
       "edrmc_spi3_met": false,
       "fao_spi1_wet": false,
       "rain_30d_mm": 3.1,
       "normal_30d_mm": 3.7,
       "pct_normal_30d": 84,
-      "rain_90d_mm": 24.0,
+      "rain_90d_mm": 18.4,
       "normal_90d_mm": 17.2,
-      "pct_normal_90d": 140
+      "pct_normal_90d": 107
     },
     {
       "region": "Amhara",
       "lat": 11.55,
       "lon": 37.9,
-      "spi1": 0.63,
+      "spi1": 0.54,
       "spi1_class": "MILD_WET",
       "spi3": -1.87,
       "spi3_class": "SEVERE_DROUGHT",
       "edrmc_spi3_met": true,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 28.3,
+      "rain_30d_mm": 24.7,
       "normal_30d_mm": 25.1,
-      "pct_normal_30d": 113,
-      "rain_90d_mm": 170.7,
+      "pct_normal_30d": 98,
+      "rain_90d_mm": 170.3,
       "normal_90d_mm": 427.3,
       "pct_normal_90d": 40
     },
@@ -67,7 +67,7 @@
       "rain_30d_mm": 0.2,
       "normal_30d_mm": 34.1,
       "pct_normal_30d": 1,
-      "rain_90d_mm": 93.6,
+      "rain_90d_mm": 90.5,
       "normal_90d_mm": 769.1,
       "pct_normal_90d": 12
     },
@@ -84,7 +84,7 @@
       "rain_30d_mm": 0.4,
       "normal_30d_mm": 13.0,
       "pct_normal_30d": 3,
-      "rain_90d_mm": 72.9,
+      "rain_90d_mm": 71.3,
       "normal_90d_mm": 316.2,
       "pct_normal_90d": 23
     },
@@ -115,12 +115,12 @@
       "spi3_class": "SEVERE_DROUGHT",
       "edrmc_spi3_met": true,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 28.8,
+      "rain_30d_mm": 28.3,
       "normal_30d_mm": 22.2,
-      "pct_normal_30d": 130,
-      "rain_90d_mm": 92.9,
+      "pct_normal_30d": 127,
+      "rain_90d_mm": 90.9,
       "normal_90d_mm": 192.0,
-      "pct_normal_90d": 48
+      "pct_normal_90d": 47
     },
     {
       "region": "Harari",
@@ -128,16 +128,16 @@
       "lon": 42.13,
       "spi1": -0.22,
       "spi1_class": "NEAR_NORMAL",
-      "spi3": -1.04,
+      "spi3": -1.18,
       "spi3_class": "MODERATE_DROUGHT",
       "edrmc_spi3_met": true,
       "fao_spi1_wet": false,
       "rain_30d_mm": 7.5,
       "normal_30d_mm": 17.3,
       "pct_normal_30d": 43,
-      "rain_90d_mm": 87.9,
+      "rain_90d_mm": 87.2,
       "normal_90d_mm": 149.7,
-      "pct_normal_90d": 59
+      "pct_normal_90d": 58
     },
     {
       "region": "Oromia",
@@ -149,10 +149,10 @@
       "spi3_class": "EXTREME_DROUGHT",
       "edrmc_spi3_met": true,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 18.6,
+      "rain_30d_mm": 17.6,
       "normal_30d_mm": 26.7,
-      "pct_normal_30d": 70,
-      "rain_90d_mm": 98.5,
+      "pct_normal_30d": 66,
+      "rain_90d_mm": 97.0,
       "normal_90d_mm": 251.9,
       "pct_normal_90d": 39
     },
@@ -166,12 +166,12 @@
       "spi3_class": "MILD_WET",
       "edrmc_spi3_met": false,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 73.5,
+      "rain_30d_mm": 72.4,
       "normal_30d_mm": 59.2,
-      "pct_normal_30d": 124,
-      "rain_90d_mm": 558.5,
+      "pct_normal_30d": 122,
+      "rain_90d_mm": 552.8,
       "normal_90d_mm": 503.4,
-      "pct_normal_90d": 111
+      "pct_normal_90d": 110
     },
     {
       "region": "Somali",
@@ -186,9 +186,9 @@
       "rain_30d_mm": 50.2,
       "normal_30d_mm": 33.8,
       "pct_normal_30d": 149,
-      "rain_90d_mm": 198.1,
+      "rain_90d_mm": 192.5,
       "normal_90d_mm": 139.6,
-      "pct_normal_90d": 142
+      "pct_normal_90d": 138
     },
     {
       "region": "South Ethiopia",
@@ -200,12 +200,12 @@
       "spi3_class": "VERY_WET",
       "edrmc_spi3_met": false,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 46.2,
+      "rain_30d_mm": 43.1,
       "normal_30d_mm": 32.5,
-      "pct_normal_30d": 142,
-      "rain_90d_mm": 480.0,
+      "pct_normal_30d": 133,
+      "rain_90d_mm": 477.7,
       "normal_90d_mm": 192.5,
-      "pct_normal_90d": 249
+      "pct_normal_90d": 248
     },
     {
       "region": "South West Ethiopia",
@@ -213,33 +213,33 @@
       "lon": 35.65,
       "spi1": -0.54,
       "spi1_class": "MILD_DRY",
-      "spi3": -0.22,
+      "spi3": -0.3,
       "spi3_class": "NEAR_NORMAL",
       "edrmc_spi3_met": false,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 90.0,
+      "rain_30d_mm": 89.9,
       "normal_30d_mm": 154.9,
       "pct_normal_30d": 58,
-      "rain_90d_mm": 539.0,
+      "rain_90d_mm": 534.0,
       "normal_90d_mm": 579.7,
-      "pct_normal_90d": 93
+      "pct_normal_90d": 92
     },
     {
       "region": "Tigray",
       "lat": 13.95,
       "lon": 38.65,
-      "spi1": -0.77,
+      "spi1": -0.98,
       "spi1_class": "MILD_DRY",
       "spi3": 0.15,
       "spi3_class": "NEAR_NORMAL",
       "edrmc_spi3_met": false,
       "fao_spi1_wet": false,
-      "rain_30d_mm": 0.2,
+      "rain_30d_mm": 0.1,
       "normal_30d_mm": 5.4,
-      "pct_normal_30d": 4,
-      "rain_90d_mm": 54.1,
+      "pct_normal_30d": 2,
+      "rain_90d_mm": 53.8,
       "normal_90d_mm": 53.2,
-      "pct_normal_90d": 102
+      "pct_normal_90d": 101
     }
   ]
 }
