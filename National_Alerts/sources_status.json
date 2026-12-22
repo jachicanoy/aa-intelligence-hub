@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-21 14:37 UTC",
+  "checked_utc": "2026-12-22 13:41 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -43,17 +43,43 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-21 14:37 UTC",
-      "status": "OFFLINE",
-      "items": [],
-      "error": "<urlopen error timed out>"
+      "checked_utc": "2026-12-22 13:41 UTC",
+      "status": "ONLINE",
+      "items": [
+        {
+          "date": "2025",
+          "title": "EDRMC Bulletin: Ew English Monthly Bulletin November 2025",
+          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-november-2025"
+        },
+        {
+          "date": "2025",
+          "title": "EDRMC Bulletin: Ew English Monthly Bulletin October 2025",
+          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-october-2025"
+        },
+        {
+          "date": "2025",
+          "title": "EDRMC Bulletin: Ew English Monthly Bulletin September 2025",
+          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-september-2025"
+        },
+        {
+          "date": "2025",
+          "title": "EDRMC Bulletin: Ew English Monthly Bulletin August 2025",
+          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-august-2025"
+        },
+        {
+          "date": "2025",
+          "title": "EDRMC Bulletin: Ew English Monthly Bulletin July 2025",
+          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-july-2025"
+        }
+      ],
+      "http_status": 200
     },
     {
       "id": "mowe",
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -89,18 +115,18 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
-      "portal_title": "One moment, please..."
+      "portal_title": "Ethiopian Public Health Institute &#8211; To be Center of Excellence in Public Health in Africa"
     },
     {
       "id": "icpac",
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -111,7 +137,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -147,22 +173,46 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-21 14:37 UTC",
+      "checked_utc": "2026-12-22 13:41 UTC",
       "status": "ONLINE",
-      "items": [],
-      "http_status": 202,
-      "error": "no element found: line 1, column 0"
+      "items": [
+        {
+          "date": "Tue, 22 Dec 2026",
+          "title": "Ethiopia: Volunteers reconnect separated family members",
+          "url": "https://reliefweb.int/report/ethiopia/ethiopia-volunteers-reconnect-separated-family-members"
+        },
+        {
+          "date": "Tue, 22 Dec 2026",
+          "title": "Humanitarian Action for Children 2027 - Ethiopia",
+          "url": "https://reliefweb.int/report/ethiopia/humanitarian-action-children-2027-ethiopia"
+        },
+        {
+          "date": "Mon, 21 Dec 2026",
+          "title": "Kenya: Joint Weekly Moyale Emergency Response Update #9, 12-18 December 2026",
+          "url": "https://reliefweb.int/report/kenya/joint-weekly-moyale-emergency-response-update-9-12-18-december-2026"
+        },
+        {
+          "date": "Mon, 21 Dec 2026",
+          "title": "World: S2S Knowledge Hub: An Open Platform for Forecast Data, Methods, Tools and Training (October 2026)",
+          "url": "https://reliefweb.int/report/world/s2s-knowledge-hub-open-platform-forecast-data-methods-tools-and-training-october-2026"
+        },
+        {
+          "date": "Mon, 21 Dec 2026",
+          "title": "World: Locust Watch: Seasonal precipitation predictions in the Desert Locust winter and spring breeding areas (January – June 2027) (19 December 2026)",
+          "url": "https://reliefweb.int/report/world/locust-watch-seasonal-precipitation-predictions-desert-locust-winter-and-spring-breeding-areas-january-june-2027-19-december-2026"
+        }
+      ],
+      "http_status": 200
     },
     {
       "id": "ethiopian_reporter",
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-21 14:37 UTC",
-      "status": "ONLINE",
+      "checked_utc": "2026-12-22 13:41 UTC",
+      "status": "OFFLINE",
       "items": [],
-      "http_status": 202,
-      "error": "not well-formed (invalid token): line 1, column 119"
+      "error": "HTTP Error 304: Not Modified"
     }
   ]
 }
