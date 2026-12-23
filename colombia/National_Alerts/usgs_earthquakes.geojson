@@ -1,0 +1,1348 @@
+{
+  "type": "FeatureCollection",
+  "generated_utc": "2026-12-23T02:06:24Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000u7y1",
+        "mag": 4.7,
+        "depth_km": 10,
+        "place": "152 km WSW of Santa Genoveva de Docordó, Colombia",
+        "time_utc": "2026-12-22 19:55 UTC",
+        "date": "2026-12-22",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7y1",
+        "dist_choco_km": 298.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.6952,
+          3.902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000u5k5",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "2 km NW of Bahía Honda, Panama",
+        "time_utc": "2026-12-11 07:42 UTC",
+        "date": "2026-12-11",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5k5",
+        "dist_choco_km": 559.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4693,
+          7.7227
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000uhkr",
+        "mag": 4.6,
+        "depth_km": 10,
+        "place": "16 km ENE of Caraballeda, Venezuela",
+        "time_utc": "2026-12-10 21:21 UTC",
+        "date": "2026-12-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhkr",
+        "dist_choco_km": 1223.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.7167,
+          10.6685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000uhgr",
+        "mag": 4.9,
+        "depth_km": 10,
+        "place": "110 km E of Gualaquiza, Ecuador",
+        "time_utc": "2026-12-10 13:16 UTC",
+        "date": "2026-12-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgr",
+        "dist_choco_km": 942.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.585,
+          -3.3986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000uhd0",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "59 km W of Pizarro, Colombia",
+        "time_utc": "2026-12-09 22:28 UTC",
+        "date": "2026-12-09",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0",
+        "dist_choco_km": 185.0,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.8978,
+          4.9871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000ufwi",
+        "mag": 4.5,
+        "depth_km": 150.3,
+        "place": "18 km W of Palora, Ecuador",
+        "time_utc": "2026-12-05 09:12 UTC",
+        "date": "2026-12-05",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufwi",
+        "dist_choco_km": 774.5,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.1291,
+          -1.7296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000ufdw",
+        "mag": 5.0,
+        "depth_km": 10,
+        "place": "6 km NW of Ave María, Panama",
+        "time_utc": "2026-12-03 17:42 UTC",
+        "date": "2026-12-03",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufdw",
+        "dist_choco_km": 542.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4949,
+          7.3728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000uf4v",
+        "mag": 5.0,
+        "depth_km": 10,
+        "place": "30 km S of Mulatupo, Panama",
+        "time_utc": "2026-12-02 17:45 UTC",
+        "date": "2026-12-02",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf4v",
+        "dist_choco_km": 443.1,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.7057,
+          8.6766
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000ueu0",
+        "mag": 4.6,
+        "depth_km": 111.6,
+        "place": "13 km ESE of Bagadó, Colombia",
+        "time_utc": "2026-12-01 15:27 UTC",
+        "date": "2026-12-01",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueu0",
+        "dist_choco_km": 42.9,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.3128,
+          5.3481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000ueci",
+        "mag": 4.6,
+        "depth_km": 10,
+        "place": "8 km SSW of Bayano, Panama",
+        "time_utc": "2026-11-29 19:32 UTC",
+        "date": "2026-11-29",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci",
+        "dist_choco_km": 546.2,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4222,
+          7.5696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000ucr4",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "62 km N of Carora, Venezuela",
+        "time_utc": "2026-11-22 07:12 UTC",
+        "date": "2026-11-22",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucr4",
+        "dist_choco_km": 925.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.1636,
+          10.7325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000uby4",
+        "mag": 4.8,
+        "depth_km": 74.3,
+        "place": "24 km SSE of Guayaquil, Ecuador",
+        "time_utc": "2026-11-19 05:49 UTC",
+        "date": "2026-11-19",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uby4",
+        "dist_choco_km": 910.4,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.7914,
+          -2.4005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000ty44",
+        "mag": 4.4,
+        "depth_km": 8.1,
+        "place": "14 km SW of Roncesvalles, Colombia",
+        "time_utc": "2026-11-13 20:01 UTC",
+        "date": "2026-11-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty44",
+        "dist_choco_km": 130.9,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699,
+          3.9194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000ty3x",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "7 km WNW of Chaparral, Colombia",
+        "time_utc": "2026-11-13 19:43 UTC",
+        "date": "2026-11-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty3x",
+        "dist_choco_km": 155.1,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.5466,
+          3.754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000txrd",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "32 km S of Pedasí, Panama",
+        "time_utc": "2026-11-11 17:36 UTC",
+        "date": "2026-11-11",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txrd",
+        "dist_choco_km": 489.7,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0254,
+          7.2398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000twsy",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "4 km SSE of Pedasí, Panama",
+        "time_utc": "2026-11-07 16:01 UTC",
+        "date": "2026-11-07",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twsy",
+        "dist_choco_km": 503.7,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0183,
+          7.4871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000twmq",
+        "mag": 4.6,
+        "depth_km": 10,
+        "place": "7 km SSE of Pedasí, Panama",
+        "time_utc": "2026-11-06 19:06 UTC",
+        "date": "2026-11-06",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twmq",
+        "dist_choco_km": 502.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0137,
+          7.4657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000txle",
+        "mag": 4.3,
+        "depth_km": 10,
+        "place": "27 km NE of La Cumbre, Colombia",
+        "time_utc": "2026-11-03 09:27 UTC",
+        "date": "2026-11-03",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txle",
+        "dist_choco_km": 129.0,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.8309,
+          3.8816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000tv4i",
+        "mag": 5.4,
+        "depth_km": 17.0,
+        "place": "14 km NW of Chaparral, Colombia",
+        "time_utc": "2026-11-03 09:13 UTC",
+        "date": "2026-11-03",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tv4i",
+        "dist_choco_km": 148.4,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.5876,
+          3.8003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000txjs",
+        "mag": 4.3,
+        "depth_km": 153.4,
+        "place": "10 km NNE of Jordán, Colombia",
+        "time_utc": "2026-11-02 07:57 UTC",
+        "date": "2026-11-02",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txjs",
+        "dist_choco_km": 405.7,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.0666,
+          6.8215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000tujf",
+        "mag": 5.2,
+        "depth_km": 10,
+        "place": "4 km ESE of Nuario, Panama",
+        "time_utc": "2026-10-31 15:50 UTC",
+        "date": "2026-10-31",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tujf",
+        "dist_choco_km": 529.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.2836,
+          7.5082
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000tu6y",
+        "mag": 4.3,
+        "depth_km": 10,
+        "place": "20 km NNW of Rioblanco, Colombia",
+        "time_utc": "2026-10-30 07:27 UTC",
+        "date": "2026-10-30",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tu6y",
+        "dist_choco_km": 152.6,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7276,
+          3.6939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000tteg",
+        "mag": 4.1,
+        "depth_km": 81.3,
+        "place": "7 km W of Azogues, Ecuador",
+        "time_utc": "2026-10-27 03:55 UTC",
+        "date": "2026-10-27",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tteg",
+        "dist_choco_km": 907.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.9162,
+          -2.7297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u4xx",
+        "mag": 4.4,
+        "depth_km": 81.6,
+        "place": "41 km SSW of Sipí, Colombia",
+        "time_utc": "2026-10-26 04:25 UTC",
+        "date": "2026-10-26",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4xx",
+        "dist_choco_km": 98.2,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.842,
+          4.3347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u4pq",
+        "mag": 4.1,
+        "depth_km": 67.0,
+        "place": "36 km ESE of Cañaveral, Peru",
+        "time_utc": "2026-10-24 20:57 UTC",
+        "date": "2026-10-24",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4pq",
+        "dist_choco_km": 1104.1,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.3469,
+          -4.0651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u4m7",
+        "mag": 4.2,
+        "depth_km": 185.9,
+        "place": "22 km ENE of Palora, Ecuador",
+        "time_utc": "2026-10-24 11:30 UTC",
+        "date": "2026-10-24",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4m7",
+        "dist_choco_km": 751.1,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.785,
+          -1.601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u4j7",
+        "mag": 4.7,
+        "depth_km": 166.2,
+        "place": "5 km E of Bolívar, Colombia",
+        "time_utc": "2026-10-24 02:47 UTC",
+        "date": "2026-10-24",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4j7",
+        "dist_choco_km": 71.3,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.1341,
+          4.3372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u49w",
+        "mag": 4.2,
+        "depth_km": 57.5,
+        "place": "17 km WNW of Ituango, Colombia",
+        "time_utc": "2026-10-23 04:29 UTC",
+        "date": "2026-10-23",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u49w",
+        "dist_choco_km": 254.2,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.9067,
+          7.236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u491",
+        "mag": 4.2,
+        "depth_km": 10,
+        "place": "2 km SW of Valle Rico, Panama",
+        "time_utc": "2026-10-23 01:19 UTC",
+        "date": "2026-10-23",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u491",
+        "dist_choco_km": 542.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.3612,
+          7.6049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000ttpv",
+        "mag": 4.0,
+        "depth_km": 20.1,
+        "place": "30 km W of Nuquí, Colombia",
+        "time_utc": "2026-10-18 07:16 UTC",
+        "date": "2026-10-18",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ttpv",
+        "dist_choco_km": 164.6,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5453,
+          5.6591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u33d",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "14 km ESE of Cañas, Panama",
+        "time_utc": "2026-10-18 05:00 UTC",
+        "date": "2026-10-18",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u33d",
+        "dist_choco_km": 509.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.1527,
+          7.3758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u30p",
+        "mag": 4.2,
+        "depth_km": 10,
+        "place": "4 km WSW of Nuario, Panama",
+        "time_utc": "2026-10-17 16:24 UTC",
+        "date": "2026-10-17",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u30p",
+        "dist_choco_km": 537.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.3563,
+          7.5191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u2zp",
+        "mag": 4.1,
+        "depth_km": 83.6,
+        "place": "3 km SSE of Zamora, Ecuador",
+        "time_utc": "2026-10-17 10:53 UTC",
+        "date": "2026-10-17",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2zp",
+        "dist_choco_km": 1052.1,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.942,
+          -4.093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u2yx",
+        "mag": 4.4,
+        "depth_km": 155.2,
+        "place": "8 km NNW of Palmira, Colombia",
+        "time_utc": "2026-10-17 07:25 UTC",
+        "date": "2026-10-17",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2yx",
+        "dist_choco_km": 151.8,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.3256,
+          3.6101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u4ei",
+        "mag": 4.1,
+        "depth_km": 10,
+        "place": "47 km E of Juradó, Colombia",
+        "time_utc": "2026-10-16 14:14 UTC",
+        "date": "2026-10-16",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4ei",
+        "dist_choco_km": 262.4,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.3361,
+          7.0583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u2pw",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "47 km E of Juradó, Colombia",
+        "time_utc": "2026-10-16 13:02 UTC",
+        "date": "2026-10-16",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2pw",
+        "dist_choco_km": 263.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.3356,
+          7.0745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u2ht",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "13 km SSE of Los Asientos, Panama",
+        "time_utc": "2026-10-15 13:31 UTC",
+        "date": "2026-10-15",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2ht",
+        "dist_choco_km": 505.7,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0983,
+          7.3975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u2c6",
+        "mag": 4.2,
+        "depth_km": 29.9,
+        "place": "32 km NNE of Bahía de Caráquez, Ecuador",
+        "time_utc": "2026-10-14 20:34 UTC",
+        "date": "2026-10-14",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2c6",
+        "dist_choco_km": 743.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.3246,
+          -0.3212
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u45t",
+        "mag": 4.2,
+        "depth_km": 10,
+        "place": "1 km NNE of Oria Arriba, Panama",
+        "time_utc": "2026-10-14 04:59 UTC",
+        "date": "2026-10-14",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u45t",
+        "dist_choco_km": 522.4,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.2004,
+          7.5174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u25i",
+        "mag": 4.8,
+        "depth_km": 159.9,
+        "place": "5 km W of Cepitá, Colombia",
+        "time_utc": "2026-10-13 21:24 UTC",
+        "date": "2026-10-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u25i",
+        "dist_choco_km": 405.8,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.022,
+          6.7462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u24a",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "18 km SSW of San Agustín, Colombia",
+        "time_utc": "2026-10-13 18:36 UTC",
+        "date": "2026-10-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u24a",
+        "dist_choco_km": 361.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.3228,
+          1.7215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u20t",
+        "mag": 4.5,
+        "depth_km": 34.5,
+        "place": "40 km N of Bahía de Caráquez, Ecuador",
+        "time_utc": "2026-10-13 11:20 UTC",
+        "date": "2026-10-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u20t",
+        "dist_choco_km": 746.8,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4715,
+          -0.2382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1yx",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "13 km SSE of Pedasí, Panama",
+        "time_utc": "2026-10-13 05:28 UTC",
+        "date": "2026-10-13",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1yx",
+        "dist_choco_km": 495.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.972,
+          7.4193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1qb",
+        "mag": 4.1,
+        "depth_km": 156.5,
+        "place": "29 km W of Palora, Ecuador",
+        "time_utc": "2026-10-12 07:08 UTC",
+        "date": "2026-10-12",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1qb",
+        "dist_choco_km": 778.2,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.2322,
+          -1.7341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u3v6",
+        "mag": 4.3,
+        "depth_km": 149.1,
+        "place": "13 km S of Piedecuesta, Colombia",
+        "time_utc": "2026-10-12 02:36 UTC",
+        "date": "2026-10-12",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3v6",
+        "dist_choco_km": 410.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.0416,
+          6.8671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1ny",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "5 km SE of Pocrí, Panama",
+        "time_utc": "2026-10-12 02:22 UTC",
+        "date": "2026-10-12",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1ny",
+        "dist_choco_km": 518.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0818,
+          7.6283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1jc",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "4 km E of Nuario, Panama",
+        "time_utc": "2026-10-11 08:13 UTC",
+        "date": "2026-10-11",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1jc",
+        "dist_choco_km": 530.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.2788,
+          7.5272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u3ff",
+        "mag": 4.3,
+        "depth_km": 144.9,
+        "place": "10 km SSW of Piedecuesta, Colombia",
+        "time_utc": "2026-10-10 23:51 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3ff",
+        "dist_choco_km": 408.4,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.0829,
+          6.896
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u3fg",
+        "mag": 4.3,
+        "depth_km": 10,
+        "place": "16 km SE of Cañas, Panama",
+        "time_utc": "2026-10-10 21:51 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3fg",
+        "dist_choco_km": 507.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.1441,
+          7.3565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1fk",
+        "mag": 4.7,
+        "depth_km": 17.6,
+        "place": "3 km W of El Cacao, Panama",
+        "time_utc": "2026-10-10 16:05 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1fk",
+        "dist_choco_km": 540.8,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4389,
+          7.4488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1ev",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "4 km E of La Miel, Panama",
+        "time_utc": "2026-10-10 13:22 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1ev",
+        "dist_choco_km": 532.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.2834,
+          7.5646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1dx",
+        "mag": 4.3,
+        "depth_km": 10,
+        "place": "16 km SSE of Los Asientos, Panama",
+        "time_utc": "2026-10-10 09:48 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1dx",
+        "dist_choco_km": 504.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0944,
+          7.3744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1db",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "9 km SE of Pedasí, Panama",
+        "time_utc": "2026-10-10 06:47 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1db",
+        "dist_choco_km": 498.1,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.9742,
+          7.4621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1d7",
+        "mag": 4.9,
+        "depth_km": 10,
+        "place": "27 km SSE of Pedasí, Panama",
+        "time_utc": "2026-10-10 06:30 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d7",
+        "dist_choco_km": 485.3,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.9464,
+          7.292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1d5",
+        "mag": 4.7,
+        "depth_km": 10,
+        "place": "26 km S of Pedasí, Panama",
+        "time_utc": "2026-10-10 06:27 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d5",
+        "dist_choco_km": 492.9,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0295,
+          7.2885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1d2",
+        "mag": 4.9,
+        "depth_km": 10,
+        "place": "2 km WNW of Pedasí, Panama",
+        "time_utc": "2026-10-10 06:18 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d2",
+        "dist_choco_km": 509.8,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.0513,
+          7.5374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1d1",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "24 km SSE of Pedasí, Panama",
+        "time_utc": "2026-10-10 06:16 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d1",
+        "dist_choco_km": 485.0,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.9147,
+          7.3372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1cx",
+        "mag": 4.5,
+        "depth_km": 117.8,
+        "place": "7 km WSW of Filadelfia, Colombia",
+        "time_utc": "2026-10-10 05:45 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cx",
+        "dist_choco_km": 74.6,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.624,
+          5.2697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1ck",
+        "mag": 4.5,
+        "depth_km": 10,
+        "place": "10 km SSW of Mogollón, Panama",
+        "time_utc": "2026-10-10 04:33 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1ck",
+        "dist_choco_km": 552.8,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4954,
+          7.5644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us6000u1c6",
+        "mag": 4.4,
+        "depth_km": 10,
+        "place": "0 km W of Mogollón, Panama",
+        "time_utc": "2026-10-10 03:27 UTC",
+        "date": "2026-10-10",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1c6",
+        "dist_choco_km": 554.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4619,
+          7.6495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "SGC-20260810-M74-CHOCO",
+        "mag": 7.4,
+        "depth_km": 103.0,
+        "place": "San José del Palmar, Chocó (Sismo principal — 10 ago 2026, GLIDE EQ-2026-000146-COL)",
+        "time_utc": "2026-08-10 12:34 UTC",
+        "date": "2026-08-10",
+        "url": "https://go.ifrc.org/emergencies/8055",
+        "dist_choco_km": 0.0,
+        "in_choco_zone": true,
+        "is_mainshock": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.228,
+          4.972
+        ]
+      }
+    }
+  ]
+}

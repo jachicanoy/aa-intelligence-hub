@@ -1,0 +1,296 @@
+{
+  "generated_utc": "2026-12-23T02:06:24Z",
+  "generated_label": "2026-12-23 02:06 UTC",
+  "operational_config": {
+    "active_aa_departments": [
+      "La Guajira"
+    ],
+    "aa_monitoring_departments": [
+      "Cesar",
+      "Magdalena",
+      "Atlántico"
+    ],
+    "active_response_focus": [
+      {
+        "department": "Tolima",
+        "hazard": "Wildfire",
+        "event_id": "COL-20260815-001"
+      },
+      {
+        "department": "Chocó",
+        "hazard": "Earthquake",
+        "event_id": "COL-20260810-001"
+      }
+    ],
+    "protocol_title": "Protocolo de Acción Anticipatoria — Sequía y El Niño (FAO Colombia / MADR, Julio 2026)",
+    "protocol_status": "ACTIVE_LA_GUAJIRA_ONLY",
+    "harmonized_with": [
+      "Cruz Roja Colombiana sEAP2023CO01 (IFRC #7984)",
+      "PMA Colombia",
+      "UNGRD Circular 070/2024"
+    ],
+    "target_population": 40000,
+    "target_households": "3,000–5,000",
+    "sfera_base_usd": 1000000,
+    "indicative_total_usd": 1500000,
+    "priority_municipalities_guajira": [
+      "Riohacha",
+      "Maicao",
+      "Uribia",
+      "Fonseca"
+    ]
+  },
+  "drought_aa": {
+    "overall_status": "ACTIVE_LA_GUAJIRA",
+    "step1_readiness": {
+      "status": "MET",
+      "lead_time": "90–120 días",
+      "rule_es": "Pronóstico trimestral IDEAM ≥ 40% bajo lo normal O SPI ≤ −0,5 O Prob. El Niño ≥ 50% (IRI/NOAA CPC); validado con ECMWF SEAS5 < percentil 33.",
+      "rule_en": "IDEAM 3-month rainfall forecast ≥ 40% below-normal OR SPI ≤ −0.5 OR El Niño probability ≥ 50% (IRI/NOAA CPC); validated with ECMWF SEAS5 < 33rd percentile.",
+      "indicators": [
+        {
+          "name_es": "NOAA CPC / IRI — Probabilidad El Niño y Niño 3.4",
+          "name_en": "NOAA CPC / IRI — El Niño Probability & Niño 3.4",
+          "threshold": "Prob. El Niño ≥ 50% (Niño 3.4 ≥ +0.5 °C)",
+          "value": "Niño 3.4: +3.6 °C (16DEC2026) · Prob. El Niño: >81% (ene–mar 2027)",
+          "status": "MET",
+          "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
+        },
+        {
+          "name_es": "SPI-3 Cuantitativo ERA5 — La Guajira (4 municipios foco)",
+          "name_en": "ERA5 Quantitative SPI-3 — La Guajira (4 priority municipalities)",
+          "threshold": "SPI ≤ −0.5",
+          "value": "Mínimo: -1.03 · Promedio 4 mpios: -0.78",
+          "status": "MET",
+          "url": "https://open-meteo.com/"
+        },
+        {
+          "name_es": "IDEAM — Pronóstico trimestral & Boletín Agroclimático Nacional",
+          "name_en": "IDEAM — 3-Month Forecast & National Agroclimatic Bulletin",
+          "threshold": "≥ 40% prob. bajo lo normal",
+          "value": "Validación oficial en boletín IDEAM · Hoy: 14/15 mpios La Guajira en amenaza ALTA ICV",
+          "status": "MET",
+          "url": "https://www.ideam.gov.co/sala-de-prensa/boletines/Bolet%C3%ADn-agroclim%C3%A1tico-nacional"
+        },
+        {
+          "name_es": "ECMWF SEAS5 — Validación de Alistamiento",
+          "name_en": "ECMWF SEAS5 — Readiness Validation",
+          "threshold": "Precipitación < percentil 33 (P33)",
+          "value": "Consulta oficial en charts.ecmwf.int (validación de comité técnico)",
+          "status": "WATCH",
+          "url": "https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=GLOB"
+        }
+      ]
+    },
+    "step2_activation": {
+      "status": "ACTIVE_PROTOCOL",
+      "lead_time": "15–45 días",
+      "rule_es": "Pronóstico trimestral IDEAM ≥ 50% bajo lo normal Y SPI ≤ −1,4 (sequía moderada), validado con ≥ 2 indicadores complementarios (MODIS NDVI, MTA, caudales, campo).",
+      "rule_en": "IDEAM 3-month forecast ≥ 50% below-normal AND SPI ≤ −1.4 (moderate drought), validated by ≥ 2 complementary indicators (MODIS NDVI, MTA, river flows, field reports).",
+      "indicators": [
+        {
+          "name_es": "Activación operativa confirmada (FAO Colombia — Solo La Guajira)",
+          "name_en": "Confirmed Operational Activation (FAO Colombia — La Guajira Only)",
+          "threshold": "Notificación oficial Comité Técnico → SFERA",
+          "value": "ACTIVO en Riohacha, Maicao, Uribia y Fonseca (armonizado con sEAP CRC #7984)",
+          "status": "MET",
+          "url": "https://go.ifrc.org/emergencies/7984"
+        },
+        {
+          "name_es": "SPI-3 ERA5 — Umbral de sequía moderada",
+          "name_en": "ERA5 SPI-3 — Moderate Drought Threshold",
+          "threshold": "SPI ≤ −1.4",
+          "value": "Mínimo 90d observado: -1.03 (promedio: -0.78)",
+          "status": "WATCH",
+          "url": "https://open-meteo.com/"
+        },
+        {
+          "name_es": "Indicador complementario 1: NASA MODIS NDVI (8 días)",
+          "name_en": "Complementary Indicator 1: NASA MODIS NDVI (8-day)",
+          "threshold": "NDVI bajo el promedio histórico",
+          "value": "Capa satelital MODIS_Terra_NDVI_8Day activa en visor",
+          "status": "ONLINE",
+          "url": "https://www.earthdata.nasa.gov/topics/land-surface/normalized-difference-vegetation-index-ndvi/data-access-tools"
+        },
+        {
+          "name_es": "Indicador complementario 2: Mesas Técnicas Agroclimáticas (MTA) e IDEAM",
+          "name_en": "Complementary Indicator 2: Agroclimatic Technical Committees (MTA) & IDEAM",
+          "threshold": "≥ 2 indicadores confirman deterioro",
+          "value": "IDEAM ICV hoy: 14 mpios ALTA en La Guajira · Validación territorial MTA",
+          "status": "MET",
+          "url": "https://www.ideam.gov.co/sala-de-prensa/boletines/Bolet%C3%ADn-agroclim%C3%A1tico-nacional"
+        }
+      ]
+    },
+    "windows": [
+      {
+        "name": "Ventana A (1ª temporada)",
+        "monitor": "Feb–Abr",
+        "readiness": "Mar–May",
+        "activation": "May–Jul"
+      },
+      {
+        "name": "Ventana B (2ª temporada)",
+        "monitor": "Jun–Ago",
+        "readiness": "Jul–Sep",
+        "activation": "Sep–Nov"
+      }
+    ]
+  },
+  "enso": {
+    "nino34_anom": 3.6,
+    "nino34_sst": 30.2,
+    "nino12_anom": 6.0,
+    "nino3_anom": 4.9,
+    "nino4_anom": 1.4,
+    "week_date": "16DEC2026",
+    "synopsis": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
+    "el_nino_prob_pct": 81,
+    "alert_status": "El Niño Advisory Synopsis: A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than",
+    "soi_latest": null,
+    "source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+    "iri_url": "https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/",
+    "ecmwf_seas5_url": "https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=GLOB",
+    "ciifen_url": "https://ciifen.org/"
+  },
+  "response_summary": {
+    "tolima_wildfire": {
+      "event_id": "COL-20260815-001",
+      "ideam_icv_counts": {
+        "ALTA": 7,
+        "MODERADA": 2,
+        "BAJA": 11
+      },
+      "firms_7d_hotspots": 7,
+      "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
+    },
+    "choco_earthquake": {
+      "event_id": "COL-20260810-001",
+      "glide": "EQ-2026-000146-COL",
+      "magnitude": 7.4,
+      "ifrc_id": 8055,
+      "affected_persons": 466644,
+      "usgs_90d_choco_zone": 13
+    }
+  },
+  "feeds": {
+    "ifrc_events": [
+      {
+        "id": 8055,
+        "name": "Colombia - Earthquake 2026",
+        "start_date": "2026-08-10",
+        "glide": "EQ-2026-000146-COL",
+        "num_affected": 466644,
+        "url": "https://go.ifrc.org/emergencies/8055"
+      },
+      {
+        "id": 7984,
+        "name": "COL: Drought sEAP",
+        "start_date": "2026-06-01",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/7984"
+      },
+      {
+        "id": 7555,
+        "name": "COL: Flood - 07-2025 - Rainy Season 2025 ",
+        "start_date": "2025-07-03",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/7555"
+      },
+      {
+        "id": 7527,
+        "name": "COL: Earthquake - 06-2025 - Sismo en Cundinamarca ",
+        "start_date": "2025-06-08",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/7527"
+      },
+      {
+        "id": 7291,
+        "name": "COL: Population Movement - 01-2025 - Effects of the Armed Conflict in Catatumbo",
+        "start_date": "2025-01-15",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/7291"
+      },
+      {
+        "id": 7236,
+        "name": "COL: Flood - 11-2024 - Floods in Choco, La Guajira, Santander, Cundinamarca, Antioquia",
+        "start_date": "2024-11-10",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/7236"
+      },
+      {
+        "id": 6864,
+        "name": "COL: Droughts - 02-2024",
+        "start_date": "2024-01-27",
+        "glide": "",
+        "num_affected": 47597,
+        "url": "https://go.ifrc.org/emergencies/6864"
+      },
+      {
+        "id": 6549,
+        "name": "COL: Others - 2023-07 - Avenida Torrencial Quetame Cundinamarca ",
+        "start_date": "2023-07-18",
+        "glide": "",
+        "num_affected": null,
+        "url": "https://go.ifrc.org/emergencies/6549"
+      }
+    ],
+    "reliefweb_updates": [
+      {
+        "title": "Honduras: Informe de Situación Regional No. 4: Fenómeno de El Niño en las Américas (18 de diciembre de 2026)",
+        "date": "Wed, 23 Dec 2026",
+        "url": "https://reliefweb.int/report/honduras/informe-de-situacion-regional-no-4-fenomeno-de-el-nino-en-las-americas-18-de-diciembre-de-2026"
+      },
+      {
+        "title": "Brazil: Dengue Epidemiological Situation in the Region of the Americas - Epidemiological Week 47, 2026",
+        "date": "Tue, 22 Dec 2026",
+        "url": "https://reliefweb.int/report/brazil/dengue-epidemiological-situation-region-americas-epidemiological-week-47-2026"
+      },
+      {
+        "title": "Humanitarian Action for Children 2027 - Colombia",
+        "date": "Tue, 22 Dec 2026",
+        "url": "https://reliefweb.int/report/colombia/humanitarian-action-children-2027-colombia"
+      },
+      {
+        "title": "World: Public Health Situation Analysis: El Niño in the Americas, 2026-2027 (Updated 19 December, 2026)",
+        "date": "Tue, 22 Dec 2026",
+        "url": "https://reliefweb.int/report/world/public-health-situation-analysis-el-nino-americas-2026-2027-updated-19-december-2026"
+      },
+      {
+        "title": "Honduras: El Niño Phenomenon in the Americas Region: Situation Report #3, 18 November 2026",
+        "date": "Tue, 22 Dec 2026",
+        "url": "https://reliefweb.int/report/honduras/el-nino-phenomenon-americas-region-situation-report-3-18-november-2026"
+      },
+      {
+        "title": "Colombia: Flash Update 01 - Desplazamiento masivo y restricciones a la movilidad en comunidades indígenas de Nuquí (Chocó) - 21 de diciembre de 2026",
+        "date": "Mon, 21 Dec 2026",
+        "url": "https://reliefweb.int/report/colombia/colombia-flash-update-01-desplazamiento-masivo-y-restricciones-la-movilidad-en-comunidades-indigenas-de-nuqui-choco-21-de-diciembre-de-2026"
+      },
+      {
+        "title": "Honduras: América Latina y el Caribe: Análisis regional El Niño-Oscilación del Sur (ENOS) – a noviembre 2026",
+        "date": "Fri, 18 Dec 2026",
+        "url": "https://reliefweb.int/report/honduras/america-latina-y-el-caribe-analisis-regional-el-nino-oscilacion-del-sur-enos-noviembre-2026"
+      },
+      {
+        "title": "World: Une empanada qui réconforte : les petits gestes qui rendent leur dignité aux personnes migrantes",
+        "date": "Fri, 18 Dec 2026",
+        "url": "https://reliefweb.int/report/world/une-empanada-qui-reconforte-les-petits-gestes-qui-rendent-leur-dignite-aux-personnes-migrantes"
+      },
+      {
+        "title": "Honduras: Latin America and the Caribbean: El Niño - Southern Oscillation (ENSO) Regional Analysis - As of November 2026",
+        "date": "Thu, 17 Dec 2026",
+        "url": "https://reliefweb.int/report/honduras/latin-america-and-caribbean-el-nino-southern-oscillation-enso-regional-analysis-november-2026"
+      },
+      {
+        "title": "World: Latin America and the Caribbean prepare for drought and floods as El Niño strengthens",
+        "date": "Thu, 17 Dec 2026",
+        "url": "https://reliefweb.int/report/world/latin-america-and-caribbean-prepare-drought-and-floods-el-nino-strengthens"
+      }
+    ]
+  }
+}

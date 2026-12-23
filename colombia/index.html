@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colombia — Monitor de Acción Anticipatoria y Respuesta | AA Intelligence Hub</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231C4767'/%3E%3Cpath d='M8 20c2 2 4 2 6 0s4-2 6 0 4 2 4 0' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='3.5' fill='%23F58320'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  --primary: #116AAB;
+  --primary-light: #E5ECF4;
+  --caption: #1C4767;
+  --navy-deep: #102B40;
+  --un-blue: #5792C9;
+  --orange: #F58320;
+  --orange-tint: #FDEBDC;
+  --emergency: #980000;
+  --red: #D9383A;
+  --red-tint: #FDECEA;
+  --yellow: #E5B822;
+  --green: #2E7D32;
+  --green-tint: #EBF4EE;
+  --gray-dark: #545454;
+  --gray-light: #F2F4F7;
+  --white-fao: #F7F9FB;
+  --ink: #1F2A33;
+  --rule: #DCE3EA;
+  --font: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gray-light); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+button, select, input { font: inherit; color: inherit; }
+a { color: var(--primary); }
+.wrap { max-width: 1420px; margin: 0 auto; padding: 0 22px; }
+
+/* Hub Switcher Bar */
+.hub-bar { background: var(--navy-deep); color: #DCE8F3; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.hub-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; padding-bottom: 6px; flex-wrap: wrap; }
+.hub-brand { display: inline-flex; align-items: center; gap: 7px; color: #fff; font-weight: 700; text-decoration: none; }
+.hub-brand:hover { color: var(--orange); }
+.hub-links { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hub-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; color: #DCE8F3; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+.hub-pill:hover { background: rgba(255,255,255,.16); color: #fff; }
+.hub-pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+/* Header */
+.top { background: #fff; border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.top .badge-col { width: 46px; height: 46px; border-radius: 8px; background: linear-gradient(135deg, var(--caption) 0%, var(--primary) 100%); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; border-bottom: 3px solid var(--orange); }
+.top .ttl { flex: 1; min-width: 0; }
+.top h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--caption); line-height: 1.15; }
+.top .meta { margin: 2px 0 0; color: var(--gray-dark); font-size: 13.5px; }
+.top .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--primary); border-radius: 3px; overflow: hidden; }
+.seg button { border: 0; background: #fff; color: var(--primary); padding: 5px 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.btn { border: 1px solid var(--primary); background: #fff; color: var(--primary); padding: 5px 12px; font-weight: 600; font-size: 13px; border-radius: 3px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; text-decoration: none; }
+.btn:hover { background: var(--primary-light); }
+.btn.sm { padding: 3px 9px; font-size: 12px; }
+.btn.solid { background: var(--primary); color: #fff; }
+.btn.solid:hover { background: var(--caption); border-color: var(--caption); }
+.btn.orange { background: var(--orange); border-color: var(--orange); color: #fff; }
+.btn.orange:hover { background: #D36C12; }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.red:hover { background: var(--emergency); }
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+/* Sticky Toolbar */
+.toolbar { position: sticky; top: 0; z-index: 1000; background: var(--caption); color: #fff; box-shadow: 0 2px 8px rgba(28,71,103,.25); }
+.toolbar .row-tabs { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 12px; padding-top: 6px; border-bottom: 1px solid rgba(255,255,255,.16); flex-wrap: wrap; }
+.toolbar nav { display: flex; gap: 4px; flex: 1 1 520px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.toolbar nav button.tab-btn { border: 0; background: rgba(255,255,255,.05); color: #DCE8F3; padding: 8px 13px 7px; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 600; font-size: 13.5px; border-radius: 3px 3px 0 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.toolbar nav button.tab-btn:hover { color: #fff; background: rgba(255,255,255,.13); }
+.toolbar nav button.tab-btn.on { color: #fff; border-bottom-color: var(--orange); background: rgba(255,255,255,.18); font-weight: 700; }
+.tab-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.toolbar .showing { color: #DCE8F3; font-weight: 600; font-size: 12px; padding-bottom: 8px; white-space: nowrap; }
+.toolbar .row1 { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 10px; padding-top: 8px; padding-bottom: 9px; }
+.toolbar .f { display: grid; gap: 2px; min-width: 115px; flex: 1 1 130px; max-width: 190px; }
+.toolbar .f label { font-size: 11px; color: #C9D8E6; font-weight: 600; }
+.toolbar .f select, .toolbar .f input { width: 100%; min-width: 0; background: #fff; border: 0; border-radius: 2px; padding: 4px 6px; font-size: 12.5px; color: var(--ink); }
+.win-group { display: inline-flex; border: 1px solid rgba(255,255,255,.55); border-radius: 3px; overflow: hidden; }
+.win-btn { border: 0; background: rgba(255,255,255,.06); color: #E5ECF4; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; border-right: 1px solid rgba(255,255,255,.25); }
+.win-btn:last-child { border-right: 0; }
+.win-btn[aria-pressed="true"] { background: var(--orange); color: #fff; font-weight: 700; }
+.toolbar .clear { border: 1px solid rgba(255,255,255,.7); background: none; color: #fff; padding: 4px 10px; border-radius: 3px; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+.toolbar .clear:hover { background: rgba(255,255,255,.15); }
+
+main { padding: 14px 0 18px; min-height: 70vh; }
+.sec { background: #fff; margin-bottom: 16px; padding: 16px 20px 18px; border: 1px solid var(--rule); border-radius: 4px; }
+.sec[hidden] { display: none !important; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sec h2 { margin: 0; font-size: 19px; font-weight: 700; color: var(--caption); }
+.sec .lede { margin: 0; color: var(--gray-dark); font-size: 13.5px; }
+
+/* Dual Operational Split Banner */
+.op-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.op-box { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 15px; display: flex; flex-direction: column; gap: 6px; }
+.op-box.aa-box { background: #FFFBF5; border-left: 5px solid var(--orange); }
+.op-box.resp-box { background: #FFF7F7; border-left: 5px solid var(--red); }
+.op-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.op-box h3 { margin: 0; font-size: 15.5px; color: var(--caption); font-weight: 800; }
+.op-box p { margin: 0; font-size: 13px; color: var(--ink); }
+
+/* Status Pills & Badges */
+.st-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+.st-MET, .st-RED { background: var(--red-tint); color: var(--emergency); border: 1px solid #E5A1A1; }
+.st-WATCH, .st-ORANGE, .st-ACTIVE_PROTOCOL { background: var(--orange-tint); color: #9A4800; border: 1px solid #F3BE8C; }
+.st-NOT_MET, .st-ONLINE, .st-GREEN { background: var(--green-tint); color: var(--green); border: 1px solid #A8D2B0; }
+.st-YELLOW { background: #FFF8DB; color: #7C5C00; border: 1px solid #EBD071; }
+.st-OFFLINE { background: #F3F4F6; color: #545454; border: 1px solid #CBD5E1; }
+.mod-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 3px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.mod-aa { background: var(--orange); color: #fff; }
+.mod-resp { background: var(--red); color: #fff; }
+.fresh-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+/* KPI Strips */
+.kpi-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--white-fao); border: 1px solid var(--rule); border-top: 3px solid var(--primary); border-radius: 3px; padding: 9px 12px; }
+.kpi.k-orange { border-top-color: var(--orange); }
+.kpi.k-red { border-top-color: var(--red); }
+.kpi.k-green { border-top-color: var(--green); }
+.kpi .lbl { font-size: 11.5px; font-weight: 700; color: var(--gray-dark); text-transform: uppercase; letter-spacing: .03em; }
+.kpi .val { font-size: 21px; font-weight: 800; color: var(--caption); margin-top: 2px; }
+.kpi .sub { font-size: 11.5px; color: var(--gray-dark); }
+
+/* Monitor Grid + Map UX (Collapsible Legend + Fullscreen Expand + Left Layer Control) */
+.monitor-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; align-items: start; }
+.map-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.layer-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; color: var(--caption); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.chip:hover { background: var(--primary-light); border-color: var(--primary); }
+.chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.map-shell { position: relative; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #EAF0F6; }
+.map-el { width: 100%; height: 500px; z-index: 1; }
+.map-el.sm-map { height: 430px; }
+.map-shell.is-expanded { position: fixed !important; inset: 0 !important; z-index: 2500 !important; border-radius: 0 !important; width: 100vw !important; height: 100vh !important; }
+.map-shell.is-expanded .map-el { height: 100vh !important; }
+.map-expand-exit { display: none; position: absolute; top: 12px; right: 12px; z-index: 1200; background: var(--caption); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 4px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,.3); }
+.map-shell.is-expanded .map-expand-exit { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Collapsible Map Legend inside Leaflet */
+.legend-ctl { background: #fff; border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 11.5px; color: var(--ink); max-width: 265px; }
+.legend-toggle-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: #fff; color: var(--caption); font-weight: 700; font-size: 12px; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.legend-toggle-btn:hover { background: var(--primary-light); }
+.legend-body { padding: 8px 10px 10px; border-top: 1px solid var(--rule); max-height: 310px; overflow-y: auto; }
+.legend-body[hidden] { display: none; }
+.leg-sec { margin-bottom: 7px; }
+.leg-sec:last-child { margin-bottom: 0; }
+.leg-sec strong { display: block; color: var(--caption); font-size: 11.5px; margin-bottom: 3px; }
+.leg-row { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; line-height: 1.25; }
+.sw { width: 12px; height: 12px; border-radius: 2px; flex: none; display: inline-block; border: 1px solid rgba(0,0,0,.22); }
+.sw.rnd { border-radius: 50%; }
+
+/* Alerts List */
+.alerts-col { border: 1px solid var(--rule); border-radius: 4px; background: var(--white-fao); padding: 10px 12px; }
+.alerts-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.alerts-head h3 { margin: 0; font-size: 15px; color: var(--caption); }
+.alerts-list { display: grid; gap: 9px; max-height: 500px; overflow-y: auto; padding-right: 2px; }
+.ev-card { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--primary); border-radius: 3px; padding: 9px 11px; cursor: pointer; transition: box-shadow .12s ease; }
+.ev-card:hover { box-shadow: 0 3px 10px rgba(28,71,103,.12); }
+.ev-card.p-RED { border-left-color: var(--red); }
+.ev-card.p-ORANGE { border-left-color: var(--orange); }
+.ev-card.selected { outline: 2px solid var(--primary); }
+.ev-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.ev-title { font-weight: 700; font-size: 13.5px; color: var(--caption); margin: 2px 0 4px; }
+.ev-meta { font-size: 12px; color: var(--gray-dark); display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ev-desc { font-size: 12.5px; color: var(--ink); margin: 5px 0 4px; }
+
+/* Stages & Tables */
+.aa-stages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.stage-card { background: var(--white-fao); border: 1px solid var(--rule); border-top: 4px solid var(--primary); border-radius: 4px; padding: 12px 14px; }
+.stage-card.st2 { border-top-color: var(--orange); }
+.stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.stage-head .st-title { font-weight: 800; font-size: 14.5px; color: var(--caption); }
+.stage-rule { font-size: 12.5px; background: #fff; border-left: 3px solid var(--un-blue); padding: 6px 9px; margin: 0 0 8px; color: var(--gray-dark); }
+.ind-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 12.5px; }
+.ind-row:first-of-type { border-top: 0; }
+.ind-name { font-weight: 700; color: var(--ink); }
+.ind-thresh { font-size: 11.5px; color: var(--primary); font-weight: 600; }
+.ind-val { font-size: 11.5px; color: var(--gray-dark); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card-box { background: var(--white-fao); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; }
+.card-box h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--caption); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+table.tbl th, table.tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.tbl th { background: var(--primary-light); color: var(--caption); font-weight: 700; position: sticky; top: 0; }
+.tbl-wrap { max-height: 290px; overflow: auto; border: 1px solid var(--rule); border-radius: 3px; }
+
+.impact-box { margin-top: 14px; background: var(--white-fao); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; }
+.impact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.imp-card { background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 8px 10px; }
+.imp-card .k { font-size: 11.5px; color: var(--gray-dark); font-weight: 700; }
+.imp-card .v { font-size: 20px; font-weight: 800; color: var(--caption); }
+
+.note-bar { margin-top: 8px; padding: 7px 10px; background: #fff; border: 1px solid var(--rule); border-left: 3px solid var(--primary); font-size: 12px; color: var(--gray-dark); border-radius: 2px; }
+.note-bar.warn { border-left-color: var(--orange); background: #FFFBF6; color: #7C3A00; }
+
+/* Modal */
+.modal { position: fixed; inset: 0; background: rgba(16,43,64,.55); z-index: 3000; display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal .box { background: #fff; width: 100%; max-width: 760px; max-height: 86vh; overflow-y: auto; border-radius: 5px; border-top: 4px solid var(--orange); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+.modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: #fff; }
+.modal .mh h3 { margin: 0; font-size: 17px; color: var(--caption); }
+.modal .mh button { border: 0; background: none; font-size: 24px; cursor: pointer; color: var(--gray-dark); }
+.modal .mb { padding: 14px 18px 18px; font-size: 13.5px; }
+
+footer.foot { padding: 10px 0 26px; font-size: 12px; color: var(--gray-dark); }
+footer.foot .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--rule); padding-top: 10px; }
+
+@media (max-width: 1120px) {
+  .monitor-grid, .op-split, .aa-stages-grid, .grid-2 { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 12px; }
+  .toolbar { position: static; }
+  .map-el { height: 390px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hub-bar" role="navigation" aria-label="AA Intelligence Hub">
+  <div class="wrap">
+    <a class="hub-brand" href="../">🌍 AA Intelligence Hub</a>
+    <div class="hub-links">
+      <a class="hub-pill" href="../" data-i18n="hubOverview">Vista General</a>
+      <a class="hub-pill" href="../ethiopia/">🇪🇹 Ethiopia</a>
+      <a class="hub-pill active" href="./" aria-current="page">🇨🇴 Colombia</a>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="badge-col" aria-hidden="true">CO</div>
+    <div class="ttl">
+      <h1 data-i18n="title">Monitor de Acción Anticipatoria y Desastres — Colombia</h1>
+      <p class="meta" data-i18n="subtitle">Protocolo AA Sequía FAO–MADR (ACTIVO solo en La Guajira) · Respuesta de Emergencia en Tolima (Incendios) y Chocó (Terremoto M 7,4)</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="openGuideBtn" class="btn">ⓘ <span data-i18n="guideBtn">Guía de leyendas</span></button>
+      <button type="button" id="exportCsvBtn" class="btn">⬇ <span data-i18n="csvBtn">Exportar CSV</span></button>
+      <div class="seg" role="group" aria-label="Idioma">
+        <button type="button" id="btnEs" aria-pressed="true">ES</button>
+        <button type="button" id="btnEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="row-tabs">
+      <nav role="tablist" aria-label="Secciones">
+        <button type="button" class="tab-btn on" data-tab="overview" role="tab" aria-selected="true">
+          <span class="tab-dot" style="background:#5792C9"></span>
+          <span data-i18n="tabOverview">Panorama Nacional (AA vs. Respuesta)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="aa-drought" role="tab" aria-selected="false">
+          <span class="tab-dot" style="background:#F58320"></span>
+          <span data-i18n="tabAa">Protocolo AA Sequía (La Guajira)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="response" role="tab" aria-selected="false">
+          <span class="tab-dot" style="background:#D9383A"></span>
+          <span data-i18n="tabResp">Respuesta Activa (Tolima / Chocó)</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="method" role="tab" aria-selected="false">
+          <span class="tab-dot" style="background:#4C8C2B"></span>
+          <span data-i18n="tabMethod">Metodología y Fuentes</span>
+        </button>
+      </nav>
+      <div class="showing" id="showingMeta">—</div>
+    </div>
+
+    <div class="row1" id="overviewFilters">
+      <div class="f">
+        <label for="fModality" data-i18n="lblModality">Modalidad</label>
+        <select id="fModality">
+          <option value="ALL" data-i18n="optAll">Todas</option>
+          <option value="ANTICIPATORY_ACTION" data-i18n="optAA">Acción Anticipatoria (AA)</option>
+          <option value="EMERGENCY_RESPONSE" data-i18n="optResp">Respuesta de Emergencia</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="fDept" data-i18n="lblDept">Departamento</label>
+        <select id="fDept"><option value="ALL" data-i18n="optAll">Todos</option></select>
+      </div>
+      <div class="f">
+        <label for="fHazard" data-i18n="lblHazard">Amenaza</label>
+        <select id="fHazard"><option value="ALL" data-i18n="optAll">Todas</option></select>
+      </div>
+      <div class="f">
+        <label for="fPrio" data-i18n="lblPrio">Prioridad WMO</label>
+        <select id="fPrio">
+          <option value="ALL" data-i18n="optAll">Todas</option>
+          <option value="RED">RED</option>
+          <option value="ORANGE">ORANGE</option>
+          <option value="YELLOW">YELLOW</option>
+          <option value="GREEN">GREEN</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="fSearch" data-i18n="lblSearch">Buscar</label>
+        <input id="fSearch" type="search" placeholder="La Guajira, Tolima, Chocó...">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;padding-bottom:1px">
+        <div class="win-group" role="group" aria-label="Ventana">
+          <button type="button" class="win-btn" data-win="7" aria-pressed="false">7d</button>
+          <button type="button" class="win-btn" data-win="30" aria-pressed="false">30d</button>
+          <button type="button" class="win-btn" data-win="180" aria-pressed="false">180d</button>
+          <button type="button" class="win-btn" data-win="ALL" aria-pressed="true" data-i18n="optAll">Todo</button>
+        </div>
+        <button type="button" id="clearFiltersBtn" class="clear" data-i18n="clearBtn">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="loadError" class="note-bar warn" hidden></div>
+
+  <!-- ================= TAB 1: OVERVIEW ================= -->
+  <section id="sec-overview" class="sec">
+    <div class="op-split">
+      <div class="op-box aa-box">
+        <div class="op-box-head">
+          <h3>🟠 <span data-i18n="splitAaTitle">Acción Anticipatoria — ACTIVA solo en La Guajira</span></h3>
+          <span class="st-pill st-ACTIVE_PROTOCOL" data-i18n="pillAaActive">PROTOCOLO ACTIVO</span>
+        </div>
+        <p data-i18n="splitAaDesc">Protocolo AA Sequía / El Niño (FAO Colombia–MADR, Jul 2026) activado exclusivamente en <strong>La Guajira</strong> (Riohacha, Maicao, Uribia, Fonseca), armonizado con sEAP Cruz Roja (#7984) y PMA. Cesar, Magdalena y Atlántico permanecen en monitoreo técnico.</p>
+        <div><button type="button" class="btn sm orange" data-goto="aa-drought" data-i18n="goAaTab">Ver tablero AA La Guajira →</button></div>
+      </div>
+      <div class="op-box resp-box">
+        <div class="op-box-head">
+          <h3>🔴 <span data-i18n="splitRespTitle">Respuesta de Emergencia — Tolima &amp; Chocó</span></h3>
+          <span class="st-pill st-RED" data-i18n="pillRespActive">EMERGENCIA EN CURSO</span>
+        </div>
+        <p data-i18n="splitRespDesc">Separada estrictamente de AA: <strong>Tolima</strong> (incendios forestales ~60–70 mil ha; IDEAM ICV + NASA FIRMS + Copernicus GWIS) y <strong>Chocó</strong> (terremoto M 7,4 del 10 ago 2026 en San José del Palmar, GLIDE EQ-2026-000146-COL, 466.644 afectados IFRC GO #8055).</p>
+        <div><button type="button" class="btn sm red" data-goto="response" data-i18n="goRespTab">Ver tablero Respuesta Tolima / Chocó →</button></div>
+      </div>
+    </div>
+
+    <div class="kpi-strip" id="overviewKpis"></div>
+
+    <div class="monitor-grid">
+      <div>
+        <div class="map-bar">
+          <div class="layer-chips" id="mainLayerChips">
+            <button type="button" class="chip on" data-layer="depts" data-i18n="lyrDepts">Departamentos</button>
+            <button type="button" class="chip on" data-layer="events" data-i18n="lyrEvents">Eventos WMO</button>
+            <button type="button" class="chip on" data-layer="ideamIcv" data-i18n="lyrIcv">IDEAM Incendios ICV</button>
+            <button type="button" class="chip" data-layer="ideamHidro" data-i18n="lyrHidro">IDEAM Hidrología</button>
+            <button type="button" class="chip" data-layer="ideamDesliz" data-i18n="lyrDesliz">IDEAM Deslizamientos</button>
+            <button type="button" class="chip on" data-layer="firms" data-i18n="lyrFirms">NASA FIRMS (7d)</button>
+            <button type="button" class="chip on" data-layer="usgs" data-i18n="lyrUsgs">USGS Sismos</button>
+            <button type="button" class="chip" data-layer="ndvi" data-i18n="lyrNdvi">MODIS NDVI</button>
+            <button type="button" class="chip" data-layer="sst" data-i18n="lyrSst">ENSO SST (GIBS)</button>
+            <button type="button" class="chip" data-layer="gwis" data-i18n="lyrGwis">GWIS FWI</button>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn sm" data-expand="mainMapShell">⤢ <span data-i18n="expandBtn">Expandir mapa</span></button>
+          </div>
+        </div>
+        <div class="map-shell" id="mainMapShell">
+          <button type="button" class="map-expand-exit" data-exit-expand="mainMapShell">✕ <span data-i18n="exitExpandBtn">Salir de pantalla completa (Esc)</span></button>
+          <div id="mainMap" class="map-el"></div>
+        </div>
+        <div class="note-bar" id="mainFootNote"></div>
+      </div>
+
+      <aside class="alerts-col">
+        <div class="alerts-head">
+          <h3 data-i18n="verifiedEventsHead">Eventos y activaciones verificadas</h3>
+          <span id="evCountBadge" style="font-size:12px;font-weight:700;color:var(--gray-dark)"></span>
+        </div>
+        <div class="alerts-list" id="eventsList"></div>
+      </aside>
+    </div>
+
+    <div class="impact-box">
+      <div class="sec-head" style="margin-bottom:4px">
+        <h2 style="font-size:16px" data-i18n="impactHead">Población afectada reportada (solo cifras oficiales publicadas)</h2>
+        <span style="font-size:12px;color:var(--gray-dark)" data-i18n="impactRule">Metas de AA (40.000 personas en La Guajira) NO se mezclan con población afectada confirmada.</span>
+      </div>
+      <div class="impact-grid" id="impactGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: AA DROUGHT PROTOCOL (LA GUAJIRA) ================= -->
+  <section id="sec-aa-drought" class="sec" hidden>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="aaHead">Protocolo de Acción Anticipatoria — Sequía y El Niño (FAO Colombia / MADR, Julio 2026)</h2>
+        <p class="lede" data-i18n="aaLede">Activación operativa confirmada ÚNICAMENTE en <strong>La Guajira</strong> (Riohacha, Maicao, Uribia, Fonseca). Armonizado con Cruz Roja Colombiana (sEAP2023CO01 / IFRC #7984) y PMA.</p>
+      </div>
+      <span class="st-pill st-ACTIVE_PROTOCOL" data-i18n="pillGuajiraOnly">ACTIVO SOLO LA GUAJIRA</span>
+    </div>
+
+    <div class="aa-stages-grid" id="aaStagesGrid"></div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div>
+        <div class="map-bar">
+          <div class="layer-chips" id="aaLayerChips">
+            <button type="button" class="chip on" data-aalayer="guajiraMuni" data-i18n="lyrGuajMuni">Municipios La Guajira</button>
+            <button type="button" class="chip on" data-aalayer="spiPts" data-i18n="lyrSpiPts">SPI-3 ERA5</button>
+            <button type="button" class="chip on" data-aalayer="ndviAa" data-i18n="lyrNdvi">MODIS NDVI (8d)</button>
+            <button type="button" class="chip" data-aalayer="icvAa" data-i18n="lyrIcv">IDEAM Incendios ICV</button>
+            <button type="button" class="chip" data-aalayer="firmsAa" data-i18n="lyrFirms">NASA FIRMS</button>
+          </div>
+          <button type="button" class="btn sm" data-expand="aaMapShell">⤢ <span data-i18n="expandBtn">Expandir mapa</span></button>
+        </div>
+        <div class="map-shell" id="aaMapShell">
+          <button type="button" class="map-expand-exit" data-exit-expand="aaMapShell">✕ <span data-i18n="exitExpandBtn">Salir (Esc)</span></button>
+          <div id="aaMap" class="map-el sm-map"></div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3 data-i18n="spiTblHead">Indicadores cuantitativos SPI-3 (ERA5 90d vs. 1992–2025) &amp; IDEAM ICV</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="spiTable">
+            <thead>
+              <tr>
+                <th data-i18n="thMuni">Municipio / Depto.</th>
+                <th data-i18n="thRole">Ámbito AA</th>
+                <th>Lluvia 90d</th>
+                <th>Normal</th>
+                <th>SPI-3</th>
+                <th data-i18n="thThresh">Umbral</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="note-bar warn" style="margin-top:10px" data-i18n="aaTechNote">
+          <strong>Nota técnica del Protocolo (p. 28, LEGS):</strong> En La Guajira NO se distribuyen bloques nutricionales para ovinos y caprinos; se prioriza rehabilitación hídrica, forraje/heno, semillas resistentes (millo, fríjol caupí/guajiro, patilla, ahuyama) y apoyo pesquero (AUNAP). Meta: 40.000 personas (3.000–5.000 familias) · Base SFERA USD 1,0M (hasta USD 1,5M).
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-box" id="ensoMacroBox"></div>
+      <div class="card-box" id="windowsBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: ACTIVE EMERGENCY RESPONSE (TOLIMA & CHOCO) ================= -->
+  <section id="sec-response" class="sec" hidden>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="respHead">Respuesta de Emergencia Activa — Tolima (Incendios) &amp; Chocó (Terremoto M 7,4)</h2>
+        <p class="lede" data-i18n="respLede">Eventos de respuesta humanitaria y gestión del riesgo bajo declaratoria nacional UNGRD — estrictamente separados del protocolo AA Sequía de La Guajira.</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn sm orange" id="zoomTolimaBtn">🔥 <span data-i18n="focusTolima">Enfocar Tolima</span></button>
+        <button type="button" class="btn sm red" id="zoomChocoBtn">🌍 <span data-i18n="focusChoco">Enfocar Chocó</span></button>
+        <button type="button" class="btn sm" id="zoomColRespBtn">🇨🇴 Colombia</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="card-box" style="border-top:4px solid var(--orange)" id="tolimaSummaryBox"></div>
+      <div class="card-box" style="border-top:4px solid var(--red)" id="chocoSummaryBox"></div>
+    </div>
+
+    <div style="margin-bottom:14px">
+      <div class="map-bar">
+        <div class="layer-chips" id="respLayerChips">
+          <button type="button" class="chip on" data-rlayer="icvResp" data-i18n="lyrIcv">IDEAM Incendios ICV</button>
+          <button type="button" class="chip on" data-rlayer="firmsResp" data-i18n="lyrFirms">NASA FIRMS (7d)</button>
+          <button type="button" class="chip on" data-rlayer="usgsResp" data-i18n="lyrUsgs">USGS Sismos &amp; Réplicas</button>
+          <button type="button" class="chip" data-rlayer="gwisResp" data-i18n="lyrGwis">Copernicus GWIS FWI</button>
+          <button type="button" class="chip" data-rlayer="deslizResp" data-i18n="lyrDesliz">IDEAM Deslizamientos</button>
+        </div>
+        <button type="button" class="btn sm" data-expand="respMapShell">⤢ <span data-i18n="expandBtn">Expandir mapa</span></button>
+      </div>
+      <div class="map-shell" id="respMapShell">
+        <button type="button" class="map-expand-exit" data-exit-expand="respMapShell">✕ <span data-i18n="exitExpandBtn">Salir (Esc)</span></button>
+        <div id="respMap" class="map-el sm-map"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="card-box">
+        <h3 data-i18n="tolimaTblHead">🔥 Tolima — Municipios en alerta IDEAM Incendios (ICV) hoy</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="tolimaIcvTable">
+            <thead><tr><th>Municipio</th><th>COD_DANE</th><th>Nivel IDEAM</th><th>Fecha</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-box">
+        <h3 data-i18n="chocoTblHead">🌍 Chocó y región Pacífico/Andes — Sismos recientes (USGS 90d)</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="chocoQuakesTable">
+            <thead><tr><th>Fecha UTC</th><th>Mag</th><th>Prof.</th><th>Lugar / Distancia a epicentro</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-box">
+        <h3>IFRC GO — Operaciones Colombia (API en vivo)</h3>
+        <div class="tbl-wrap" id="ifrcListBox"></div>
+      </div>
+      <div class="card-box">
+        <h3>ReliefWeb — Reportes recientes Colombia (RSS C64)</h3>
+        <div class="tbl-wrap" id="rwListBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: METHODOLOGY & SOURCES ================= -->
+  <section id="sec-method" class="sec" hidden>
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="methHead">Metodología, Reglas WMO-No. 1150 y Salud de Canales en Vivo</h2>
+        <p class="lede" data-i18n="methLede">Arquitectura basada en PRISMA Amazonía (IDEAM bart + NASA FIRMS + NASA GIBS) y el Protocolo AA Sequía FAO Colombia–MADR (Julio 2026).</p>
+      </div>
+      <span id="srcHealthPill" class="st-pill st-ONLINE">—</span>
+    </div>
+
+    <div class="card-box" style="margin-bottom:14px">
+      <h3 data-i18n="srcTableHead">Estado de fuentes oficiales y satelitales (última corrida)</h3>
+      <div class="tbl-wrap" style="max-height:none">
+        <table class="tbl" id="sourcesTable">
+          <thead><tr><th>Canal / Fuente</th><th>Estado</th><th>Última verificación</th><th>Detalle en vivo</th><th>Enlace</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-box">
+        <h3 data-i18n="rulesHead">Reglas operativas que nunca se rompen</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:6px">
+          <li><strong>AA vs. Respuesta:</strong> La Acción Anticipatoria (solo La Guajira) actúa antes del impacto pico con base en pronósticos; la Respuesta de Emergencia (Tolima incendios, Chocó terremoto) atiende daños ocurridos.</li>
+          <li><strong>Avisos vs. Eventos:</strong> Las capas diarias de IDEAM (`bart.ideam.gov.co`), NASA FIRMS y USGS son alertas o detecciones, nunca reemplazan eventos confirmados en `Events/`.</li>
+          <li><strong>Cifras de impacto:</strong> Solo se cargan cifras reportadas con fecha de corte y fuente oficial; nunca se mezclan personas y familias ni metas de AA como afectados confirmados.</li>
+          <li><strong>Prioridad WMO-No. 1150:</strong> RED = impacto confirmado significativo; ORANGE = impacto menor o activación AA confirmada; YELLOW = aviso/pronóstico; GREEN = cerrado/sin severidad.</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3 data-i18n="annexHead">Referencias del Protocolo (Anexo III) y Gobernanza</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:6px">
+          <li><strong>Protocolo AA Sequía/El Niño (FAO Colombia / MADR, Julio 2026)</strong> — armonizado con Cruz Roja Colombiana (<code>sEAP2023CO01</code> / IFRC <code>#7984</code>) y PMA.</li>
+          <li><strong>Marco legal:</strong> Ley 1523 de 2012 y Circular UNGRD 070 del 18 de septiembre de 2024 sobre Acción Anticipatoria en el SNGRD.</li>
+          <li><strong>Fuentes Anexo III:</strong> <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank" rel="noopener">NOAA CPC ENSO</a>, <a href="https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=GLOB" target="_blank" rel="noopener">ECMWF SEAS5</a>, <a href="https://www.ideam.gov.co/sala-de-prensa/boletines/Bolet%C3%ADn-agroclim%C3%A1tico-nacional" target="_blank" rel="noopener">IDEAM Boletín Agroclimático</a>, SPI-3 (ERA5/IDEAM), NASA MODIS NDVI y Mesas Técnicas Agroclimáticas (MTA).</li>
+          <li><strong>Fuentes de Respuesta:</strong> <a href="https://bart.ideam.gov.co/ospa/Alertas/modelos/" target="_blank" rel="noopener">IDEAM OSPA</a>, <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a>, <a href="https://gwis.jrc.ec.europa.eu/" target="_blank" rel="noopener">Copernicus GWIS</a>, <a href="https://www.sgc.gov.co/sismos" target="_blank" rel="noopener">SGC</a>, <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a>, <a href="https://go.ifrc.org/countries/48" target="_blank" rel="noopener">IFRC GO</a> y <a href="https://portal.gestiondelriesgo.gov.co/" target="_blank" rel="noopener">UNGRD</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-row">
+    <span id="footUpdated">AA Intelligence Hub — Colombia Monitor</span>
+    <span><a href="../">AA Intelligence Hub</a> · <a href="../ethiopia/">Ethiopia Monitor</a> · <a href="https://github.com/jachicanoy/aa-intelligence-hub" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<!-- Legend Guide Modal -->
+<div class="modal" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="box">
+    <div class="mh">
+      <h3 id="guideTitle" data-i18n="guideBtn">Guía de leyendas y simbología</h3>
+      <button type="button" id="closeGuideBtn" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="mb">
+      <p><strong>Separación de capas:</strong> Este visor separa explícitamente (1) <em>Eventos verificados WMO-No. 1150</em>, (2) <em>Capas oficiales de amenaza diaria IDEAM</em> (ICV incendios, IDD deslizamientos, Hidrología), y (3) <em>Sensores satelitales / sísmicos en tiempo real</em> (NASA FIRMS, NASA GIBS MODIS NDVI &amp; SST, Copernicus GWIS FWI, USGS).</p>
+      <ul>
+        <li><strong>Naranja (AA Activa):</strong> La Guajira — Protocolo AA Sequía FAO–MADR activado (municipios foco: Riohacha, Maicao, Uribia, Fonseca).</li>
+        <li><strong>Borde punteado naranja:</strong> Cesar, Magdalena y Atlántico — departamentos de monitoreo / expansión condicional (AA inactiva actualmente).</li>
+        <li><strong>Rojo (Respuesta):</strong> Tolima (emergencia de incendios forestales) y Chocó (emergencia terremoto M 7,4 y réplicas).</li>
+        <li><strong>IDEAM ICV / IDD / Hidrología:</strong> Rojo = Amenaza Alta; Naranja = Moderada; Amarillo = Baja (actualizado a diario desde <code>bart.ideam.gov.co</code>).</li>
+        <li><strong>NASA FIRMS VIIRS:</strong> Puntos naranja/rojo oscuro según potencia radiativa del fuego (FRP en MW) en los últimos 7 días.</li>
+        <li><strong>Frescura de eventos:</strong> ● Verde ≤ 7 días · ● Ámbar 8–21 días · ● Gris &gt; 21 días desde la última confirmación.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var LANG = 'es';
+  var ACTIVE_TAB = 'overview';
+  var EVENTS = [], META = null, TRIGGERS = null, SPI = null, SOURCES = null, IDEAM_META = null;
+  var DEPTS_GJ = null, GUAJIRA_GJ = null, ICV_GJ = null, HIDRO_GJ = null, DESLIZ_GJ = null, USGS_GJ = null, FIRMS = [];
+  var SELECTED_EVENT_ID = null;
+
+  var MAPS = { main: null, aa: null, resp: null };
+  var LAYERS = { main: {}, aa: {}, resp: {} };
+
+  var DICT = {
+    es: {
+      hubOverview: 'Vista General',
+      title: 'Monitor de Acción Anticipatoria y Desastres — Colombia',
+      subtitle: 'Protocolo AA Sequía FAO–MADR (ACTIVO solo en La Guajira) · Respuesta de Emergencia en Tolima (Incendios) y Chocó (Terremoto M 7,4)',
+      guideBtn: 'Guía de leyendas', csvBtn: 'Exportar CSV',
+      tabOverview: 'Panorama Nacional (AA vs. Respuesta)',
+      tabAa: 'Protocolo AA Sequía (La Guajira)',
+      tabResp: 'Respuesta Activa (Tolima / Chocó)',
+      tabMethod: 'Metodología y Fuentes',
+      lblModality: 'Modalidad', lblDept: 'Departamento', lblHazard: 'Amenaza', lblPrio: 'Prioridad WMO', lblSearch: 'Buscar',
+      optAll: 'Todas', optAA: 'Acción Anticipatoria (AA)', optResp: 'Respuesta de Emergencia', clearBtn: 'Limpiar',
+      splitAaTitle: 'Acción Anticipatoria — ACTIVA solo en La Guajira', pillAaActive: 'PROTOCOLO ACTIVO',
+      splitAaDesc: 'Protocolo AA Sequía / El Niño (FAO Colombia–MADR, Jul 2026) activado exclusivamente en La Guajira (Riohacha, Maicao, Uribia, Fonseca), armonizado con sEAP Cruz Roja (#7984) y PMA. Cesar, Magdalena y Atlántico permanecen en monitoreo técnico.',
+      goAaTab: 'Ver tablero AA La Guajira →',
+      splitRespTitle: 'Respuesta de Emergencia — Tolima & Chocó', pillRespActive: 'EMERGENCIA EN CURSO',
+      splitRespDesc: 'Separada estrictamente de AA: Tolima (incendios forestales ~60–70 mil ha; IDEAM ICV + NASA FIRMS + Copernicus GWIS) y Chocó (terremoto M 7,4 del 10 ago 2026 en San José del Palmar, GLIDE EQ-2026-000146-COL, 466.644 afectados IFRC GO #8055).',
+      goRespTab: 'Ver tablero Respuesta Tolima / Chocó →',
+      lyrDepts: 'Departamentos', lyrEvents: 'Eventos WMO', lyrIcv: 'IDEAM Incendios ICV', lyrHidro: 'IDEAM Hidrología', lyrDesliz: 'IDEAM Deslizamientos',
+      lyrFirms: 'NASA FIRMS (7d)', lyrUsgs: 'USGS Sismos', lyrNdvi: 'MODIS NDVI', lyrSst: 'ENSO SST (GIBS)', lyrGwis: 'GWIS FWI',
+      lyrGuajMuni: 'Municipios La Guajira', lyrSpiPts: 'SPI-3 ERA5',
+      expandBtn: 'Expandir mapa', exitExpandBtn: 'Salir de pantalla completa (Esc)',
+      verifiedEventsHead: 'Eventos y activaciones verificadas',
+      impactHead: 'Población afectada reportada (solo cifras oficiales publicadas)',
+      impactRule: 'Metas de AA (40.000 personas en La Guajira) NO se mezclan con población afectada confirmada.',
+      aaHead: 'Protocolo de Acción Anticipatoria — Sequía y El Niño (FAO Colombia / MADR, Julio 2026)',
+      aaLede: 'Activación operativa confirmada ÚNICAMENTE en La Guajira (Riohacha, Maicao, Uribia, Fonseca). Armonizado con Cruz Roja Colombiana (sEAP2023CO01 / IFRC #7984) y PMA.',
+      pillGuajiraOnly: 'ACTIVO SOLO LA GUAJIRA',
+      spiTblHead: 'Indicadores cuantitativos SPI-3 (ERA5 90d vs. 1992–2025) & IDEAM ICV',
+      thMuni: 'Municipio / Depto.', thRole: 'Ámbito AA', thThresh: 'Umbral',
+      respHead: 'Respuesta de Emergencia Activa — Tolima (Incendios) & Chocó (Terremoto M 7,4)',
+      respLede: 'Eventos de respuesta humanitaria y gestión del riesgo bajo declaratoria nacional UNGRD — estrictamente separados del protocolo AA Sequía de La Guajira.',
+      focusTolima: 'Enfocar Tolima', focusChoco: 'Enfocar Chocó',
+      tolimaTblHead: '🔥 Tolima — Municipios en alerta IDEAM Incendios (ICV) hoy',
+      chocoTblHead: '🌍 Chocó y región Pacífico/Andes — Sismos recientes (USGS 90d)',
+      methHead: 'Metodología, Reglas WMO-No. 1150 y Salud de Canales en Vivo',
+      methLede: 'Arquitectura basada en PRISMA Amazonía (IDEAM bart + NASA FIRMS + NASA GIBS) y el Protocolo AA Sequía FAO Colombia–MADR (Julio 2026).',
+      srcTableHead: 'Estado de fuentes oficiales y satelitales (última corrida)',
+      rulesHead: 'Reglas operativas que nunca se rompen',
+      annexHead: 'Referencias del Protocolo (Anexo III) y Gobernanza',
+      legendBtn: 'Leyenda'
+    },
+    en: {
+      hubOverview: 'Hub Overview',
+      title: 'Colombia Anticipatory Action & Disaster Monitor',
+      subtitle: 'FAO–MADR Drought AA Protocol (ACTIVE in La Guajira only) · Emergency Response in Tolima (Wildfires) & Chocó (M 7.4 Earthquake)',
+      guideBtn: 'Legend guide', csvBtn: 'Export CSV',
+      tabOverview: 'National Overview (AA vs. Response)',
+      tabAa: 'Drought AA Protocol (La Guajira)',
+      tabResp: 'Active Response (Tolima / Chocó)',
+      tabMethod: 'Methodology & Sources',
+      lblModality: 'Modality', lblDept: 'Department', lblHazard: 'Hazard', lblPrio: 'WMO Priority', lblSearch: 'Search',
+      optAll: 'All', optAA: 'Anticipatory Action (AA)', optResp: 'Emergency Response', clearBtn: 'Clear',
+      splitAaTitle: 'Anticipatory Action — ACTIVE in La Guajira only', pillAaActive: 'ACTIVE PROTOCOL',
+      splitAaDesc: 'Drought / El Niño AA Protocol (FAO Colombia–MADR, Jul 2026) activated exclusively in La Guajira (Riohacha, Maicao, Uribia, Fonseca), harmonized with Colombian Red Cross sEAP (#7984) and WFP. Cesar, Magdalena and Atlántico remain in technical monitoring.',
+      goAaTab: 'Open La Guajira AA Dashboard →',
+      splitRespTitle: 'Emergency Response — Tolima & Chocó', pillRespActive: 'ACTIVE EMERGENCY',
+      splitRespDesc: 'Strictly separated from AA: Tolima (wildfires ~60–70k ha; IDEAM ICV + NASA FIRMS + Copernicus GWIS) and Chocó (10 Aug 2026 Mw 7.4 earthquake in San José del Palmar, GLIDE EQ-2026-000146-COL, 466,644 affected IFRC GO #8055).',
+      goRespTab: 'Open Tolima / Chocó Response Dashboard →',
+      lyrDepts: 'Departments', lyrEvents: 'WMO Events', lyrIcv: 'IDEAM Wildfire ICV', lyrHidro: 'IDEAM Hydrology', lyrDesliz: 'IDEAM Landslides',
+      lyrFirms: 'NASA FIRMS (7d)', lyrUsgs: 'USGS Earthquakes', lyrNdvi: 'MODIS NDVI', lyrSst: 'ENSO SST (GIBS)', lyrGwis: 'GWIS FWI',
+      lyrGuajMuni: 'La Guajira Municipalities', lyrSpiPts: 'ERA5 SPI-3',
+      expandBtn: 'Full map', exitExpandBtn: 'Exit full screen (Esc)',
+      verifiedEventsHead: 'Verified events & activations',
+      impactHead: 'Reported affected population (published official figures only)',
+      impactRule: 'AA target beneficiaries (40,000 in La Guajira) are NEVER mixed with confirmed disaster casualties/affected.',
+      aaHead: 'Drought & El Niño Anticipatory Action Protocol (FAO Colombia / MADR, July 2026)',
+      aaLede: 'Operational activation confirmed ONLY in La Guajira (Riohacha, Maicao, Uribia, Fonseca). Harmonized with Colombian Red Cross (sEAP2023CO01 / IFRC #7984) and WFP.',
+      pillGuajiraOnly: 'ACTIVE LA GUAJIRA ONLY',
+      spiTblHead: 'Quantitative ERA5 SPI-3 (90d vs. 1992–2025) & IDEAM ICV',
+      thMuni: 'Municipality / Dept.', thRole: 'AA Scope', thThresh: 'Threshold',
+      respHead: 'Active Emergency Response — Tolima (Wildfires) & Chocó (M 7.4 Earthquake)',
+      respLede: 'Humanitarian & disaster response events under UNGRD national declaration — strictly separated from the La Guajira Drought AA protocol.',
+      focusTolima: 'Focus Tolima', focusChoco: 'Focus Chocó',
+      tolimaTblHead: '🔥 Tolima — Municipalities under IDEAM Fire Danger (ICV) today',
+      chocoTblHead: '🌍 Chocó & Pacific/Andean region — Recent earthquakes (USGS 90d)',
+      methHead: 'Methodology, WMO-No. 1150 Rules & Live Channel Health',
+      methLede: 'Architecture combining PRISMA Amazonía patterns (IDEAM bart + NASA FIRMS + NASA GIBS) and FAO Colombia–MADR Drought AA Protocol (July 2026).',
+      srcTableHead: 'Official & satellite source status (latest run)',
+      rulesHead: 'Non-negotiable operational rules',
+      annexHead: 'Protocol References (Annex III) & Governance',
+      legendBtn: 'Legend'
+    }
+  };
+
+  function t(k){ return (DICT[LANG] && DICT[LANG][k]) || (DICT.es && DICT.es[k]) || k; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+  function fmtNum(n){ return n == null ? '—' : Number(n).toLocaleString(LANG === 'es' ? 'es-CO' : 'en-US'); }
+
+  function applyI18n(){
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (DICT[LANG][k]) el.textContent = DICT[LANG][k];
+    });
+    document.getElementById('btnEs').setAttribute('aria-pressed', String(LANG === 'es'));
+    document.getElementById('btnEn').setAttribute('aria-pressed', String(LANG === 'en'));
+    renderAll();
+  }
+
+  function freshnessInfo(dateStr){
+    if (!dateStr) return { color: '#94A3B8', label: '—' };
+    var days = Math.max(0, Math.floor((Date.now() - new Date(dateStr + 'T00:00:00Z').getTime()) / 86400000));
+    if (days <= 7) return { color: '#2E7D32', label: days + 'd' };
+    if (days <= 21) return { color: '#F58320', label: days + 'd' };
+    return { color: '#64748B', label: days + 'd' };
+  }
+
+  function makeLegendControl(map, htmlBuilder){
+    var Ctl = L.Control.extend({
+      options: { position: 'bottomright' },
+      onAdd: function(){
+        var wrap = L.DomUtil.create('div', 'legend-ctl');
+        L.DomEvent.disableClickPropagation(wrap);
+        L.DomEvent.disableScrollPropagation(wrap);
+        var btn = L.DomUtil.create('button', 'legend-toggle-btn', wrap);
+        btn.type = 'button';
+        btn.innerHTML = '🗺 ' + t('legendBtn') + ' ▾';
+        var body = L.DomUtil.create('div', 'legend-body', wrap);
+        body.hidden = true;
+        body.innerHTML = htmlBuilder();
+        btn.addEventListener('click', function(){
+          body.hidden = !body.hidden;
+          btn.innerHTML = '🗺 ' + t('legendBtn') + (body.hidden ? ' ▾' : ' ▴');
+        });
+        return wrap;
+      }
+    });
+    map.addControl(new Ctl());
+  }
+
+  function buildBaseLayers(){
+    var gray = L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 16 }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 16, pane: 'overlayPane' })
+    ]);
+    var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 });
+    var topo = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 });
+    return { osm: gray, sat: sat, topo: topo };
+  }
+
+  function ideamColor(lvl){
+    if (lvl === 'ALTA') return '#D9383A';
+    if (lvl === 'MODERADA') return '#F58320';
+    return '#E5B822';
+  }
+
+  function buildIcvLayer(gj, filterDept){
+    if (!gj || !gj.features) return L.layerGroup();
+    var feats = filterDept ? gj.features.filter(function(f){ return f.properties.DEPT_NORM === filterDept; }) : gj.features;
+    return L.geoJSON({ type: 'FeatureCollection', features: feats }, {
+      style: function(f){
+        var c = ideamColor(f.properties.NIVEL);
+        return { color: c, weight: 0.7, fillColor: c, fillOpacity: 0.42 };
+      },
+      onEachFeature: function(f, lyr){
+        var p = f.properties;
+        lyr.bindPopup('<strong>IDEAM Incendios (ICV)</strong><br>' + esc(p.MUNICIPIO) + ', ' + esc(p.DEPARTAMENTO) + '<br>Nivel: <strong>' + esc(p.TEXTO_AMENAZA) + '</strong><br>Fecha: ' + esc(p.FECHA_EJECUCION) + '<br><a href="' + esc(p.FUENTE_URL) + '" target="_blank" rel="noopener">IDEAM OSPA ↗</a>');
+      }
+    });
+  }
+
+  function buildDeslizLayer(gj){
+    if (!gj || !gj.features) return L.layerGroup();
+    return L.geoJSON(gj, {
+      style: function(f){
+        var c = ideamColor(f.properties.NIVEL);
+        return { color: '#6D28D9', weight: 1, fillColor: c, fillOpacity: 0.45 };
+      },
+      onEachFeature: function(f, lyr){
+        var p = f.properties;
+        lyr.bindPopup('<strong>IDEAM Deslizamientos (IDD)</strong><br>' + esc(p.MUNICIPIO) + ', ' + esc(p.DEPARTAMENTO) + '<br>Nivel: <strong>' + esc(p.TEXTO_AMENAZA) + '</strong><br>Acum. 3d/10d: ' + esc(p.ACUMULADO_TRES) + ' / ' + esc(p.ACUMULADO_DIEZ) + ' mm<br>Fecha: ' + esc(p.FECHA_EJECUCION));
+      }
+    });
+  }
+
+  function buildHidroLayer(gj){
+    if (!gj || !gj.features) return L.layerGroup();
+    return L.geoJSON(gj, {
+      style: function(f){
+        var c = ideamColor(f.properties.NIVEL);
+        return { color: '#116AAB', weight: 1.2, fillColor: c, fillOpacity: 0.35 };
+      },
+      onEachFeature: function(f, lyr){
+        var p = f.properties;
+        lyr.bindPopup('<strong>IDEAM Hidrología</strong><br>Subzona: ' + esc(p.NOMSZH) + '<br>Zona: ' + esc(p.NOMZH) + ' (' + esc(p.NOMAH) + ')<br>Alerta: <strong>' + esc(p.NIVEL_A) + '</strong>');
+      }
+    });
+  }
+
+  function buildFirmsLayer(pts, filterDept){
+    var g = L.layerGroup();
+    (pts || []).forEach(function(p){
+      if (filterDept && p.dept_norm !== filterDept) return;
+      var frp = p.frp || 5;
+      var r = Math.min(9, Math.max(3.5, 3 + Math.sqrt(frp) * 0.65));
+      var col = frp >= 25 ? '#980000' : (frp >= 10 ? '#E11D48' : '#F97316');
+      L.circleMarker([p.lat, p.lon], { radius: r, color: '#fff', weight: 0.8, fillColor: col, fillOpacity: 0.85 })
+        .bindPopup('<strong>🔥 NASA FIRMS VIIRS</strong><br>' + esc(p.department) + '<br>Fecha: ' + esc(p.date) + ' ' + esc(p.time) + ' UTC<br>Satélite: ' + esc(p.satellite) + ' · FRP: ' + (p.frp != null ? p.frp + ' MW' : '—') + '<br>Confianza: ' + esc(p.confidence))
+        .addTo(g);
+    });
+    return g;
+  }
+
+  function buildUsgsLayer(gj){
+    var g = L.layerGroup();
+    if (!gj || !gj.features) return g;
+    gj.features.forEach(function(f){
+      var p = f.properties, c = f.geometry.coordinates;
+      var isMain = !!p.is_mainshock;
+      var r = isMain ? 12 : Math.max(4.5, (p.mag - 2.5) * 2.4);
+      L.circleMarker([c[1], c[0]], {
+        radius: r,
+        color: isMain ? '#7F1D1D' : '#1E3A8A',
+        weight: isMain ? 2.5 : 1.2,
+        fillColor: isMain ? '#DC2626' : (p.in_choco_zone ? '#F58320' : '#3B82F6'),
+        fillOpacity: isMain ? 0.85 : 0.72
+      }).bindPopup('<strong>🌍 Sismo M ' + p.mag + '</strong>' + (isMain ? ' (PRINCIPAL)' : '') + '<br>' + esc(p.place) + '<br>Fecha: ' + esc(p.time_utc) + '<br>Profundidad: ' + p.depth_km + ' km · Dist. Chocó: ' + p.dist_choco_km + ' km<br><a href="' + esc(p.url) + '" target="_blank" rel="noopener">Fuente oficial ↗</a>').addTo(g);
+    });
+    return g;
+  }
+
+  function buildNdviTile(){
+    return L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_NDVI_8Day/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png', {
+      opacity: 0.55, maxNativeZoom: 9, attribution: 'NASA GIBS MODIS Terra NDVI 8-Day'
+    });
+  }
+  function buildSstTile(){
+    return L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png', {
+      opacity: 0.6, maxNativeZoom: 7, attribution: 'NASA GIBS GHRSST L4 MUR SST Anomaly'
+    });
+  }
+  function buildGwisWms(){
+    return L.tileLayer.wms('https://maps.effis.emergency.copernicus.eu/gwis', {
+      layers: 'ecmwf007.fwi', format: 'image/png', transparent: true, opacity: 0.55, attribution: 'Copernicus GWIS FWI'
+    });
+  }
+
+  function initMainMap(){
+    if (MAPS.main) return;
+    var map = L.map('mainMap', { center: [4.8, -73.8], zoom: 5, zoomControl: true });
+    var base = buildBaseLayers();
+    base.osm.addTo(map);
+    L.control.layers({ 'Mapa Claro (Esri)': base.osm, 'Satélite (Esri)': base.sat, 'OpenStreetMap': base.topo }, {}, { position: 'topleft', collapsed: true }).addTo(map);
+
+    var depts = DEPTS_GJ ? L.geoJSON(DEPTS_GJ, {
+      style: function(f){
+        var r = f.properties.role;
+        if (r === 'aa_active') return { color: '#D36C12', weight: 2.2, fillColor: '#F58320', fillOpacity: 0.28 };
+        if (r === 'aa_expansion') return { color: '#D36C12', weight: 1.5, dashArray: '5,4', fillColor: '#FDEBDC', fillOpacity: 0.22 };
+        if (r === 'response_fire') return { color: '#B91C1C', weight: 2.2, fillColor: '#FCA5A5', fillOpacity: 0.24 };
+        if (r === 'response_eq') return { color: '#991B1B', weight: 2.2, fillColor: '#EF4444', fillOpacity: 0.22 };
+        return { color: '#94A3B8', weight: 0.7, fillColor: '#CBD5E1', fillOpacity: 0.05 };
+      },
+      onEachFeature: function(f, lyr){
+        var r = f.properties.role;
+        var lbl = r === 'aa_active' ? '🟠 AA Sequía ACTIVA' : r === 'aa_expansion' ? 'Monitoreo / expansión AA (inactiva)' : r === 'response_fire' ? '🔴 Respuesta — Incendios' : r === 'response_eq' ? '🔴 Respuesta — Terremoto' : 'Monitoreo general';
+        lyr.bindTooltip('<strong>' + esc(f.properties.name) + '</strong><br>' + lbl, { sticky: true });
+      }
+    }) : L.layerGroup();
+
+    LAYERS.main = {
+      depts: depts,
+      events: L.layerGroup(),
+      ideamIcv: buildIcvLayer(ICV_GJ),
+      ideamHidro: buildHidroLayer(HIDRO_GJ),
+      ideamDesliz: buildDeslizLayer(DESLIZ_GJ),
+      firms: buildFirmsLayer(FIRMS),
+      usgs: buildUsgsLayer(USGS_GJ),
+      ndvi: buildNdviTile(),
+      sst: buildSstTile(),
+      gwis: buildGwisWms()
+    };
+    ['depts', 'ideamIcv', 'firms', 'usgs', 'events'].forEach(function(k){ LAYERS.main[k].addTo(map); });
+
+    makeLegendControl(map, function(){
+      return '<div class="leg-sec"><strong>Ámbito operativo</strong>' +
+        '<div class="leg-row"><span class="sw" style="background:#F58320"></span> AA Sequía ACTIVA (La Guajira)</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#FDEBDC;border-style:dashed;border-color:#D36C12"></span> Expansión AA (monitoreo)</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#EF4444"></span> Respuesta (Tolima / Chocó)</div></div>' +
+        '<div class="leg-sec"><strong>IDEAM &amp; Sensores</strong>' +
+        '<div class="leg-row"><span class="sw" style="background:#D9383A"></span> IDEAM ICV / IDD / Hidro: Alta</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#F58320"></span> IDEAM: Moderada</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#E5B822"></span> IDEAM: Baja</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#E11D48"></span> NASA FIRMS VIIRS (focos 7d)</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#DC2626"></span> Sismo M 7,4 Chocó / Réplicas USGS</div></div>';
+    });
+
+    MAPS.main = map;
+  }
+
+  function initAaMap(){
+    if (MAPS.aa) { MAPS.aa.invalidateSize(); return; }
+    var map = L.map('aaMap', { center: [11.42, -72.65], zoom: 8, zoomControl: true });
+    var base = buildBaseLayers();
+    base.osm.addTo(map);
+    L.control.layers({ 'Mapa Claro (Esri)': base.osm, 'Satélite (Esri)': base.sat }, {}, { position: 'topleft', collapsed: true }).addTo(map);
+
+    var guajMuni = GUAJIRA_GJ ? L.geoJSON(GUAJIRA_GJ, {
+      style: function(f){
+        var prio = !!f.properties.aa_priority;
+        return {
+          color: prio ? '#9A3412' : '#64748B',
+          weight: prio ? 2.4 : 1,
+          fillColor: prio ? '#F58320' : '#CBD5E1',
+          fillOpacity: prio ? 0.32 : 0.12
+        };
+      },
+      onEachFeature: function(f, lyr){
+        var p = f.properties;
+        lyr.bindPopup('<strong>' + esc(p.municipio) + ' (La Guajira)</strong><br>' + (p.aa_priority ? '🟠 <strong>Municipio foco prioritario AA Sequía</strong>' : 'Municipio La Guajira'));
+      }
+    }) : L.layerGroup();
+
+    var spiPts = L.layerGroup();
+    ((SPI && SPI.points) || []).forEach(function(p){
+      var col = p.step2_spi_met ? '#980000' : (p.step1_spi_met ? '#F58320' : '#2E7D32');
+      L.circleMarker([p.lat, p.lon], { radius: p.priority_muni ? 9 : 6, color: '#fff', weight: 2, fillColor: col, fillOpacity: 0.92 })
+        .bindPopup('<strong>' + esc(p.name) + ' (' + esc(p.department) + ')</strong><br>Lluvia 90d ERA5: <strong>' + (p.obs_90d_mm != null ? p.obs_90d_mm + ' mm' : '—') + '</strong> (normal: ' + (p.mean_90d_mm != null ? p.mean_90d_mm + ' mm' : '—') + ')<br>SPI-3: <strong>' + (p.spi3 != null ? p.spi3 : '—') + '</strong><br>' + esc(p.note))
+        .addTo(spiPts);
+    });
+
+    LAYERS.aa = {
+      guajiraMuni: guajMuni,
+      spiPts: spiPts,
+      ndviAa: buildNdviTile(),
+      icvAa: buildIcvLayer(ICV_GJ, 'LA GUAJIRA'),
+      firmsAa: buildFirmsLayer(FIRMS, 'LA GUAJIRA')
+    };
+    ['ndviAa', 'guajiraMuni', 'spiPts'].forEach(function(k){ LAYERS.aa[k].addTo(map); });
+
+    makeLegendControl(map, function(){
+      return '<div class="leg-sec"><strong>AA Sequía — La Guajira</strong>' +
+        '<div class="leg-row"><span class="sw" style="background:#F58320;border-color:#9A3412"></span> Municipios foco (Riohacha, Maicao, Uribia, Fonseca)</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#980000"></span> SPI-3 ≤ −1,4 (Paso 2)</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#F58320"></span> SPI-3 ≤ −0,5 (Paso 1)</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#2E7D32"></span> SPI-3 &gt; −0,5</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#4CAF50"></span> Capa NASA MODIS Terra NDVI (8d)</div></div>';
+    });
+
+    MAPS.aa = map;
+  }
+
+  function initRespMap(){
+    if (MAPS.resp) { MAPS.resp.invalidateSize(); return; }
+    var map = L.map('respMap', { center: [4.45, -75.7], zoom: 7, zoomControl: true });
+    var base = buildBaseLayers();
+    base.osm.addTo(map);
+    L.control.layers({ 'Mapa Claro (Esri)': base.osm, 'Satélite (Esri)': base.sat }, {}, { position: 'topleft', collapsed: true }).addTo(map);
+
+    if (DEPTS_GJ) {
+      L.geoJSON(DEPTS_GJ, {
+        filter: function(f){ return f.properties.dept_norm === 'TOLIMA' || f.properties.dept_norm === 'CHOCO'; },
+        style: function(f){
+          var isTol = f.properties.dept_norm === 'TOLIMA';
+          return { color: isTol ? '#EA580C' : '#991B1B', weight: 2.5, fillOpacity: 0.08, fillColor: isTol ? '#F97316' : '#DC2626' };
+        }
+      }).addTo(map);
+    }
+
+    LAYERS.resp = {
+      icvResp: buildIcvLayer(ICV_GJ),
+      firmsResp: buildFirmsLayer(FIRMS),
+      usgsResp: buildUsgsLayer(USGS_GJ),
+      gwisResp: buildGwisWms(),
+      deslizResp: buildDeslizLayer(DESLIZ_GJ)
+    };
+    ['icvResp', 'firmsResp', 'usgsResp'].forEach(function(k){ LAYERS.resp[k].addTo(map); });
+
+    makeLegendControl(map, function(){
+      return '<div class="leg-sec"><strong>Respuesta Tolima &amp; Chocó</strong>' +
+        '<div class="leg-row"><span class="sw" style="background:#D9383A"></span> IDEAM Incendios ICV: Alta</div>' +
+        '<div class="leg-row"><span class="sw" style="background:#F58320"></span> IDEAM ICV: Moderada</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#E11D48"></span> NASA FIRMS focos activos (7d)</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#DC2626"></span> Terremoto M 7,4 San José del Palmar</div>' +
+        '<div class="leg-row"><span class="sw rnd" style="background:#F58320"></span> Réplicas / sismos zona Chocó (USGS)</div></div>';
+    });
+
+    MAPS.resp = map;
+  }
+
+  function getFilteredEvents(){
+    var mod = document.getElementById('fModality').value;
+    var dep = document.getElementById('fDept').value;
+    var haz = document.getElementById('fHazard').value;
+    var pri = document.getElementById('fPrio').value;
+    var q = (document.getElementById('fSearch').value || '').trim().toLowerCase();
+    var activeWinBtn = document.querySelector('.win-btn[aria-pressed="true"]');
+    var win = activeWinBtn ? activeWinBtn.getAttribute('data-win') : 'ALL';
+    var cutoff = win !== 'ALL' ? Date.now() - Number(win) * 86400000 : 0;
+
+    return EVENTS.filter(function(e){
+      if (mod !== 'ALL' && e.modality !== mod) return false;
+      if (dep !== 'ALL' && e.department !== dep) return false;
+      if (haz !== 'ALL' && e.hazard !== haz) return false;
+      if (pri !== 'ALL' && e.priority !== pri) return false;
+      if (cutoff) {
+        var refDt = new Date((e.lastUpdated || e.eventDate || '2026-01-01') + 'T00:00:00Z').getTime();
+        if (refDt < cutoff) return false;
+      }
+      if (q) {
+        var hay = [e.id, e.department, e.municipality, e.hazard, e.titleEs, e.titleEn, e.descEs].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderOverview(){
+    var filtered = getFilteredEvents();
+    var icvCnt = (IDEAM_META && IDEAM_META.counts && IDEAM_META.counts.incendios) || 0;
+    var icvFecha = (IDEAM_META && IDEAM_META.fecha_ejecucion && IDEAM_META.fecha_ejecucion.incendios) || '—';
+    var nino34 = TRIGGERS && TRIGGERS.enso && TRIGGERS.enso.nino34_anom;
+    var tolimaFirms = FIRMS.filter(function(p){ return p.dept_norm === 'TOLIMA'; }).length;
+    var chocoQuakes = (TRIGGERS && TRIGGERS.response_summary && TRIGGERS.response_summary.choco_earthquake && TRIGGERS.response_summary.choco_earthquake.usgs_90d_choco_zone) || 0;
+
+    document.getElementById('overviewKpis').innerHTML =
+      '<div class="kpi k-orange"><div class="lbl">' + (LANG === 'es' ? 'AA Activa' : 'Active AA') + '</div><div class="val">La Guajira</div><div class="sub">4 mpios foco · Paso 2 Activo</div></div>' +
+      '<div class="kpi k-orange"><div class="lbl">NOAA Niño 3.4</div><div class="val">' + (nino34 != null ? (nino34 >= 0 ? '+' : '') + nino34.toFixed(1) + ' °C' : '—') + '</div><div class="sub">' + (TRIGGERS && TRIGGERS.enso && TRIGGERS.enso.el_nino_prob_pct ? '>' + TRIGGERS.enso.el_nino_prob_pct + '% El Niño' : 'CPC semanal') + '</div></div>' +
+      '<div class="kpi k-red"><div class="lbl">IDEAM Incendios ICV</div><div class="val">' + fmtNum(icvCnt) + '</div><div class="sub">mpios hoy (' + esc(icvFecha) + ')</div></div>' +
+      '<div class="kpi k-red"><div class="lbl">NASA FIRMS (7d)</div><div class="val">' + fmtNum(FIRMS.length) + '</div><div class="sub">Colombia · Tolima: ' + tolimaFirms + '</div></div>' +
+      '<div class="kpi"><div class="lbl">USGS Chocó (90d)</div><div class="val">' + chocoQuakes + '</div><div class="sub">sismos M≥3,8 + M 7,4 ref.</div></div>';
+
+    // Map markers
+    if (MAPS.main && LAYERS.main.events) {
+      LAYERS.main.events.clearLayers();
+      filtered.forEach(function(e){
+        if (e.lat == null || e.lon == null) return;
+        var col = e.modality === 'ANTICIPATORY_ACTION' ? '#F58320' : '#D9383A';
+        var m = L.circleMarker([e.lat, e.lon], { radius: 11, color: '#fff', weight: 2.5, fillColor: col, fillOpacity: 0.95 });
+        m.bindPopup(
+          '<span class="mod-badge ' + (e.modality === 'ANTICIPATORY_ACTION' ? 'mod-aa' : 'mod-resp') + '">' + (e.modality === 'ANTICIPATORY_ACTION' ? 'AA ACTIVA' : 'RESPUESTA') + '</span> ' +
+          '<span class="st-pill st-' + esc(e.priority) + '">' + esc(e.priority) + '</span><br>' +
+          '<strong>' + esc(LANG === 'es' ? e.titleEs : e.titleEn) + '</strong><br>' +
+          '<small>' + esc(e.department) + ' · ' + esc(e.municipality) + '</small><br>' +
+          '<p style="margin:5px 0;font-size:12px">' + esc(LANG === 'es' ? e.descEs : e.descEn) + '</p>' +
+          '<a href="' + esc(e.primaryUrl) + '" target="_blank" rel="noopener">' + esc(e.primarySource) + ' ↗</a>'
+        );
+        m.addTo(LAYERS.main.events);
+      });
+    }
+
+    // Events List
+    document.getElementById('evCountBadge').textContent = filtered.length + ' / ' + EVENTS.length;
+    var listHtml = filtered.map(function(e){
+      var fr = freshnessInfo(e.lastUpdated || e.eventDate);
+      var isAA = e.modality === 'ANTICIPATORY_ACTION';
+      var impTxt = e.impact && e.impact.AFFECTED_PERSONS != null ? (fmtNum(e.impact.AFFECTED_PERSONS) + (LANG === 'es' ? ' personas afectadas' : ' affected persons') + ' (' + esc(e.impact.AS_OF_DATE) + ')') : (LANG === 'es' ? 'Sin cifras confirmadas de víctimas' : 'No confirmed casualty figures');
+      return '<div class="ev-card p-' + esc(e.priority) + (SELECTED_EVENT_ID === e.id ? ' selected' : '') + '" data-evid="' + esc(e.id) + '">' +
+        '<div class="ev-top">' +
+          '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">' +
+            '<span class="mod-badge ' + (isAA ? 'mod-aa' : 'mod-resp') + '">' + (isAA ? 'AA ACTIVA' : 'RESPUESTA') + '</span>' +
+            '<span class="st-pill st-' + esc(e.priority) + '">' + esc(e.priority) + '</span>' +
+            '<code style="font-size:11px;color:var(--gray-dark)">' + esc(e.id) + '</code>' +
+          '</div>' +
+          '<span style="font-size:11.5px;color:var(--gray-dark)" title="Frescura"><span class="fresh-dot" style="background:' + fr.color + '"></span>' + fr.label + '</span>' +
+        '</div>' +
+        '<div class="ev-title">' + esc(LANG === 'es' ? e.titleEs : e.titleEn) + '</div>' +
+        '<div class="ev-meta"><span>📍 ' + esc(e.department) + '</span><span>📅 ' + esc(e.eventDate) + '</span><span>⚡ ' + esc(e.hazard) + '</span></div>' +
+        '<div class="ev-desc">' + esc(LANG === 'es' ? e.descEs : e.descEn) + '</div>' +
+        '<div style="font-size:12px;color:var(--caption);font-weight:600;margin-top:4px">' + impTxt + '</div>' +
+        '<div style="font-size:11.5px;margin-top:4px"><a href="' + esc(e.primaryUrl) + '" target="_blank" rel="noopener">' + esc(e.primarySource) + ' ↗</a></div>' +
+      '</div>';
+    }).join('');
+    document.getElementById('eventsList').innerHTML = listHtml || '<p style="font-size:13px;color:var(--gray-dark)">No hay eventos con estos filtros.</p>';
+    document.querySelectorAll('.ev-card').forEach(function(card){
+      card.addEventListener('click', function(){
+        var id = card.getAttribute('data-evid');
+        SELECTED_EVENT_ID = (SELECTED_EVENT_ID === id) ? null : id;
+        var ev = EVENTS.find(function(x){ return x.id === id; });
+        if (ev && MAPS.main && ev.lat != null) MAPS.main.setView([ev.lat, ev.lon], 7);
+        renderOverview();
+      });
+    });
+
+    // Reported Impact KPIs (persons & families strictly separate)
+    var persons = 0, families = 0, withData = 0;
+    filtered.forEach(function(e){
+      if (e.impact) {
+        var hasAny = false;
+        if (e.impact.AFFECTED_PERSONS != null) { persons += Number(e.impact.AFFECTED_PERSONS); hasAny = true; }
+        if (e.impact.AFFECTED_FAMILIES != null) { families += Number(e.impact.AFFECTED_FAMILIES); hasAny = true; }
+        if (hasAny) withData++;
+      }
+    });
+    document.getElementById('impactGrid').innerHTML =
+      '<div class="imp-card"><div class="k">' + (LANG === 'es' ? 'Personas afectadas reportadas' : 'Reported affected persons') + '</div><div class="v">' + fmtNum(persons) + '</div><div style="font-size:11px;color:var(--gray-dark)">IFRC GO #8055 (Chocó M 7,4)</div></div>' +
+      '<div class="imp-card"><div class="k">' + (LANG === 'es' ? 'Familias afectadas (separado)' : 'Affected families (separate)') + '</div><div class="v">' + (families ? fmtNum(families) : '—') + '</div><div style="font-size:11px;color:var(--gray-dark)">Nunca se convierten a personas</div></div>' +
+      '<div class="imp-card"><div class="k">' + (LANG === 'es' ? 'Área quemada Tolima (reportada)' : 'Tolima burned area (reported)') + '</div><div class="v">60–70k ha</div><div style="font-size:11px;color:var(--gray-dark)">Gobernación / Defensoría 2026</div></div>' +
+      '<div class="imp-card"><div class="k">' + (LANG === 'es' ? 'Eventos con cifras' : 'Events with figures') + '</div><div class="v">' + withData + ' / ' + filtered.length + '</div><div style="font-size:11px;color:var(--gray-dark)">Solo fuentes oficiales</div></div>';
+
+    document.getElementById('mainFootNote').innerHTML = '<strong>' + (LANG === 'es' ? 'Nota:' : 'Note:') + '</strong> ' +
+      (LANG === 'es'
+        ? 'Las capas IDEAM (bart.ideam.gov.co), NASA FIRMS y USGS son alertas/detecciones en tiempo real y NO sustituyen eventos confirmados WMO-No. 1150. Última actualización: '
+        : 'IDEAM (bart.ideam.gov.co), NASA FIRMS and USGS layers are real-time warnings/detections and do NOT replace confirmed WMO-No. 1150 events. Last updated: ') +
+      '<strong>' + esc((META && META.lastUpdatedLabel) || '—') + '</strong>';
+  }
+
+  function renderAaTab(){
+    if (!TRIGGERS) return;
+    var da = TRIGGERS.drought_aa;
+    function stageCard(st, num, cls){
+      var inds = (st.indicators || []).map(function(i){
+        return '<div class="ind-row">' +
+          '<div><div class="ind-name"><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(LANG === 'es' ? i.name_es : i.name_en) + ' ↗</a></div>' +
+          '<div class="ind-thresh">' + (LANG === 'es' ? 'Umbral: ' : 'Threshold: ') + esc(i.threshold) + '</div>' +
+          '<div class="ind-val">' + esc(i.value) + '</div></div>' +
+          '<div><span class="st-pill st-' + esc(i.status) + '">' + esc(i.status) + '</span></div>' +
+        '</div>';
+      }).join('');
+      return '<div class="stage-card ' + cls + '">' +
+        '<div class="stage-head"><span class="st-title">' + num + ' · ' + esc(st.lead_time) + '</span><span class="st-pill st-' + esc(st.status) + '">' + esc(st.status) + '</span></div>' +
+        '<p class="stage-rule">' + esc(LANG === 'es' ? st.rule_es : st.rule_en) + '</p>' +
+        inds + '</div>';
+    }
+    document.getElementById('aaStagesGrid').innerHTML =
+      stageCard(da.step1_readiness, LANG === 'es' ? 'PASO 1 — Alistamiento (Readiness)' : 'STEP 1 — Readiness', '') +
+      stageCard(da.step2_activation, LANG === 'es' ? 'PASO 2 — Activación (Activation)' : 'STEP 2 — Activation', 'st2');
+
+    // SPI table
+    var tb = document.querySelector('#spiTable tbody');
+    tb.innerHTML = ((SPI && SPI.points) || []).filter(function(p){ return p.role !== 'response_fire'; }).map(function(p){
+      var roleTag = p.role === 'aa_active'
+        ? '<span class="st-pill st-ACTIVE_PROTOCOL">' + (LANG === 'es' ? 'AA ACTIVA (Foco)' : 'AA ACTIVE (Focus)') + '</span>'
+        : '<span class="st-pill st-OFFLINE">' + (LANG === 'es' ? 'Monitoreo / Exp.' : 'Monitoring / Exp.') + '</span>';
+      var stPill = p.step2_spi_met ? '<span class="st-pill st-RED">≤ −1,4 (Paso 2)</span>' : (p.step1_spi_met ? '<span class="st-pill st-ORANGE">≤ −0,5 (Paso 1)</span>' : '<span class="st-pill st-GREEN">Normal / Vig.</span>');
+      return '<tr><td><strong>' + esc(p.name) + '</strong><br><small style="color:var(--gray-dark)">' + esc(p.department) + '</small></td>' +
+        '<td>' + roleTag + '</td>' +
+        '<td>' + (p.obs_90d_mm != null ? p.obs_90d_mm + ' mm' : '—') + (p.anom_pct != null ? '<br><small>(' + (p.anom_pct >= 0 ? '+' : '') + p.anom_pct + '%)</small>' : '') + '</td>' +
+        '<td>' + (p.mean_90d_mm != null ? p.mean_90d_mm + ' mm' : '—') + '</td>' +
+        '<td><strong>' + (p.spi3 != null ? p.spi3 : '—') + '</strong></td>' +
+        '<td>' + stPill + '</td></tr>';
+    }).join('');
+
+    // ENSO macro box
+    var en = TRIGGERS.enso || {};
+    document.getElementById('ensoMacroBox').innerHTML =
+      '<h3>🌊 ' + (LANG === 'es' ? 'Indicadores Macroclimáticos ENSO (Anexo III)' : 'ENSO Macroclimatic Indicators (Annex III)') + '</h3>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">' +
+        '<div class="imp-card"><div class="k">Niño 3.4</div><div class="v">' + (en.nino34_anom != null ? (en.nino34_anom >= 0 ? '+' : '') + en.nino34_anom.toFixed(1) + '°C' : '—') + '</div></div>' +
+        '<div class="imp-card"><div class="k">Niño 1+2</div><div class="v">' + (en.nino12_anom != null ? (en.nino12_anom >= 0 ? '+' : '') + en.nino12_anom.toFixed(1) + '°C' : '—') + '</div></div>' +
+        '<div class="imp-card"><div class="k">Niño 3</div><div class="v">' + (en.nino3_anom != null ? (en.nino3_anom >= 0 ? '+' : '') + en.nino3_anom.toFixed(1) + '°C' : '—') + '</div></div>' +
+        '<div class="imp-card"><div class="k">Prob. El Niño</div><div class="v">' + (en.el_nino_prob_pct != null ? '>' + en.el_nino_prob_pct + '%' : '—') + '</div></div>' +
+      '</div>' +
+      '<p style="font-size:12.5px;margin:0 0 8px"><strong>NOAA CPC (' + esc(en.week_date || '—') + '):</strong> ' + esc(en.synopsis || '—') + '</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px">' +
+        '<a href="' + esc(en.source_url) + '" target="_blank" rel="noopener">NOAA CPC Advisory ↗</a> · ' +
+        '<a href="' + esc(en.iri_url) + '" target="_blank" rel="noopener">IRI ENSO ↗</a> · ' +
+        '<a href="' + esc(en.ecmwf_seas5_url) + '" target="_blank" rel="noopener">ECMWF SEAS5 ↗</a> · ' +
+        '<a href="' + esc(en.ciifen_url) + '" target="_blank" rel="noopener">CIIFEN ↗</a>' +
+      '</div>';
+
+    // Windows box
+    var wRows = (da.windows || []).map(function(w){
+      return '<tr><td><strong>' + esc(w.name) + '</strong></td><td>' + esc(w.monitor) + '</td><td>' + esc(w.readiness) + '</td><td><strong>' + esc(w.activation) + '</strong></td></tr>';
+    }).join('');
+    document.getElementById('windowsBox').innerHTML =
+      '<h3>📅 ' + (LANG === 'es' ? 'Ventanas de Activación y Subsectores Prioritarios' : 'Activation Windows & Priority Subsectors') + '</h3>' +
+      '<table class="tbl" style="margin-bottom:8px"><thead><tr><th>Ventana</th><th>Monitoreo</th><th>Alistamiento</th><th>Activación</th></tr></thead><tbody>' + wRows + '</tbody></table>' +
+      '<p style="font-size:12.5px;margin:0"><strong>Subsectores:</strong> Ganadero (LEGS 3ª ed.), Agrícola (SEADS — semillas tolerantes) y Pesquero/Acuícola (AUNAP). <strong>Gobernanza:</strong> MADR, IDEAM, UNGRD (Circular 070/2024), MTA, Cruz Roja Colombiana y PMA.</p>';
+  }
+
+  function renderResponseTab(){
+    if (!TRIGGERS) return;
+    var rs = TRIGGERS.response_summary || {};
+    var tol = rs.tolima_wildfire || {};
+    var ticv = tol.ideam_icv_counts || {};
+    document.getElementById('tolimaSummaryBox').innerHTML =
+      '<h3>🔥 Tolima — Incendios Forestales (<code>COL-20260815-001</code>)</h3>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">' +
+        '<div class="imp-card"><div class="k">IDEAM ICV Alta</div><div class="v" style="color:var(--red)">' + (ticv.ALTA || 0) + '</div><div style="font-size:11px">mpios hoy</div></div>' +
+        '<div class="imp-card"><div class="k">IDEAM Mod./Baja</div><div class="v">' + ((ticv.MODERADA || 0) + (ticv.BAJA || 0)) + '</div><div style="font-size:11px">' + (ticv.MODERADA || 0) + ' mod · ' + (ticv.BAJA || 0) + ' baja</div></div>' +
+        '<div class="imp-card"><div class="k">NASA FIRMS (7d)</div><div class="v">' + (tol.firms_7d_hotspots || 0) + '</div><div style="font-size:11px">focos en Tolima</div></div>' +
+      '</div>' +
+      '<p style="font-size:12.5px;margin:0"><strong>Área quemada 2026:</strong> ' + esc(tol.burned_area_note || '—') + '. Municipios críticos: Prado, Chaparral, Ortega, San Luis, Guamo, Alvarado, Ataco. Respuesta coordinada por UNGRD, Gobernación del Tolima, IDEAM BAICV y apoyo FAO MIF.</p>';
+
+    var cho = rs.choco_earthquake || {};
+    document.getElementById('chocoSummaryBox').innerHTML =
+      '<h3>🌍 Chocó — Terremoto M 7,4 y Réplicas (<code>COL-20260810-001</code>)</h3>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">' +
+        '<div class="imp-card"><div class="k">Magnitud (10 ago)</div><div class="v" style="color:var(--red)">M ' + (cho.magnitude || 7.4) + '</div><div style="font-size:11px">San José del Palmar</div></div>' +
+        '<div class="imp-card"><div class="k">Afectados (IFRC)</div><div class="v">' + fmtNum(cho.affected_persons) + '</div><div style="font-size:11px">IFRC GO #' + (cho.ifrc_id || 8055) + '</div></div>' +
+        '<div class="imp-card"><div class="k">USGS zona Chocó</div><div class="v">' + (cho.usgs_90d_choco_zone || 0) + '</div><div style="font-size:11px">sismos M≥3,8 (90d)</div></div>' +
+      '</div>' +
+      '<p style="font-size:12.5px;margin:0"><strong>GLIDE:</strong> <code>' + esc(cho.glide || 'EQ-2026-000146-COL') + '</code> · Profundidad ~103–110 km · Declaratoria de Desastre Nacional UNGRD. <a href="https://go.ifrc.org/emergencies/8055" target="_blank" rel="noopener">Llamamiento IFRC GO #8055 ↗</a> · <a href="https://www.sgc.gov.co/sismos" target="_blank" rel="noopener">Portal SGC ↗</a></p>';
+
+    // Tolima ICV Table
+    var tolRows = (IDEAM_META && IDEAM_META.focus_summary && IDEAM_META.focus_summary.tolima_icv) || [];
+    document.querySelector('#tolimaIcvTable tbody').innerHTML = tolRows.map(function(r){
+      var cls = r.nivel === 'ALTA' ? 'st-RED' : (r.nivel === 'MODERADA' ? 'st-ORANGE' : 'st-YELLOW');
+      return '<tr><td><strong>' + esc(r.municipio) + '</strong></td><td><code>' + esc(r.cod_dane) + '</code></td><td><span class="st-pill ' + cls + '">' + esc(r.texto) + '</span></td><td>' + esc(r.fecha) + '</td></tr>';
+    }).join('') || '<tr><td colspan="4">Sin alertas ICV vigentes en Tolima hoy.</td></tr>';
+
+    // Chocó & region USGS earthquakes
+    var qFeats = ((USGS_GJ && USGS_GJ.features) || []).slice().sort(function(a, b){
+      if (a.properties.is_mainshock) return -1;
+      if (b.properties.is_mainshock) return 1;
+      return (b.properties.time_utc || '').localeCompare(a.properties.time_utc || '');
+    }).slice(0, 20);
+    document.querySelector('#chocoQuakesTable tbody').innerHTML = qFeats.map(function(f){
+      var p = f.properties;
+      return '<tr' + (p.is_mainshock ? ' style="background:#FFF1F2"' : '') + '><td>' + esc(p.time_utc) + '</td>' +
+        '<td><strong>M ' + p.mag + '</strong></td><td>' + p.depth_km + ' km</td>' +
+        '<td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.place) + ' ↗</a> <small style="color:var(--gray-dark)">(' + p.dist_choco_km + ' km)</small></td></tr>';
+    }).join('');
+
+    // IFRC & ReliefWeb lists
+    var ifrc = (TRIGGERS.feeds && TRIGGERS.feeds.ifrc_events) || [];
+    document.getElementById('ifrcListBox').innerHTML = '<table class="tbl"><thead><tr><th>Fecha</th><th>Operación IFRC GO</th><th>Afectados</th></tr></thead><tbody>' +
+      ifrc.map(function(x){
+        return '<tr><td>' + esc(x.start_date) + '</td><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener"><strong>#' + x.id + '</strong> ' + esc(x.name) + ' ↗</a>' + (x.glide ? '<br><small><code>' + esc(x.glide) + '</code></small>' : '') + '</td><td>' + (x.num_affected != null ? fmtNum(x.num_affected) : '—') + '</td></tr>';
+      }).join('') + '</tbody></table>';
+
+    var rw = (TRIGGERS.feeds && TRIGGERS.feeds.reliefweb_updates) || [];
+    document.getElementById('rwListBox').innerHTML = '<table class="tbl"><thead><tr><th>Fecha</th><th>Reporte ReliefWeb</th></tr></thead><tbody>' +
+      rw.map(function(x){
+        return '<tr><td style="white-space:nowrap">' + esc(x.date) + '</td><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + ' ↗</a></td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function renderMethodTab(){
+    if (!SOURCES) return;
+    document.getElementById('srcHealthPill').textContent = '● ' + SOURCES.online_count + '/' + SOURCES.total_count + ' ONLINE';
+    document.querySelector('#sourcesTable tbody').innerHTML = (SOURCES.sources || []).map(function(s){
+      return '<tr><td><strong>' + esc(s.channel) + '</strong></td>' +
+        '<td><span class="st-pill st-' + esc(s.status) + '">' + esc(s.status) + '</span></td>' +
+        '<td>' + esc(s.checked_utc) + '</td>' +
+        '<td>' + esc(s.detail || '—') + '</td>' +
+        '<td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Abrir ↗</a></td></tr>';
+    }).join('');
+  }
+
+  function renderAll(){
+    renderOverview();
+    renderAaTab();
+    renderResponseTab();
+    renderMethodTab();
+    if (META) {
+      var ts = META.lastUpdatedLabel || META.lastUpdated;
+      document.getElementById('showingMeta').textContent = (LANG === 'es' ? 'Actualizado: ' : 'Updated: ') + ts;
+      document.getElementById('footUpdated').textContent = 'AA Intelligence Hub — Colombia Monitor · ' + ts;
+    }
+  }
+
+  function switchTab(tab){
+    ACTIVE_TAB = tab;
+    document.querySelectorAll('.toolbar nav button.tab-btn').forEach(function(b){
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    ['overview', 'aa-drought', 'response', 'method'].forEach(function(id){
+      document.getElementById('sec-' + id).hidden = (id !== tab);
+    });
+    document.getElementById('overviewFilters').style.display = (tab === 'overview') ? 'flex' : 'none';
+    setTimeout(function(){
+      if (tab === 'overview' && MAPS.main) MAPS.main.invalidateSize();
+      if (tab === 'aa-drought') initAaMap();
+      if (tab === 'response') initRespMap();
+    }, 60);
+  }
+
+  function exportCsv(){
+    var cols = ['EVENT_ID','FIRST_DETECTED_DATE','LAST_UPDATED_DATE','COUNTRY','DEPARTMENT','MUNICIPALITY','MODALITY','HAZARD_TYPE','HAZARD_SUBTYPE','EVENT_DATE','LATITUDE','LONGITUDE','EVENT_STATUS','ALERT_PRIORITY','AA_RELEVANCE','VERIFICATION_STATUS','CONFIDENCE','AFFECTED_POPULATION','PRIMARY_SOURCE','PRIMARY_SOURCE_URL'];
+    var rows = [cols.join(',')];
+    getFilteredEvents().forEach(function(e){
+      var vals = [e.id, e.firstDetected, e.lastUpdated, e.country, e.department, e.municipality, e.modality, e.hazard, e.subhazard, e.eventDate, e.lat, e.lon, e.status, e.priority, e.aaRelevance, e.verification, e.confidence, (e.impact && e.impact.AFFECTED_PERSONS != null ? e.impact.AFFECTED_PERSONS : 'NOT_REPORTED'), e.primarySource, e.primaryUrl];
+      rows.push(vals.map(function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','));
+    });
+    var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Colombia_AA_Disaster_Events_' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+  }
+
+  function wireUI(){
+    document.getElementById('btnEs').addEventListener('click', function(){ LANG = 'es'; applyI18n(); });
+    document.getElementById('btnEn').addEventListener('click', function(){ LANG = 'en'; applyI18n(); });
+    document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+    document.getElementById('openGuideBtn').addEventListener('click', function(){ document.getElementById('guideModal').hidden = false; });
+    document.getElementById('closeGuideBtn').addEventListener('click', function(){ document.getElementById('guideModal').hidden = true; });
+
+    document.querySelectorAll('.toolbar nav button.tab-btn').forEach(function(b){
+      b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+    });
+    document.querySelectorAll('[data-goto]').forEach(function(b){
+      b.addEventListener('click', function(){ switchTab(b.getAttribute('data-goto')); });
+    });
+
+    ['fModality', 'fDept', 'fHazard', 'fPrio'].forEach(function(id){
+      document.getElementById(id).addEventListener('change', renderOverview);
+    });
+    document.getElementById('fSearch').addEventListener('input', renderOverview);
+    document.querySelectorAll('.win-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.win-btn').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        renderOverview();
+      });
+    });
+    document.getElementById('clearFiltersBtn').addEventListener('click', function(){
+      ['fModality', 'fDept', 'fHazard', 'fPrio'].forEach(function(id){ document.getElementById(id).value = 'ALL'; });
+      document.getElementById('fSearch').value = '';
+      SELECTED_EVENT_ID = null;
+      document.querySelectorAll('.win-btn').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-win') === 'ALL')); });
+      renderOverview();
+    });
+
+    // Layer chips
+    document.querySelectorAll('#mainLayerChips .chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        var k = c.getAttribute('data-layer');
+        var on = !c.classList.contains('on');
+        c.classList.toggle('on', on);
+        if (MAPS.main && LAYERS.main[k]) {
+          if (on) LAYERS.main[k].addTo(MAPS.main); else MAPS.main.removeLayer(LAYERS.main[k]);
+        }
+      });
+    });
+    document.querySelectorAll('#aaLayerChips .chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        var k = c.getAttribute('data-aalayer');
+        var on = !c.classList.contains('on');
+        c.classList.toggle('on', on);
+        if (MAPS.aa && LAYERS.aa[k]) {
+          if (on) LAYERS.aa[k].addTo(MAPS.aa); else MAPS.aa.removeLayer(LAYERS.aa[k]);
+        }
+      });
+    });
+    document.querySelectorAll('#respLayerChips .chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        var k = c.getAttribute('data-rlayer');
+        var on = !c.classList.contains('on');
+        c.classList.toggle('on', on);
+        if (MAPS.resp && LAYERS.resp[k]) {
+          if (on) LAYERS.resp[k].addTo(MAPS.resp); else MAPS.resp.removeLayer(LAYERS.resp[k]);
+        }
+      });
+    });
+
+    // Response tactical zoom buttons
+    document.getElementById('zoomTolimaBtn').addEventListener('click', function(){ if (MAPS.resp) MAPS.resp.setView([4.02, -75.22], 8); });
+    document.getElementById('zoomChocoBtn').addEventListener('click', function(){ if (MAPS.resp) MAPS.resp.setView([5.15, -76.55], 8); });
+    document.getElementById('zoomColRespBtn').addEventListener('click', function(){ if (MAPS.resp) MAPS.resp.setView([4.8, -73.8], 6); });
+
+    // Full-map expand / Esc
+    function toggleExpand(shellId, forceOff){
+      var el = document.getElementById(shellId);
+      if (!el) return;
+      var exp = forceOff ? false : !el.classList.contains('is-expanded');
+      el.classList.toggle('is-expanded', exp);
+      setTimeout(function(){
+        if (MAPS.main) MAPS.main.invalidateSize();
+        if (MAPS.aa) MAPS.aa.invalidateSize();
+        if (MAPS.resp) MAPS.resp.invalidateSize();
+      }, 120);
+    }
+    document.querySelectorAll('[data-expand]').forEach(function(b){
+      b.addEventListener('click', function(){ toggleExpand(b.getAttribute('data-expand'), false); });
+    });
+    document.querySelectorAll('[data-exit-expand]').forEach(function(b){
+      b.addEventListener('click', function(){ toggleExpand(b.getAttribute('data-exit-expand'), true); });
+    });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape') {
+        ['mainMapShell', 'aaMapShell', 'respMapShell'].forEach(function(id){ toggleExpand(id, true); });
+        document.getElementById('guideModal').hidden = true;
+      }
+    });
+  }
+
+  function opt(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    wireUI();
+    Promise.all([
+      opt('./events.json'),
+      opt('./meta.json'),
+      opt('./National_Alerts/triggers_snapshot.json'),
+      opt('./National_Alerts/spi_guajira.json'),
+      opt('./National_Alerts/sources_status.json'),
+      opt('./IDEAM_Alerts/meta.json'),
+      opt('./data/geo/colombia_departamentos.geojson'),
+      opt('./data/geo/guajira_municipios.geojson'),
+      opt('./IDEAM_Alerts/incendios.geojson'),
+      opt('./IDEAM_Alerts/hidrologia.geojson'),
+      opt('./IDEAM_Alerts/deslizamientos.geojson'),
+      opt('./National_Alerts/usgs_earthquakes.geojson'),
+      opt('./firms_hotspots.json')
+    ]).then(function(r){
+      EVENTS = Array.isArray(r[0]) ? r[0] : [];
+      META = r[1]; TRIGGERS = r[2]; SPI = r[3]; SOURCES = r[4]; IDEAM_META = r[5];
+      DEPTS_GJ = r[6]; GUAJIRA_GJ = r[7]; ICV_GJ = r[8]; HIDRO_GJ = r[9]; DESLIZ_GJ = r[10]; USGS_GJ = r[11];
+      FIRMS = Array.isArray(r[12]) ? r[12] : [];
+
+      // Populate Dept & Hazard dropdowns
+      var deps = Array.from(new Set(EVENTS.map(function(e){ return e.department; }).filter(Boolean))).sort();
+      var hazs = Array.from(new Set(EVENTS.map(function(e){ return e.hazard; }).filter(Boolean))).sort();
+      var dSel = document.getElementById('fDept'), hSel = document.getElementById('fHazard');
+      deps.forEach(function(d){ var o = document.createElement('option'); o.value = d; o.textContent = d; dSel.appendChild(o); });
+      hazs.forEach(function(h){ var o = document.createElement('option'); o.value = h; o.textContent = h; hSel.appendChild(o); });
+
+      initMainMap();
+      applyI18n();
+    });
+  });
+})();
+</script>
+</body>
+</html>

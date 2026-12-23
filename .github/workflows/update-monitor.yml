@@ -1,8 +1,8 @@
-name: Daily Ethiopia Monitor Data Update
+name: Daily AA Intelligence Hub Data Update (Ethiopia & Colombia)
 
 on:
   schedule:
-    # Runs daily at 06:00 UTC (09:00 EAT / Addis Ababa)
+    # Runs daily at 06:00 UTC (09:00 EAT Addis Ababa / 01:00 COT Bogotá)
     - cron: "0 6 * * *"
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-ethiopia-monitor
+  group: update-aa-intelligence-hub
   cancel-in-progress: false
 
 jobs:
@@ -25,21 +25,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run live hydromet, climate & multi-source pipeline
-        run: python scripts/update_real_data.py
+      - name: Install lightweight GIS dependencies (shapely, pyshp)
+        run: pip install --quiet shapely pyshp
 
-      - name: Validate Events and Impacts schemas (WMO-No. 1150)
-        run: python .agents/skills/monitor-eventos-diario/scripts/validar_eventos.py --repo .
+      - name: Run Ethiopia live hydromet, climate & multi-source pipeline
+        run: python ethiopia/scripts/update_real_data.py
+
+      - name: Validate Ethiopia Events and Impacts schemas (WMO-No. 1150)
+        run: python .agents/skills/monitor-eventos-diario/scripts/validar_eventos.py --repo ethiopia
+
+      - name: Run Colombia live IDEAM, FIRMS, USGS, ENSO & ERA5 SPI-3 pipeline
+        run: python colombia/scripts/update_colombia_data.py
 
       - name: Commit and push updated snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add National_Alerts/ GDACS_Candidates/ meta.json
+          git add ethiopia/National_Alerts/ ethiopia/GDACS_Candidates/ ethiopia/meta.json \
+                  colombia/National_Alerts/ colombia/IDEAM_Alerts/ colombia/GDACS_Candidates/ \
+                  colombia/firms_hotspots.json colombia/events.json colombia/meta.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
             exit 0
           fi
-          git commit -m "chore(data): daily live update ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+          git commit -m "chore(data): daily live update Ethiopia & Colombia ($(date -u '+%Y-%m-%d %H:%M UTC'))"
           git pull --rebase origin main
           git push origin main

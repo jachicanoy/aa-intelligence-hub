@@ -1,0 +1,15 @@
+{
+  "EVENT_ID": "COL-20260810-001",
+  "AS_OF_DATE": "2026-12-22",
+  "DEATHS": null,
+  "INJURIES": null,
+  "MISSING": null,
+  "AFFECTED_PERSONS": 466644,
+  "AFFECTED_FAMILIES": null,
+  "DISPLACED_PERSONS": null,
+  "EVACUATED_PERSONS": null,
+  "SCOPE": "CONSOLIDATED",
+  "SOURCE": "IFRC GO API v2 (#8055, GLIDE EQ-2026-000146-COL)",
+  "SOURCE_URL": "https://go.ifrc.org/emergencies/8055",
+  "NOTES": "Reported affected persons from live IFRC GO emergency #8055 (Colombia - Earthquake 2026). Deaths/injuries left null until verified against single consolidated UNGRD bulletin."
+}
