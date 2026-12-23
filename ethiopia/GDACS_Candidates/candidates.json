@@ -1,12 +1,12 @@
-{
-  "generated_utc": "2026-12-18 17:47 UTC",
+﻿{
+  "generated_utc": "2026-12-22 13:41 UTC",
   "filter_rule": "is_current == true OR gdacs_todate within last 14 days (excludes expired historical alerts & already-ended matched events)",
   "skipped_expired_count": 5,
   "count": 1,
   "candidates": [
     {
       "gdacs_id": "DR-1027450",
-      "event_name": "Drought in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+      "event_name": "Drought in Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
       "hazard_type_guess": "DROUGHT",
       "country": "Ethiopia",
       "iso3": "ETH",
@@ -14,19 +14,19 @@
       "episode_alert_level": "Orange",
       "is_current": false,
       "gdacs_fromdate": "2026-05-21T00:00:00",
-      "gdacs_todate": "2026-12-16T00:00:00",
-      "gdacs_datemodified": "2026-12-18T05:55:09",
+      "gdacs_todate": "2026-12-22T08:38:01",
+      "gdacs_datemodified": "2026-12-22T08:38:01",
       "glide": "DR-2026-000117-ETH",
-      "severity_text": "Medium impact for agricultural drought in 1394167 km2",
-      "region_reported": "Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Djibouti, Eritrea, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, Somalia, South Sudan, Chad, Tanzania, Uganda",
+      "severity_text": "Medium impact for agricultural drought in 1009449 km2",
+      "region_reported": "Burundi, Democratic Republic of Congo, Central African Republic, Cameroon, Ethiopia, Kenya, Nigeria, Sudan, South Sudan, Chad, Uganda",
       "coordinates": {
-        "lat": 8.791,
-        "lon": 30.392
+        "lat": 8.333,
+        "lon": 30.407
       },
       "in_ethiopia_bbox": false,
       "match_type": "POSSIBLE_UPDATE",
       "matched_event_id": "ETH-20261208-001",
-      "source_url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=16&eventtype=DR"
+      "source_url": "https://www.gdacs.org/report.aspx?eventid=1027450&episodeid=17&eventtype=DR"
     }
   ]
 }

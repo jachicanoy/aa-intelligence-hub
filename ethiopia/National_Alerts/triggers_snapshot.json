@@ -1,6 +1,6 @@
-{
+﻿{
   "season": "Bega (OND) 2026",
-  "updated_utc": "2026-12-18 17:47 UTC",
+  "updated_utc": "2026-12-22 13:41 UTC",
   "is_sample_evaluation": false,
   "active_protocols": [
     "edrmc_flood"
@@ -12,16 +12,16 @@
   },
   "data_provenance": "Live ECMWF 7d rainfall forecast + Copernicus GloFAS v4 (1991–2025 RP5 + 15d ensemble) + ERA5/Open-Meteo quantitative SPI-1/SPI-3 + NOAA CPC Niño 3.4 + BoM weekly IOD + official EDRMC National Flood AA Framework (Sep 2026, Annex 1) thresholds.",
   "noaa_nino34": {
-    "date": "09DEC2026",
+    "date": "16DEC2026",
     "nino34_anom_c": 3.6,
     "source": "NOAA CPC wksst9120.for"
   },
   "bom_iod": {
-    "week_start": "2026-12-07",
-    "week_end": "2026-12-13",
-    "dmi_c": 0.41,
-    "prev_dmi_c": 0.44,
-    "phase": "POSITIVE",
+    "week_start": "2026-12-14",
+    "week_end": "2026-12-20",
+    "dmi_c": 0.26,
+    "prev_dmi_c": 0.41,
+    "phase": "NEUTRAL",
     "source": "BoM IDCK000072/iod_1.txt"
   },
   "protocols": {
@@ -65,7 +65,7 @@
             "fr": "ENSO (NOAA CPC en direct) / IOD (BoM en direct)"
           },
           "threshold": "El Niño (Niño 3.4 ≥ +0.5°C) OR Positive IOD (DMI ≥ +0.40°C)",
-          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD)",
+          "current_value": "Niño 3.4 = +3.60°C (16DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.26°C (week ending 2026-12-20, BoM — NEUTRAL IOD)",
           "status": "MET"
         },
         {
@@ -178,7 +178,7 @@
             "fr": "Prévision saisonnière par terciles EMI (1 mois, Phase I)"
           },
           "threshold": "Bega OND: AN+N ≥ 85% & AN ≥ 25% · Kiremt/Belg: ≥ 75% & ≥ 25%",
-          "current_value": "Bega OND readiness active across Annex 1 basins · Climate context: Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD)",
+          "current_value": "Bega OND readiness active across Annex 1 basins · Climate context: Niño 3.4 = +3.60°C (16DEC2026, NOAA CPC — El Niño Advisory) · DMI = +0.26°C (week ending 2026-12-20, BoM — NEUTRAL IOD)",
           "status": "MET"
         }
       ],
@@ -191,7 +191,7 @@
             "fr": "Prévision pluie exceptionnelle 7 j vs P90/P99 Annexe 1 (ECMWF en direct)"
           },
           "threshold": "Basin & month P90/P99 threshold (39.0–111.0 mm, Annex 1)",
-          "current_value": "Max 7d ECMWF forecast: 5.1 mm in Omo-Gibe (past 7d max: 9.3 mm)",
+          "current_value": "Max 7d ECMWF forecast: 0.3 mm in Rift Valley (past 7d max: 5.1 mm)",
           "status": "NOT_MET"
         },
         {
@@ -213,7 +213,7 @@
             "fr": "Observation satellitaire pluie (NASA GPM IMERG + 7 j écoulés)"
           },
           "threshold": "Spatial confirmation of heavy rainfall over upstream catchments",
-          "current_value": "NASA GIBS IMERG active on map · Max past-7d observed: 9.3 mm",
+          "current_value": "NASA GIBS IMERG active on map · Max past-7d observed: 5.1 mm",
           "status": "NOT_MET"
         }
       ]
@@ -245,7 +245,7 @@
             "fr": "ENSO Hebdomadaire Niño 3.4 NOAA CPC (en direct)"
           },
           "threshold": "Kiremt: El Niño ≥ +0.5°C · Bega/Belg: La Niña ≤ -0.5°C",
-          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) — Active readiness watch for Kiremt drought risk",
+          "current_value": "Niño 3.4 = +3.60°C (16DEC2026, NOAA CPC — El Niño Advisory) — Active readiness watch for Kiremt drought risk",
           "status": "MET"
         },
         {
@@ -256,7 +256,7 @@
             "fr": "Dipôle de l’océan Indien hebdomadaire — BoM IOD/DMI (en direct)"
           },
           "threshold": "Bega/Belg dry risk: Negative IOD (≤ -0.40°C) or Neutral + La Niña",
-          "current_value": "DMI = +0.41°C (week ending 2026-12-13, BoM — POSITIVE IOD) — Positive phase favors OND rainfall, NOT dry-bias",
+          "current_value": "DMI = +0.26°C (week ending 2026-12-20, BoM — NEUTRAL IOD) — Positive phase favors OND rainfall, NOT dry-bias",
           "status": "NOT_MET"
         }
       ],
@@ -312,7 +312,7 @@
             "fr": "Facteur climatique : ENSO + Déficit SPI-3 (en direct)"
           },
           "threshold": "≥50% below-normal in ≥2 forecasts OR SPI-3 < -1.0 drought shock",
-          "current_value": "Niño 3.4 = +3.60°C (09DEC2026, NOAA CPC — El Niño Advisory) · 8 of 14 regions with SPI-3 < -1.0 (Addis Ababa -2.92, Amhara -1.87, Benishangul-Gumuz -2.92, Central Ethiopia -2.92)",
+          "current_value": "Niño 3.4 = +3.60°C (16DEC2026, NOAA CPC — El Niño Advisory) · 8 of 14 regions with SPI-3 < -1.0 (Addis Ababa -2.92, Amhara -1.87, Benishangul-Gumuz -2.92, Central Ethiopia -2.92)",
           "status": "MET"
         }
       ],
@@ -366,10 +366,10 @@
       "active_rain_threshold_label": "Nov: 63.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 64.0,
-      "peak_forecast_m3s": 64.0,
+      "current_q_m3s": 61.5,
+      "peak_forecast_m3s": 61.5,
       "rp5_m3s": 1249.9,
-      "rain_past_7d_mm": 0.3,
+      "rain_past_7d_mm": 0.0,
       "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
       "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
@@ -397,13 +397,13 @@
       "active_rain_threshold_label": "Nov: 89.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 71.3,
-      "peak_forecast_m3s": 71.3,
+      "current_q_m3s": 56.3,
+      "peak_forecast_m3s": 56.3,
       "rp5_m3s": 2299.4,
-      "rain_past_7d_mm": 9.3,
-      "rain_7d_mm": 0.7,
+      "rain_past_7d_mm": 1.0,
+      "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.7 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
       "priority_woredas_note": "Dolo Ado, Liban & Afder lowlands",
       "reporting_point": "Genale-Dawa at Dolo Ado",
       "thresholds_mm": {
@@ -428,13 +428,13 @@
       "active_rain_threshold_label": "Oct: 88.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 43.5,
-      "peak_forecast_m3s": 43.5,
+      "current_q_m3s": 35.4,
+      "peak_forecast_m3s": 35.4,
       "rp5_m3s": 2002.6,
-      "rain_past_7d_mm": 0.1,
-      "rain_7d_mm": 0.1,
+      "rain_past_7d_mm": 0.0,
+      "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.1 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
       "priority_woredas_note": "Itang, Jikawo, Lare, Gog, Jor, Wanthoa, Gambella Zuria",
       "reporting_point": "Baro River at Gambella",
       "thresholds_mm": {
@@ -460,13 +460,13 @@
       "active_rain_threshold_label": "Nov: 65.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 508.3,
-      "peak_forecast_m3s": 508.3,
+      "current_q_m3s": 479.8,
+      "peak_forecast_m3s": 488.8,
       "rp5_m3s": 4555.2,
-      "rain_past_7d_mm": 0.3,
-      "rain_7d_mm": 5.1,
+      "rain_past_7d_mm": 5.1,
+      "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 5.1 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
       "priority_woredas_note": "Dasenech / South Omo (caution: Gibe III & Koysha regulated)",
       "reporting_point": "Lower Omo at Omorate (Dasenech)",
       "thresholds_mm": {
@@ -495,13 +495,13 @@
       "active_rain_threshold_label": "Oct: 65.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 5.8,
-      "peak_forecast_m3s": 7.7,
+      "current_q_m3s": 7.8,
+      "peak_forecast_m3s": 7.9,
       "rp5_m3s": 1283.7,
-      "rain_past_7d_mm": 0.2,
-      "rain_7d_mm": 0.2,
+      "rain_past_7d_mm": 0.4,
+      "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.2 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
       "priority_woredas_note": "Amibara, Asayita, Dubti, Gewane (Afar Zones 1 & 3)",
       "reporting_point": "Awash River at Dubti",
       "thresholds_mm": {
@@ -526,13 +526,13 @@
       "active_rain_threshold_label": "Oct: 67.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 107.1,
-      "peak_forecast_m3s": 107.1,
+      "current_q_m3s": 104.0,
+      "peak_forecast_m3s": 104.0,
       "rp5_m3s": 1260.8,
       "rain_past_7d_mm": 0.0,
-      "rain_7d_mm": 0.1,
+      "rain_7d_mm": 0.0,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.1 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.0 mm)",
       "priority_woredas_note": "Lake Tana floodplain: Fogera, Libo Kemkem, Dera, Dembia",
       "reporting_point": "Abay / Blue Nile at Bahir Dar",
       "thresholds_mm": {
@@ -561,10 +561,10 @@
       "current_q_m3s": 0.3,
       "peak_forecast_m3s": 0.3,
       "rp5_m3s": 5.5,
-      "rain_past_7d_mm": 0.8,
-      "rain_7d_mm": 0.2,
+      "rain_past_7d_mm": 1.2,
+      "rain_7d_mm": 0.3,
       "mowe_status": "MoWE telemetry pending",
-      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.2 mm)",
+      "native_status": "EDRMC Stage I Readiness / Routine Monitoring · Stage II NOT_MET (Rain 7d 0.3 mm)",
       "priority_woredas_note": "Bilate Zuria, Siltie, Halaba, Lake Abaya / Chamo shorelines",
       "reporting_point": "Bilate / Lake Abaya (Rift Valley)",
       "thresholds_mm": {
@@ -593,8 +593,8 @@
       "active_rain_threshold_label": "Oct: 61.0 (P99)",
       "glofas_prob_5yr": 0,
       "glofas_threshold_pct": 50,
-      "current_q_m3s": 183.9,
-      "peak_forecast_m3s": 183.9,
+      "current_q_m3s": 173.6,
+      "peak_forecast_m3s": 173.6,
       "rp5_m3s": 3267.9,
       "rain_past_7d_mm": 0.0,
       "rain_7d_mm": 0.0,
