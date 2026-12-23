@@ -1,11 +1,11 @@
 {
-  "last_run_utc": "2026-12-23T02:06:24Z",
+  "last_run_utc": "2026-12-23T13:22:16Z",
   "source": "IDEAM (bart.ideam.gov.co/ospa/Alertas/modelos)",
   "note": "Capas oficiales de amenaza/alerta temprana (NO son eventos confirmados WMO-No. 1150).",
   "counts": {
     "incendios": 658,
     "deslizamientos": 53,
-    "hidrologia": 30
+    "hidrologia": 29
   },
   "fecha_ejecucion": {
     "incendios": "22/12/2026",

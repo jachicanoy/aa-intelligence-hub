@@ -1,12 +1,12 @@
-﻿{
-  "checked_utc": "2026-12-22 13:41 UTC",
+{
+  "checked_utc": "2026-12-23 13:21 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -43,7 +43,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -79,7 +79,7 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -115,7 +115,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -126,7 +126,7 @@
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -137,7 +137,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -173,33 +173,33 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "ONLINE",
       "items": [
+        {
+          "date": "Wed, 23 Dec 2026",
+          "title": "World: Food & Nutrition Security Update (December 2026)",
+          "url": "https://reliefweb.int/report/world/food-nutrition-security-update-december-2026"
+        },
+        {
+          "date": "Tue, 22 Dec 2026",
+          "title": "DTM Somalia: Cross Border Movements - October 2026 (21 December 2026)",
+          "url": "https://reliefweb.int/report/somalia/dtm-somalia-cross-border-movements-october-2026-21-december-2026"
+        },
+        {
+          "date": "Tue, 22 Dec 2026",
+          "title": "DTM Sudan Displacement and Return Snapshot - Update 12 (21 December 2026)",
+          "url": "https://reliefweb.int/report/sudan/dtm-sudan-displacement-and-return-snapshot-update-12-21-december-2026"
+        },
+        {
+          "date": "Tue, 22 Dec 2026",
+          "title": "South Sudan Situation: UNHCR External Update #16 - November 2026",
+          "url": "https://reliefweb.int/report/south-sudan/south-sudan-situation-unhcr-external-update-16-november-2026"
+        },
         {
           "date": "Tue, 22 Dec 2026",
           "title": "Ethiopia: Volunteers reconnect separated family members",
           "url": "https://reliefweb.int/report/ethiopia/ethiopia-volunteers-reconnect-separated-family-members"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "Humanitarian Action for Children 2027 - Ethiopia",
-          "url": "https://reliefweb.int/report/ethiopia/humanitarian-action-children-2027-ethiopia"
-        },
-        {
-          "date": "Mon, 21 Dec 2026",
-          "title": "Kenya: Joint Weekly Moyale Emergency Response Update #9, 12-18 December 2026",
-          "url": "https://reliefweb.int/report/kenya/joint-weekly-moyale-emergency-response-update-9-12-18-december-2026"
-        },
-        {
-          "date": "Mon, 21 Dec 2026",
-          "title": "World: S2S Knowledge Hub: An Open Platform for Forecast Data, Methods, Tools and Training (October 2026)",
-          "url": "https://reliefweb.int/report/world/s2s-knowledge-hub-open-platform-forecast-data-methods-tools-and-training-october-2026"
-        },
-        {
-          "date": "Mon, 21 Dec 2026",
-          "title": "World: Locust Watch: Seasonal precipitation predictions in the Desert Locust winter and spring breeding areas (January – June 2027) (19 December 2026)",
-          "url": "https://reliefweb.int/report/world/locust-watch-seasonal-precipitation-predictions-desert-locust-winter-and-spring-breeding-areas-january-june-2027-19-december-2026"
         }
       ],
       "http_status": 200
@@ -209,7 +209,7 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-22 13:41 UTC",
+      "checked_utc": "2026-12-23 13:21 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "HTTP Error 304: Not Modified"

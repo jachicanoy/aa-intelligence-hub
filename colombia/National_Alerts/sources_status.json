@@ -1,76 +1,76 @@
 {
-  "generated_utc": "2026-12-23T02:06:24Z",
-  "generated_label": "2026-12-23 02:06 UTC",
+  "generated_utc": "2026-12-23T13:22:16Z",
+  "generated_label": "2026-12-23 13:22 UTC",
   "online_count": 10,
   "total_count": 10,
   "sources": [
     {
       "channel": "IDEAM (bart.ideam.gov.co)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://bart.ideam.gov.co/ospa/Alertas/modelos/",
-      "detail": "ICV incendios: 658 mpios (22/12/2026), IDD deslizamientos: 53, Hidrología: 30 subzonas"
+      "detail": "ICV incendios: 658 mpios (22/12/2026), IDD deslizamientos: 53, Hidrología: 29 subzonas"
     },
     {
       "channel": "NASA FIRMS VIIRS (NRT)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://firms.modaps.eosdis.nasa.gov/",
-      "detail": "472 focos activos en Colombia (7d) · Tolima: 7 · La Guajira: 20"
+      "detail": "494 focos activos en Colombia (7d) · Tolima: 8 · La Guajira: 24"
     },
     {
       "channel": "USGS Earthquake FDSNWS (SGC complement)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://earthquake.usgs.gov/",
       "detail": "60 sismos M≥3.8 (90d) en Colombia/Pacífico · 13 en zona de influencia Chocó"
     },
     {
       "channel": "NOAA CPC ENSO & BoM SOI",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
       "detail": "Niño 3.4: +3.6 °C (16DEC2026) · Prob. El Niño: 81%"
     },
     {
       "channel": "Open-Meteo ERA5 (SPI-3 Cuantitativo)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://open-meteo.com/",
       "detail": "8/8 puntos calculados · SPI-3 mínimo La Guajira: -1.03"
     },
     {
       "channel": "IFRC GO API v2 (Colombia)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://go.ifrc.org/countries/48",
       "detail": "8 operaciones recientes (incl. #8055 Earthquake 2026 & #7984 Drought sEAP)"
     },
     {
       "channel": "ReliefWeb RSS (Colombia C64)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://reliefweb.int/updates?advanced-search=(C64)",
       "detail": "10 reportes humanitarios recientes"
     },
     {
       "channel": "GDACS API (Colombia, filtro vigente)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://www.gdacs.org/",
       "detail": "1 alertas vigentes filtradas (de 85 históricas)"
     },
     {
       "channel": "NASA GIBS MODIS NDVI & SST (WMTS)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_NDVI_8Day/default/GoogleMapsCompatible_Level9/5/14/9.png",
       "detail": "Capa satelital activa (8,349 bytes verificados)"
     },
     {
       "channel": "Copernicus GWIS Fire Danger (WMS)",
       "status": "ONLINE",
-      "checked_utc": "2026-12-23 02:06 UTC",
+      "checked_utc": "2026-12-23 13:22 UTC",
       "url": "https://maps.effis.emergency.copernicus.eu/gwis?service=WMS&request=GetCapabilities",
       "detail": "Capa satelital activa (319,841 bytes verificados)"
     }

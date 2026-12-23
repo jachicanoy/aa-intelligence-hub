@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-23T02:06:24Z",
-  "generated_label": "2026-12-23 02:06 UTC",
+  "generated_utc": "2026-12-23T13:22:16Z",
+  "generated_label": "2026-12-23 13:22 UTC",
   "operational_config": {
     "active_aa_departments": [
       "La Guajira"
@@ -161,7 +161,7 @@
         "MODERADA": 2,
         "BAJA": 11
       },
-      "firms_7d_hotspots": 7,
+      "firms_7d_hotspots": 8,
       "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
     },
     "choco_earthquake": {

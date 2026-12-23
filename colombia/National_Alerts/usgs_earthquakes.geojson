@@ -1,7 +1,29 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-23T02:06:24Z",
+  "generated_utc": "2026-12-23T13:22:16Z",
   "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000u804",
+        "mag": 4.7,
+        "depth_km": 10,
+        "place": "7 km SE of El Cacao, Panama",
+        "time_utc": "2026-12-23 00:45 UTC",
+        "date": "2026-12-23",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u804",
+        "dist_choco_km": 530.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.3572,
+          7.406
+        ]
+      }
+    },
     {
       "type": "Feature",
       "properties": {
@@ -1297,28 +1319,6 @@
         "coordinates": [
           -80.4954,
           7.5644
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "us6000u1c6",
-        "mag": 4.4,
-        "depth_km": 10,
-        "place": "0 km W of Mogollón, Panama",
-        "time_utc": "2026-10-10 03:27 UTC",
-        "date": "2026-10-10",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1c6",
-        "dist_choco_km": 554.6,
-        "in_choco_zone": false,
-        "is_mainshock": false
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -80.4619,
-          7.6495
         ]
       }
     },
