@@ -1,22 +1,22 @@
 {
-  "last_run_utc": "2026-12-23T13:22:16Z",
+  "last_run_utc": "2026-12-24T13:30:20Z",
   "source": "IDEAM (bart.ideam.gov.co/ospa/Alertas/modelos)",
   "note": "Capas oficiales de amenaza/alerta temprana (NO son eventos confirmados WMO-No. 1150).",
   "counts": {
-    "incendios": 658,
-    "deslizamientos": 53,
-    "hidrologia": 29
+    "incendios": 715,
+    "deslizamientos": 48,
+    "hidrologia": 10
   },
   "fecha_ejecucion": {
-    "incendios": "22/12/2026",
-    "deslizamientos": "22/12/2026"
+    "incendios": "23/12/2026",
+    "deslizamientos": "23/12/2026"
   },
   "focus_summary": {
     "incendios_by_dept": {
       "ATLANTICO": {
         "ALTA": 12,
         "MODERADA": 1,
-        "BAJA": 2
+        "BAJA": 3
       },
       "CESAR": {
         "ALTA": 21,
@@ -25,7 +25,7 @@
       },
       "CHOCO": {
         "ALTA": 7,
-        "MODERADA": 0,
+        "MODERADA": 1,
         "BAJA": 2
       },
       "LA GUAJIRA": {
@@ -39,9 +39,9 @@
         "BAJA": 0
       },
       "TOLIMA": {
-        "ALTA": 7,
-        "MODERADA": 2,
-        "BAJA": 11
+        "ALTA": 8,
+        "MODERADA": 3,
+        "BAJA": 19
       }
     },
     "tolima_icv": [
@@ -50,140 +50,210 @@
         "cod_dane": "73024",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "CUNDAY",
         "cod_dane": "73226",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "DOLORES",
         "cod_dane": "73236",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "NATAGAIMA",
         "cod_dane": "73483",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "PRADO",
         "cod_dane": "73563",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "PURIFICACIÓN",
         "cod_dane": "73585",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
-      },
-      {
-        "municipio": "VILLAHERMOSA",
-        "cod_dane": "73870",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "RIOBLANCO",
         "cod_dane": "73616",
-        "nivel": "MODERADA",
-        "texto": "MODERADA",
-        "fecha": "22/12/2026"
+        "nivel": "ALTA",
+        "texto": "ALTA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "VILLARRICA",
         "cod_dane": "73873",
+        "nivel": "ALTA",
+        "texto": "ALTA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "MURILLO",
+        "cod_dane": "73461",
         "nivel": "MODERADA",
         "texto": "MODERADA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "SUÁREZ",
+        "cod_dane": "73770",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "VILLAHERMOSA",
+        "cod_dane": "73870",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "ALVARADO",
         "cod_dane": "73026",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "AMBALEMA",
+        "cod_dane": "73030",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "ANZOÁTEGUI",
         "cod_dane": "73043",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "ARMERO",
+        "cod_dane": "73055",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "CASABIANCA",
+        "cod_dane": "73152",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "CHAPARRAL",
         "cod_dane": "73168",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "COYAIMA",
+        "cod_dane": "73217",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "ESPINAL",
+        "cod_dane": "73268",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "GUAMO",
+        "cod_dane": "73319",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "HERVEO",
+        "cod_dane": "73347",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "ICONONZO",
+        "cod_dane": "73352",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "LÍBANO",
         "cod_dane": "73411",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
-        "municipio": "MURILLO",
-        "cod_dane": "73461",
+        "municipio": "MELGAR",
+        "cod_dane": "73449",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "PLANADAS",
         "cod_dane": "73555",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "RONCESVALLES",
         "cod_dane": "73622",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
+      },
+      {
+        "municipio": "SALDAÑA",
+        "cod_dane": "73671",
+        "nivel": "BAJA",
+        "texto": "BAJA",
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "SAN ANTONIO",
         "cod_dane": "73675",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "SANTA ISABEL",
         "cod_dane": "73686",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
-      },
-      {
-        "municipio": "SUÁREZ",
-        "cod_dane": "73770",
-        "nivel": "BAJA",
-        "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "VENADILLO",
         "cod_dane": "73861",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       }
     ],
     "guajira_icv": [
@@ -192,105 +262,105 @@
         "cod_dane": "44035",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "BARRANCAS",
         "cod_dane": "44078",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "DIBULLA",
         "cod_dane": "44090",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "DISTRACCIÓN",
         "cod_dane": "44098",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "EL MOLINO",
         "cod_dane": "44110",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "FONSECA",
         "cod_dane": "44279",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "HATONUEVO",
         "cod_dane": "44378",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "LA JAGUA DEL PILAR",
         "cod_dane": "44420",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "MAICAO",
         "cod_dane": "44430",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "RIOHACHA",
         "cod_dane": "44001",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "SAN JUAN DEL CESAR",
         "cod_dane": "44650",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "URIBIA",
         "cod_dane": "44847",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "URUMITA",
         "cod_dane": "44855",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "VILLANUEVA",
         "cod_dane": "44874",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       },
       {
         "municipio": "MANAURE",
         "cod_dane": "44560",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "22/12/2026"
+        "fecha": "23/12/2026"
       }
     ]
   }

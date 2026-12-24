@@ -1,18 +1,18 @@
 {
-  "generated_utc": "2026-12-23T13:22:16Z",
+  "generated_utc": "2026-12-24T13:30:20Z",
   "country": "Colombia",
   "candidates": [
     {
       "eventid": 1023877,
       "eventtype": "DR",
       "alertlevel": "Orange",
-      "name": "Drought in Aruba, Bolivia, Brazil, Colombia, , Guyana, Panama, Peru, Suriname, Venezuela",
-      "fromdate": "2022-09-21",
-      "todate": "2026-12-21",
+      "name": "Drought in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad  and  Tobago, Venezuela",
+      "fromdate": "2026-04-21",
+      "todate": "2026-12-22",
       "iscurrent": false,
-      "lat": 8.664,
-      "lon": -69.766,
-      "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=18&eventtype=DR"
+      "lat": 9.161,
+      "lon": -79.547,
+      "url": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=19&eventtype=DR"
     }
   ]
 }

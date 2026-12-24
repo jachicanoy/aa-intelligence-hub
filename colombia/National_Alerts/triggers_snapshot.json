@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-23T13:22:16Z",
-  "generated_label": "2026-12-23 13:22 UTC",
+  "generated_utc": "2026-12-24T13:30:20Z",
+  "generated_label": "2026-12-24 13:30 UTC",
   "operational_config": {
     "active_aa_departments": [
       "La Guajira"
@@ -60,7 +60,7 @@
           "name_es": "SPI-3 Cuantitativo ERA5 — La Guajira (4 municipios foco)",
           "name_en": "ERA5 Quantitative SPI-3 — La Guajira (4 priority municipalities)",
           "threshold": "SPI ≤ −0.5",
-          "value": "Mínimo: -1.03 · Promedio 4 mpios: -0.78",
+          "value": "Mínimo: -1.03 · Promedio 4 mpios: -0.79",
           "status": "MET",
           "url": "https://open-meteo.com/"
         },
@@ -100,7 +100,7 @@
           "name_es": "SPI-3 ERA5 — Umbral de sequía moderada",
           "name_en": "ERA5 SPI-3 — Moderate Drought Threshold",
           "threshold": "SPI ≤ −1.4",
-          "value": "Mínimo 90d observado: -1.03 (promedio: -0.78)",
+          "value": "Mínimo 90d observado: -1.03 (promedio: -0.79)",
           "status": "WATCH",
           "url": "https://open-meteo.com/"
         },
@@ -157,11 +157,11 @@
     "tolima_wildfire": {
       "event_id": "COL-20260815-001",
       "ideam_icv_counts": {
-        "ALTA": 7,
-        "MODERADA": 2,
-        "BAJA": 11
+        "ALTA": 8,
+        "MODERADA": 3,
+        "BAJA": 19
       },
-      "firms_7d_hotspots": 8,
+      "firms_7d_hotspots": 12,
       "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
     },
     "choco_earthquake": {
@@ -242,6 +242,16 @@
     ],
     "reliefweb_updates": [
       {
+        "title": "Colombia: Impacto de la situación humanitaria entre enero y noviembre de 2026 (23 de diciembre de 2026)",
+        "date": "Wed, 23 Dec 2026",
+        "url": "https://reliefweb.int/report/colombia/colombia-impacto-de-la-situacion-humanitaria-entre-enero-y-noviembre-de-2026-23-de-diciembre-de-2026"
+      },
+      {
+        "title": "Colombia: Agua, saneamiento e higiene en la frontera Nariño - Ecuador: brechas de acceso, afectaciones del conflicto armado y necesidades humanitarias",
+        "date": "Wed, 23 Dec 2026",
+        "url": "https://reliefweb.int/report/colombia/colombia-agua-saneamiento-e-higiene-en-la-frontera-narino-ecuador-brechas-de-acceso-afectaciones-del-conflicto-armado-y-necesidades-humanitarias"
+      },
+      {
         "title": "Honduras: Informe de Situación Regional No. 4: Fenómeno de El Niño en las Américas (18 de diciembre de 2026)",
         "date": "Wed, 23 Dec 2026",
         "url": "https://reliefweb.int/report/honduras/informe-de-situacion-regional-no-4-fenomeno-de-el-nino-en-las-americas-18-de-diciembre-de-2026"
@@ -280,16 +290,6 @@
         "title": "World: Une empanada qui réconforte : les petits gestes qui rendent leur dignité aux personnes migrantes",
         "date": "Fri, 18 Dec 2026",
         "url": "https://reliefweb.int/report/world/une-empanada-qui-reconforte-les-petits-gestes-qui-rendent-leur-dignite-aux-personnes-migrantes"
-      },
-      {
-        "title": "Honduras: Latin America and the Caribbean: El Niño - Southern Oscillation (ENSO) Regional Analysis - As of November 2026",
-        "date": "Thu, 17 Dec 2026",
-        "url": "https://reliefweb.int/report/honduras/latin-america-and-caribbean-el-nino-southern-oscillation-enso-regional-analysis-november-2026"
-      },
-      {
-        "title": "World: Latin America and the Caribbean prepare for drought and floods as El Niño strengthens",
-        "date": "Thu, 17 Dec 2026",
-        "url": "https://reliefweb.int/report/world/latin-america-and-caribbean-prepare-drought-and-floods-el-nino-strengthens"
       }
     ]
   }
