@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24 13:29 UTC",
+  "generated_utc": "2026-12-25 13:20 UTC",
   "filter_rule": "is_current == true OR gdacs_todate within last 14 days (excludes expired historical alerts & already-ended matched events)",
   "skipped_expired_count": 5,
   "count": 1,
@@ -14,8 +14,8 @@
       "episode_alert_level": "Orange",
       "is_current": false,
       "gdacs_fromdate": "2026-05-21T00:00:00",
-      "gdacs_todate": "2026-12-22T00:00:00",
-      "gdacs_datemodified": "2026-12-24T05:57:16",
+      "gdacs_todate": "2026-12-23T00:00:00",
+      "gdacs_datemodified": "2026-12-25T05:57:22",
       "glide": "DR-2026-000117-ETH",
       "severity_text": "Medium impact for agricultural drought in 765904 km2",
       "region_reported": "Democratic Republic of Congo, Cameroon, Ethiopia, Kenya, Nigeria, Rwanda, Sudan, South Sudan, Chad, Tanzania, Uganda",

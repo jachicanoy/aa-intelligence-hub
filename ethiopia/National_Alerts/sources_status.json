@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-24 13:29 UTC",
+  "checked_utc": "2026-12-25 13:20 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -43,7 +43,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -79,28 +79,54 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-24 13:29 UTC",
-      "status": "OFFLINE",
-      "items": [],
-      "error": "<urlopen error timed out>"
+      "checked_utc": "2026-12-25 13:20 UTC",
+      "status": "ONLINE",
+      "items": [
+        {
+          "date": "PDF",
+          "title": "16-07-2025(HYDRO-MET-Flood Forecast).pdf",
+          "url": "https://mowe.gov.et/sites/default/files/resource/16-07-2025%28HYDRO-MET-Flood%20Forecast%29.pdf"
+        },
+        {
+          "date": "PDF",
+          "title": "Flood Article.pdf",
+          "url": "https://mowe.gov.et/sites/default/files/resource/Flood%20Article.pdf"
+        },
+        {
+          "date": "PDF",
+          "title": "Annexes_to_Draft_Environmental_and_Social_Impact_Assessment_ESIA_compressed.pdf",
+          "url": "https://mowe.gov.et/sites/default/files/resource/Annexes_to_Draft_Environmental_and_Social_Impact_Assessment_ESIA_compressed.pdf"
+        },
+        {
+          "date": "PDF",
+          "title": "Audit report.pdf",
+          "url": "https://mowe.gov.et/sites/default/files/resource/Audit%20report.pdf"
+        },
+        {
+          "date": "PDF",
+          "title": "BMS.pdf",
+          "url": "https://mowe.gov.et/sites/default/files/resource/BMS.pdf"
+        }
+      ],
+      "http_status": 200
     },
     {
       "id": "ephi",
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
-      "portal_title": "Ethiopian Public Health Institute &#8211; To be Center of Excellence in Public Health in Africa"
+      "portal_title": "One moment, please..."
     },
     {
       "id": "icpac",
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -111,7 +137,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -147,46 +173,22 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-24 13:29 UTC",
+      "checked_utc": "2026-12-25 13:20 UTC",
       "status": "ONLINE",
-      "items": [
-        {
-          "date": "Wed, 23 Dec 2026",
-          "title": "World: Food & Nutrition Security Update (December 2026)",
-          "url": "https://reliefweb.int/report/world/food-nutrition-security-update-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "DTM Somalia: Cross Border Movements - October 2026 (21 December 2026)",
-          "url": "https://reliefweb.int/report/somalia/dtm-somalia-cross-border-movements-october-2026-21-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "DTM Sudan Displacement and Return Snapshot - Update 12 (21 December 2026)",
-          "url": "https://reliefweb.int/report/sudan/dtm-sudan-displacement-and-return-snapshot-update-12-21-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "South Sudan Situation: UNHCR External Update #16 - November 2026",
-          "url": "https://reliefweb.int/report/south-sudan/south-sudan-situation-unhcr-external-update-16-november-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "Ethiopia: Volunteers reconnect separated family members",
-          "url": "https://reliefweb.int/report/ethiopia/ethiopia-volunteers-reconnect-separated-family-members"
-        }
-      ],
-      "http_status": 200
+      "items": [],
+      "http_status": 202,
+      "error": "no element found: line 1, column 0"
     },
     {
       "id": "ethiopian_reporter",
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-24 13:29 UTC",
-      "status": "OFFLINE",
+      "checked_utc": "2026-12-25 13:20 UTC",
+      "status": "ONLINE",
       "items": [],
-      "error": "HTTP Error 304: Not Modified"
+      "http_status": 202,
+      "error": "not well-formed (invalid token): line 1, column 119"
     }
   ]
 }
