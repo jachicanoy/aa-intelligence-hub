@@ -1,10 +1,10 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-25 13:20 UTC",
+  "generated_utc": "2026-12-26 12:39 UTC",
   "source_url": "https://www.ethiomet.gov.et/api/cap/rss.xml",
   "filter_rule": "Only EMI CAP 1.2 alerts with expires > NOW_UTC are plotted as active polygons.",
   "active_count": 0,
-  "checked_count": 5,
+  "checked_count": 4,
   "latest_alerts": [
     {
       "date": "2026-12-03T09:00",
@@ -32,15 +32,6 @@
       "severity": "Severe",
       "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Afar and Gambella Region for three consecutive d",
       "url": "https://www.ethiomet.gov.et/api/cap/6122cf8f-2b96-4357-aeb8-eb2367238b18.xml"
-    },
-    {
-      "date": "2026-07-07T14:00",
-      "expires": "2026-07-09T14:00:00",
-      "is_active": false,
-      "event": "Heat wave",
-      "severity": "Severe",
-      "title": "[Heat wave · EXPIRED] Daily Maximum temperature greater than 36°C is expected over Afar and Gambella Region",
-      "url": "https://www.ethiomet.gov.et/api/cap/ef7b80c4-931a-48ac-a0ec-b0fe85b6f3a1.xml"
     },
     {
       "date": "2026-06-09T14:00",

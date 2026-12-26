@@ -1,7 +1,29 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-25T13:20:32Z",
+  "generated_utc": "2026-12-26T12:40:30Z",
   "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000u8mg",
+        "mag": 4.4,
+        "depth_km": 32.5,
+        "place": "20 km SSW of Púcuro, Panama",
+        "time_utc": "2026-12-26 07:17 UTC",
+        "date": "2026-12-26",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8mg",
+        "dist_choco_km": 349.6,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5747,
+          7.8166
+        ]
+      }
+    },
     {
       "type": "Feature",
       "properties": {
@@ -1297,28 +1319,6 @@
         "coordinates": [
           -75.624,
           5.2697
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "us6000u1ck",
-        "mag": 4.5,
-        "depth_km": 10,
-        "place": "10 km SSW of Mogollón, Panama",
-        "time_utc": "2026-10-10 04:33 UTC",
-        "date": "2026-10-10",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1ck",
-        "dist_choco_km": 552.8,
-        "in_choco_zone": false,
-        "is_mainshock": false
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -80.4954,
-          7.5644
         ]
       }
     },

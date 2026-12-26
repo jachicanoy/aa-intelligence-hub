@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-25 13:20 UTC",
+  "checked_utc": "2026-12-26 12:39 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -25,11 +25,6 @@
           "url": "https://www.ethiomet.gov.et/api/cap/6122cf8f-2b96-4357-aeb8-eb2367238b18.xml"
         },
         {
-          "date": "2026-07-07T14:00",
-          "title": "[Heat wave · EXPIRED] Daily Maximum temperature greater than 36°C is expected over Afar and Gambella Region",
-          "url": "https://www.ethiomet.gov.et/api/cap/ef7b80c4-931a-48ac-a0ec-b0fe85b6f3a1.xml"
-        },
-        {
           "date": "2026-06-09T14:00",
           "title": "[Heat wave · EXPIRED] Daily maximum temperature greater than 36°C is expected over Afar, Gambella, western Amhara, and western Tigra",
           "url": "https://www.ethiomet.gov.et/api/cap/008111ed-983f-40bc-b3a7-80bd3ad9b6e9.xml"
@@ -43,90 +38,38 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-25 13:20 UTC",
-      "status": "ONLINE",
-      "items": [
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin November 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-november-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin October 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-october-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin September 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-september-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin August 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-august-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin July 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-july-2025"
-        }
-      ],
-      "http_status": 200
+      "checked_utc": "2026-12-26 12:39 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "mowe",
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-25 13:20 UTC",
-      "status": "ONLINE",
-      "items": [
-        {
-          "date": "PDF",
-          "title": "16-07-2025(HYDRO-MET-Flood Forecast).pdf",
-          "url": "https://mowe.gov.et/sites/default/files/resource/16-07-2025%28HYDRO-MET-Flood%20Forecast%29.pdf"
-        },
-        {
-          "date": "PDF",
-          "title": "Flood Article.pdf",
-          "url": "https://mowe.gov.et/sites/default/files/resource/Flood%20Article.pdf"
-        },
-        {
-          "date": "PDF",
-          "title": "Annexes_to_Draft_Environmental_and_Social_Impact_Assessment_ESIA_compressed.pdf",
-          "url": "https://mowe.gov.et/sites/default/files/resource/Annexes_to_Draft_Environmental_and_Social_Impact_Assessment_ESIA_compressed.pdf"
-        },
-        {
-          "date": "PDF",
-          "title": "Audit report.pdf",
-          "url": "https://mowe.gov.et/sites/default/files/resource/Audit%20report.pdf"
-        },
-        {
-          "date": "PDF",
-          "title": "BMS.pdf",
-          "url": "https://mowe.gov.et/sites/default/files/resource/BMS.pdf"
-        }
-      ],
-      "http_status": 200
+      "checked_utc": "2026-12-26 12:39 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "ephi",
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
-      "portal_title": "One moment, please..."
+      "portal_title": "Ethiopian Public Health Institute &#8211; To be Center of Excellence in Public Health in Africa"
     },
     {
       "id": "icpac",
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -137,7 +80,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -173,7 +116,7 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 202,
@@ -184,11 +127,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-25 13:20 UTC",
+      "checked_utc": "2026-12-26 12:39 UTC",
       "status": "ONLINE",
       "items": [],
-      "http_status": 202,
-      "error": "not well-formed (invalid token): line 1, column 119"
+      "http_status": 200
     }
   ]
 }

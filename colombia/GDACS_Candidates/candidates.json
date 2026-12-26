@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-25T13:20:32Z",
+  "generated_utc": "2026-12-26T12:40:30Z",
   "country": "Colombia",
   "candidates": [
     {
@@ -8,7 +8,7 @@
       "alertlevel": "Orange",
       "name": "Drought in Aruba, Bolivia, Brazil, Colombia, , Ecuador, Guyana, Panama, Peru, Suriname, Trinidad  and  Tobago, Venezuela",
       "fromdate": "2026-04-21",
-      "todate": "2026-12-23",
+      "todate": "2026-12-24",
       "iscurrent": false,
       "lat": 9.161,
       "lon": -79.547,

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T13:20:32Z",
-  "generated_label": "2026-12-25 13:20 UTC",
+  "generated_utc": "2026-12-26T12:40:30Z",
+  "generated_label": "2026-12-26 12:40 UTC",
   "operational_config": {
     "active_aa_departments": [
       "La Guajira"
@@ -60,7 +60,7 @@
           "name_es": "SPI-3 Cuantitativo ERA5 — La Guajira (4 municipios foco)",
           "name_en": "ERA5 Quantitative SPI-3 — La Guajira (4 priority municipalities)",
           "threshold": "SPI ≤ −0.5",
-          "value": "Mínimo: -1.03 · Promedio 4 mpios: -0.79",
+          "value": "Mínimo: -1.06 · Promedio 4 mpios: -0.8",
           "status": "MET",
           "url": "https://open-meteo.com/"
         },
@@ -100,7 +100,7 @@
           "name_es": "SPI-3 ERA5 — Umbral de sequía moderada",
           "name_en": "ERA5 SPI-3 — Moderate Drought Threshold",
           "threshold": "SPI ≤ −1.4",
-          "value": "Mínimo 90d observado: -1.03 (promedio: -0.79)",
+          "value": "Mínimo 90d observado: -1.06 (promedio: -0.8)",
           "status": "WATCH",
           "url": "https://open-meteo.com/"
         },
@@ -157,11 +157,11 @@
     "tolima_wildfire": {
       "event_id": "COL-20260815-001",
       "ideam_icv_counts": {
-        "ALTA": 11,
-        "MODERADA": 10,
-        "BAJA": 10
+        "ALTA": 9,
+        "MODERADA": 21,
+        "BAJA": 8
       },
-      "firms_7d_hotspots": 12,
+      "firms_7d_hotspots": 21,
       "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
     },
     "choco_earthquake": {
