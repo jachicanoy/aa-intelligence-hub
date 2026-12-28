@@ -1,25 +1,14 @@
 {
-  "checked_utc": "2026-12-27 12:51 UTC",
+  "checked_utc": "2026-12-28 15:53 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-27 12:51 UTC",
+      "checked_utc": "2026-12-28 15:53 UTC",
       "status": "ONLINE",
-      "items": [
-        {
-          "date": "2026-11-05T09:00",
-          "title": "[Frost · EXPIRED] Daily minimum temperature is expected below 5 degree Celsius over pocket area of central and Southern highland",
-          "url": "https://www.ethiomet.gov.et/api/cap/81ba5f97-e7f0-450e-9ca3-8c5cccac2e1c.xml"
-        },
-        {
-          "date": "2026-07-07T14:00",
-          "title": "[Heat wave · EXPIRED] Daily Maximum temperature greater than 36°C is expected over Afar and Gambella Region",
-          "url": "https://www.ethiomet.gov.et/api/cap/ef7b80c4-931a-48ac-a0ec-b0fe85b6f3a1.xml"
-        }
-      ],
+      "items": [],
       "http_status": 200,
       "portal_title": "Weather Warnings"
     },
@@ -28,43 +17,17 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-27 12:51 UTC",
-      "status": "ONLINE",
-      "items": [
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin November 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-november-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin October 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-october-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin September 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-september-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin August 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-august-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin July 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-july-2025"
-        }
-      ],
-      "http_status": 200
+      "checked_utc": "2026-12-28 15:53 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "mowe",
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-27 12:51 UTC",
+      "checked_utc": "2026-12-28 15:53 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -100,17 +63,18 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-27 12:51 UTC",
-      "status": "OFFLINE",
+      "checked_utc": "2026-12-28 15:53 UTC",
+      "status": "ONLINE",
       "items": [],
-      "error": "<urlopen error [Errno -2] Name or service not known>"
+      "http_status": 200,
+      "portal_title": "Ethiopian Public Health Institute &#8211; To be Center of Excellence in Public Health in Africa"
     },
     {
       "id": "icpac",
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-27 12:51 UTC",
+      "checked_utc": "2026-12-28 15:53 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -121,7 +85,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-27 12:51 UTC",
+      "checked_utc": "2026-12-28 15:53 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -157,9 +121,14 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-27 12:51 UTC",
+      "checked_utc": "2026-12-28 15:53 UTC",
       "status": "ONLINE",
       "items": [
+        {
+          "date": "Thu, 24 Dec 2026",
+          "title": "Sudan Emergency: Population movements from Sudan (21 December 2026)",
+          "url": "https://reliefweb.int/report/sudan/sudan-emergency-population-movements-sudan-21-december-2026"
+        },
         {
           "date": "Wed, 23 Dec 2026",
           "title": "World: Food & Nutrition Security Update (December 2026)",
@@ -179,11 +148,6 @@
           "date": "Tue, 22 Dec 2026",
           "title": "South Sudan Situation: UNHCR External Update #16 - November 2026",
           "url": "https://reliefweb.int/report/south-sudan/south-sudan-situation-unhcr-external-update-16-november-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "Ethiopia: Volunteers reconnect separated family members",
-          "url": "https://reliefweb.int/report/ethiopia/ethiopia-volunteers-reconnect-separated-family-members"
         }
       ],
       "http_status": 200
@@ -193,10 +157,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-27 12:51 UTC",
-      "status": "ONLINE",
+      "checked_utc": "2026-12-28 15:53 UTC",
+      "status": "OFFLINE",
       "items": [],
-      "http_status": 200
+      "error": "HTTP Error 304: Not Modified"
     }
   ]
 }
