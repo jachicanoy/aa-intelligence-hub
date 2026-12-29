@@ -1,14 +1,35 @@
 {
-  "checked_utc": "2026-12-28 15:53 UTC",
+  "checked_utc": "2026-12-29 14:44 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
-      "items": [],
+      "items": [
+        {
+          "date": "2026-12-03T09:00",
+          "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Western Tigray,Western Amhara,Benishangul-Gumuz ",
+          "url": "https://www.ethiomet.gov.et/api/cap/9cdcf743-3493-49d0-becb-5d3ae9567398.xml"
+        },
+        {
+          "date": "2026-11-05T09:00",
+          "title": "[Frost · EXPIRED] Daily minimum temperature is expected below 5 degree Celsius over pocket area of central and Southern highland",
+          "url": "https://www.ethiomet.gov.et/api/cap/81ba5f97-e7f0-450e-9ca3-8c5cccac2e1c.xml"
+        },
+        {
+          "date": "2026-07-07T14:00",
+          "title": "[Heat wave · EXPIRED] Daily Maximum temperature greater than 36°C is expected over Afar and Gambella Region",
+          "url": "https://www.ethiomet.gov.et/api/cap/ef7b80c4-931a-48ac-a0ec-b0fe85b6f3a1.xml"
+        },
+        {
+          "date": "2026-06-09T14:00",
+          "title": "[Heat wave · EXPIRED] Daily maximum temperature greater than 36°C is expected over Afar, Gambella, western Amhara, and western Tigra",
+          "url": "https://www.ethiomet.gov.et/api/cap/008111ed-983f-40bc-b3a7-80bd3ad9b6e9.xml"
+        }
+      ],
       "http_status": 200,
       "portal_title": "Weather Warnings"
     },
@@ -17,7 +38,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "OFFLINE",
       "items": [],
       "error": "<urlopen error timed out>"
@@ -27,7 +48,7 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -63,7 +84,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -74,7 +95,7 @@
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -85,7 +106,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -121,9 +142,24 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-28 15:53 UTC",
+      "checked_utc": "2026-12-29 14:44 UTC",
       "status": "ONLINE",
       "items": [
+        {
+          "date": "Tue, 29 Dec 2026",
+          "title": "Kenya: Moyale Emergency: Inter-Agency Education Rapid Assessment",
+          "url": "https://reliefweb.int/report/kenya/moyale-emergency-inter-agency-education-rapid-assessment"
+        },
+        {
+          "date": "Tue, 29 Dec 2026",
+          "title": "UNHCR RBWCA - Democratic Republic of the Congo Refugees Situation - November 2026",
+          "url": "https://reliefweb.int/map/democratic-republic-congo/unhcr-rbwca-democratic-republic-congo-refugees-situation-november-2026"
+        },
+        {
+          "date": "Tue, 29 Dec 2026",
+          "title": "Kenya: Joint Weekly Moyale Emergency Response Update #10, 19–26 December 2026",
+          "url": "https://reliefweb.int/report/kenya/joint-weekly-moyale-emergency-response-update-10-19-26-december-2026"
+        },
         {
           "date": "Thu, 24 Dec 2026",
           "title": "Sudan Emergency: Population movements from Sudan (21 December 2026)",
@@ -133,21 +169,6 @@
           "date": "Wed, 23 Dec 2026",
           "title": "World: Food & Nutrition Security Update (December 2026)",
           "url": "https://reliefweb.int/report/world/food-nutrition-security-update-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "DTM Somalia: Cross Border Movements - October 2026 (21 December 2026)",
-          "url": "https://reliefweb.int/report/somalia/dtm-somalia-cross-border-movements-october-2026-21-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "DTM Sudan Displacement and Return Snapshot - Update 12 (21 December 2026)",
-          "url": "https://reliefweb.int/report/sudan/dtm-sudan-displacement-and-return-snapshot-update-12-21-december-2026"
-        },
-        {
-          "date": "Tue, 22 Dec 2026",
-          "title": "South Sudan Situation: UNHCR External Update #16 - November 2026",
-          "url": "https://reliefweb.int/report/south-sudan/south-sudan-situation-unhcr-external-update-16-november-2026"
         }
       ],
       "http_status": 200
@@ -157,10 +178,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-28 15:53 UTC",
-      "status": "OFFLINE",
+      "checked_utc": "2026-12-29 14:44 UTC",
+      "status": "ONLINE",
       "items": [],
-      "error": "HTTP Error 304: Not Modified"
+      "http_status": 200
     }
   ]
 }
