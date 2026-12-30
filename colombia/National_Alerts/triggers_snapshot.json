@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-29T14:45:11Z",
-  "generated_label": "2026-12-29 14:45 UTC",
+  "generated_utc": "2026-12-30T13:52:10Z",
+  "generated_label": "2026-12-30 13:52 UTC",
   "operational_config": {
     "active_aa_departments": [
       "La Guajira"
@@ -60,7 +60,7 @@
           "name_es": "SPI-3 Cuantitativo ERA5 — La Guajira (4 municipios foco)",
           "name_en": "ERA5 Quantitative SPI-3 — La Guajira (4 priority municipalities)",
           "threshold": "SPI ≤ −0.5",
-          "value": "Mínimo: -1.22 · Promedio 4 mpios: -0.9",
+          "value": "Mínimo: -1.27 · Promedio 4 mpios: -0.93",
           "status": "MET",
           "url": "https://open-meteo.com/"
         },
@@ -100,7 +100,7 @@
           "name_es": "SPI-3 ERA5 — Umbral de sequía moderada",
           "name_en": "ERA5 SPI-3 — Moderate Drought Threshold",
           "threshold": "SPI ≤ −1.4",
-          "value": "Mínimo 90d observado: -1.22 (promedio: -0.9)",
+          "value": "Mínimo 90d observado: -1.27 (promedio: -0.93)",
           "status": "WATCH",
           "url": "https://open-meteo.com/"
         },
@@ -157,11 +157,11 @@
     "tolima_wildfire": {
       "event_id": "COL-20260815-001",
       "ideam_icv_counts": {
-        "ALTA": 1,
-        "MODERADA": 1,
-        "BAJA": 32
+        "ALTA": 0,
+        "MODERADA": 2,
+        "BAJA": 3
       },
-      "firms_7d_hotspots": 20,
+      "firms_7d_hotspots": 18,
       "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
     },
     "choco_earthquake": {
@@ -242,6 +242,11 @@
     ],
     "reliefweb_updates": [
       {
+        "title": "Pronóstico del desplazamiento forzado en Colombia - Panorama 2026",
+        "date": "Tue, 29 Dec 2026",
+        "url": "https://reliefweb.int/report/colombia/pronostico-del-desplazamiento-forzado-en-colombia-panorama-2026"
+      },
+      {
         "title": "Bolivia: UNICEF Latin America and Caribbean Region Humanitarian Situation Report No. 2 (El Niño Multi-Country Preparedness and Response), 18 September - 11 December 2026",
         "date": "Tue, 29 Dec 2026",
         "url": "https://reliefweb.int/report/bolivia-plurinational-state/unicef-latin-america-and-caribbean-region-humanitarian-situation-report-no-2-el-nino-multi-country-preparedness-and-response-18-september-11-december-2026"
@@ -285,11 +290,6 @@
         "title": "Honduras: El Niño Phenomenon in the Americas Region: Situation Report #3, 18 November 2026",
         "date": "Tue, 22 Dec 2026",
         "url": "https://reliefweb.int/report/honduras/el-nino-phenomenon-americas-region-situation-report-3-18-november-2026"
-      },
-      {
-        "title": "Colombia: Flash Update 01 - Desplazamiento masivo y restricciones a la movilidad en comunidades indígenas de Nuquí (Chocó) - 21 de diciembre de 2026",
-        "date": "Mon, 21 Dec 2026",
-        "url": "https://reliefweb.int/report/colombia/colombia-flash-update-01-desplazamiento-masivo-y-restricciones-la-movilidad-en-comunidades-indigenas-de-nuqui-choco-21-de-diciembre-de-2026"
       }
     ]
   }

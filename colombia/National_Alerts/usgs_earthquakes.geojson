@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-29T14:45:11Z",
+  "generated_utc": "2026-12-30T13:52:10Z",
   "features": [
     {
       "type": "Feature",
@@ -228,19 +228,19 @@
         "id": "us6000uf4v",
         "mag": 5.0,
         "depth_km": 10,
-        "place": "30 km S of Mulatupo, Panama",
+        "place": "21 km ENE of Metetí, Panama",
         "time_utc": "2026-12-02 17:45 UTC",
         "date": "2026-12-02",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf4v",
-        "dist_choco_km": 443.1,
+        "dist_choco_km": 436.9,
         "in_choco_zone": false,
         "is_mainshock": false
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -77.7057,
-          8.6766
+          -77.8028,
+          8.5764
         ]
       }
     },
