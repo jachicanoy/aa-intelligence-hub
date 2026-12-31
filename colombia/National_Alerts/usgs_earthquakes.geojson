@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-30T13:52:10Z",
+  "generated_utc": "2026-12-31T14:05:24Z",
   "features": [
     {
       "type": "Feature",
@@ -549,6 +549,28 @@
         "coordinates": [
           -75.7276,
           3.6939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000ttpd",
+        "mag": 4.3,
+        "depth_km": 98.9,
+        "place": "20 km WNW of La Celia, Colombia",
+        "time_utc": "2026-10-28 15:01 UTC",
+        "date": "2026-10-28",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ttpd",
+        "dist_choco_km": 14.9,
+        "in_choco_zone": true,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.1652,
+          5.0909
         ]
       }
     },
@@ -1297,28 +1319,6 @@
         "coordinates": [
           -80.0513,
           7.5374
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "us6000u1d1",
-        "mag": 4.5,
-        "depth_km": 10,
-        "place": "24 km SSE of Pedasí, Panama",
-        "time_utc": "2026-10-10 06:16 UTC",
-        "date": "2026-10-10",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d1",
-        "dist_choco_km": 485.0,
-        "in_choco_zone": false,
-        "is_mainshock": false
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -79.9147,
-          7.3372
         ]
       }
     },

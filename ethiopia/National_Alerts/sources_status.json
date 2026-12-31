@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-30 13:51 UTC",
+  "checked_utc": "2026-12-31 14:04 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -18,11 +18,6 @@
           "date": "2026-11-05T09:00",
           "title": "[Frost · EXPIRED] Daily minimum temperature is expected below 5 degree Celsius over pocket area of central and Southern highland",
           "url": "https://www.ethiomet.gov.et/api/cap/81ba5f97-e7f0-450e-9ca3-8c5cccac2e1c.xml"
-        },
-        {
-          "date": "2026-07-16T14:00",
-          "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Afar and Gambella Region for three consecutive d",
-          "url": "https://www.ethiomet.gov.et/api/cap/6122cf8f-2b96-4357-aeb8-eb2367238b18.xml"
         },
         {
           "date": "2026-07-07T14:00",
@@ -43,7 +38,7 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -79,7 +74,7 @@
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -115,7 +110,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -126,7 +121,7 @@
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -137,7 +132,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -173,9 +168,19 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-30 13:51 UTC",
+      "checked_utc": "2026-12-31 14:04 UTC",
       "status": "ONLINE",
       "items": [
+        {
+          "date": "Thu, 31 Dec 2026",
+          "title": "WFP Ethiopia Country Brief December 2026",
+          "url": "https://reliefweb.int/report/ethiopia/wfp-ethiopia-country-brief-december-2026"
+        },
+        {
+          "date": "Thu, 31 Dec 2026",
+          "title": "MSF Sudan: Teams adapt medical activities as insecurity intensifies in eastern Sudan",
+          "url": "https://reliefweb.int/report/sudan/msf-sudan-teams-adapt-medical-activities-insecurity-intensifies-eastern-sudan"
+        },
         {
           "date": "Wed, 30 Dec 2026",
           "title": "Sudan: Regional Dashboard RBESA: Refugees and asylum-seekers by country of asylum as of 30 November 2026",
@@ -190,16 +195,6 @@
           "date": "Wed, 30 Dec 2026",
           "title": "Sudan: RBESA: EAC region - Population of Concern to UNHCR - 30 November 2026",
           "url": "https://reliefweb.int/report/sudan/rbesa-eac-region-population-concern-unhcr-30-november-2026"
-        },
-        {
-          "date": "Wed, 30 Dec 2026",
-          "title": "Sudan: RBESA: IGAD region - Population of Concern to UNHCR - 30 November 2026",
-          "url": "https://reliefweb.int/report/sudan/rbesa-igad-region-population-concern-unhcr-30-november-2026"
-        },
-        {
-          "date": "Wed, 30 Dec 2026",
-          "title": "Ethiopia Situation: Population of Concern to UNHCR - 30 November 2026",
-          "url": "https://reliefweb.int/report/ethiopia/ethiopia-situation-population-concern-unhcr-30-november-2026"
         }
       ],
       "http_status": 200
@@ -209,10 +204,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-30 13:51 UTC",
-      "status": "ONLINE",
+      "checked_utc": "2026-12-31 14:04 UTC",
+      "status": "OFFLINE",
       "items": [],
-      "http_status": 200
+      "error": "HTTP Error 304: Not Modified"
     }
   ]
 }
