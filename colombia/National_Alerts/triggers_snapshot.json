@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T14:05:24Z",
-  "generated_label": "2026-12-31 14:05 UTC",
+  "generated_utc": "2027-01-01T14:44:07Z",
+  "generated_label": "2027-01-01 14:44 UTC",
   "operational_config": {
     "active_aa_departments": [
       "La Guajira"
@@ -60,7 +60,7 @@
           "name_es": "SPI-3 Cuantitativo ERA5 — La Guajira (4 municipios foco)",
           "name_en": "ERA5 Quantitative SPI-3 — La Guajira (4 priority municipalities)",
           "threshold": "SPI ≤ −0.5",
-          "value": "Mínimo: -1.25 · Promedio 4 mpios: -0.93",
+          "value": "Mínimo: -1.24 · Promedio 4 mpios: -0.97",
           "status": "MET",
           "url": "https://open-meteo.com/"
         },
@@ -68,7 +68,7 @@
           "name_es": "IDEAM — Pronóstico trimestral & Boletín Agroclimático Nacional",
           "name_en": "IDEAM — 3-Month Forecast & National Agroclimatic Bulletin",
           "threshold": "≥ 40% prob. bajo lo normal",
-          "value": "Validación oficial en boletín IDEAM · Hoy: 13/15 mpios La Guajira en amenaza ALTA ICV",
+          "value": "Validación oficial en boletín IDEAM · Hoy: 14/15 mpios La Guajira en amenaza ALTA ICV",
           "status": "MET",
           "url": "https://www.ideam.gov.co/sala-de-prensa/boletines/Bolet%C3%ADn-agroclim%C3%A1tico-nacional"
         },
@@ -100,7 +100,7 @@
           "name_es": "SPI-3 ERA5 — Umbral de sequía moderada",
           "name_en": "ERA5 SPI-3 — Moderate Drought Threshold",
           "threshold": "SPI ≤ −1.4",
-          "value": "Mínimo 90d observado: -1.25 (promedio: -0.93)",
+          "value": "Mínimo 90d observado: -1.24 (promedio: -0.97)",
           "status": "WATCH",
           "url": "https://open-meteo.com/"
         },
@@ -116,7 +116,7 @@
           "name_es": "Indicador complementario 2: Mesas Técnicas Agroclimáticas (MTA) e IDEAM",
           "name_en": "Complementary Indicator 2: Agroclimatic Technical Committees (MTA) & IDEAM",
           "threshold": "≥ 2 indicadores confirman deterioro",
-          "value": "IDEAM ICV hoy: 13 mpios ALTA en La Guajira · Validación territorial MTA",
+          "value": "IDEAM ICV hoy: 14 mpios ALTA en La Guajira · Validación territorial MTA",
           "status": "MET",
           "url": "https://www.ideam.gov.co/sala-de-prensa/boletines/Bolet%C3%ADn-agroclim%C3%A1tico-nacional"
         }
@@ -159,9 +159,9 @@
       "ideam_icv_counts": {
         "ALTA": 1,
         "MODERADA": 1,
-        "BAJA": 3
+        "BAJA": 4
       },
-      "firms_7d_hotspots": 19,
+      "firms_7d_hotspots": 16,
       "burned_area_note": "60.000–70.000 ha reportadas (Gobernación del Tolima / Defensoría del Pueblo)"
     },
     "choco_earthquake": {

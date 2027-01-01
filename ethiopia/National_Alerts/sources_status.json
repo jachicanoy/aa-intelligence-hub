@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-12-31 14:04 UTC",
+  "checked_utc": "2027-01-01 14:43 UTC",
   "channels": [
     {
       "id": "emi",
       "name": "Ethiopian Meteorology Institute (EMI · CAP 1.2)",
       "category": "National Met",
       "url": "https://www.ethiomet.gov.et/weather-warnings/",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -18,6 +18,11 @@
           "date": "2026-11-05T09:00",
           "title": "[Frost · EXPIRED] Daily minimum temperature is expected below 5 degree Celsius over pocket area of central and Southern highland",
           "url": "https://www.ethiomet.gov.et/api/cap/81ba5f97-e7f0-450e-9ca3-8c5cccac2e1c.xml"
+        },
+        {
+          "date": "2026-07-16T14:00",
+          "title": "[Heat wave · EXPIRED] Daily maximum temperatures above 36°C are expected across the Afar and Gambella Region for three consecutive d",
+          "url": "https://www.ethiomet.gov.et/api/cap/6122cf8f-2b96-4357-aeb8-eb2367238b18.xml"
         },
         {
           "date": "2026-07-07T14:00",
@@ -38,43 +43,17 @@
       "name": "Ethiopian DRM Commission (EDRMC · Bulletins)",
       "category": "National DRM",
       "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin",
-      "checked_utc": "2026-12-31 14:04 UTC",
-      "status": "ONLINE",
-      "items": [
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin November 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-november-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin October 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-october-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin September 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-september-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin August 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-august-2025"
-        },
-        {
-          "date": "2025",
-          "title": "EDRMC Bulletin: Ew English Monthly Bulletin July 2025",
-          "url": "https://edrmc.gov.et/early-warning-response/bulletins/monthly-english-bulletin/2025/ew-english-monthly-bulletin-july-2025"
-        }
-      ],
-      "http_status": 200
+      "checked_utc": "2027-01-01 14:43 UTC",
+      "status": "OFFLINE",
+      "items": [],
+      "error": "<urlopen error timed out>"
     },
     {
       "id": "mowe",
       "name": "Ministry of Water and Energy (MoWE · Hydro-Met PDFs)",
       "category": "National Hydrology",
       "url": "https://mowe.gov.et/en/resource_types/water-resource-management-documents--1",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -110,7 +89,7 @@
       "name": "Ethiopian Public Health Institute (EPHI)",
       "category": "National Health",
       "url": "https://ephi.gov.et/",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -121,7 +100,7 @@
       "name": "ICPAC / IGAD Regional Climate Center",
       "category": "Regional Climate",
       "url": "https://www.icpac.net/",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [],
       "http_status": 200,
@@ -132,7 +111,7 @@
       "name": "IFRC GO / Ethiopian Red Cross (ERCS)",
       "category": "Humanitarian",
       "url": "https://goadmin.ifrc.org/api/v2/event/?countries__in=65&limit=5&ordering=-disaster_start_date",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -168,7 +147,7 @@
       "name": "OCHA ReliefWeb Ethiopia RSS",
       "category": "Humanitarian",
       "url": "https://reliefweb.int/updates/rss.xml?country=87",
-      "checked_utc": "2026-12-31 14:04 UTC",
+      "checked_utc": "2027-01-01 14:43 UTC",
       "status": "ONLINE",
       "items": [
         {
@@ -204,10 +183,10 @@
       "name": "The Ethiopian Reporter (Press RSS)",
       "category": "Verified Press",
       "url": "https://www.thereporterethiopia.com/feed/",
-      "checked_utc": "2026-12-31 14:04 UTC",
-      "status": "OFFLINE",
+      "checked_utc": "2027-01-01 14:43 UTC",
+      "status": "ONLINE",
       "items": [],
-      "error": "HTTP Error 304: Not Modified"
+      "http_status": 200
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2026-12-31T14:05:24Z",
+  "generated_utc": "2027-01-01T14:44:07Z",
   "features": [
     {
       "type": "Feature",
@@ -162,19 +162,19 @@
         "id": "us6000uhd0",
         "mag": 4.5,
         "depth_km": 10,
-        "place": "59 km W of Pizarro, Colombia",
+        "place": "63 km W of Pizarro, Colombia",
         "time_utc": "2026-12-09 22:28 UTC",
         "date": "2026-12-09",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhd0",
-        "dist_choco_km": 185.0,
+        "dist_choco_km": 189.6,
         "in_choco_zone": true,
         "is_mainshock": false
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -77.8978,
-          4.9871
+          -77.9392,
+          4.9526
         ]
       }
     },
