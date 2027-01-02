@@ -1,7 +1,29 @@
 {
   "type": "FeatureCollection",
-  "generated_utc": "2027-01-01T14:44:07Z",
+  "generated_utc": "2027-01-02T13:15:48Z",
   "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "us7000u9t8",
+        "mag": 4.5,
+        "depth_km": 142.3,
+        "place": "8 km SSE of Piedecuesta, Colombia",
+        "time_utc": "2027-01-01 21:16 UTC",
+        "date": "2027-01-01",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t8",
+        "dist_choco_km": 415.5,
+        "in_choco_zone": false,
+        "is_mainshock": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.0178,
+          6.9137
+        ]
+      }
+    },
     {
       "type": "Feature",
       "properties": {
@@ -1297,28 +1319,6 @@
         "coordinates": [
           -80.0295,
           7.2885
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "us6000u1d2",
-        "mag": 4.9,
-        "depth_km": 10,
-        "place": "2 km WNW of Pedasí, Panama",
-        "time_utc": "2026-10-10 06:18 UTC",
-        "date": "2026-10-10",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1d2",
-        "dist_choco_km": 509.8,
-        "in_choco_zone": false,
-        "is_mainshock": false
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -80.0513,
-          7.5374
         ]
       }
     },

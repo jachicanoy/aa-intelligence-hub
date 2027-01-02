@@ -1,198 +1,177 @@
 {
-  "last_run_utc": "2027-01-01T14:44:07Z",
+  "last_run_utc": "2027-01-02T13:15:48Z",
   "source": "IDEAM (bart.ideam.gov.co/ospa/Alertas/modelos)",
   "note": "Capas oficiales de amenaza/alerta temprana (NO son eventos confirmados WMO-No. 1150).",
   "counts": {
-    "incendios": 465,
-    "deslizamientos": 108,
-    "hidrologia": 60
+    "incendios": 414,
+    "deslizamientos": 118,
+    "hidrologia": 72
   },
   "fecha_ejecucion": {
-    "incendios": "31/12/2026",
-    "deslizamientos": "31/12/2026"
+    "incendios": "01/01/2027",
+    "deslizamientos": "01/01/2027"
   },
   "focus_summary": {
     "incendios_by_dept": {
       "ATLANTICO": {
-        "ALTA": 13,
-        "MODERADA": 4,
-        "BAJA": 0
+        "ALTA": 1,
+        "MODERADA": 12,
+        "BAJA": 5
       },
       "CESAR": {
-        "ALTA": 13,
-        "MODERADA": 12,
-        "BAJA": 0
+        "ALTA": 4,
+        "MODERADA": 9,
+        "BAJA": 12
       },
       "CHOCO": {
-        "ALTA": 7,
-        "MODERADA": 0,
+        "ALTA": 5,
+        "MODERADA": 2,
         "BAJA": 2
       },
       "LA GUAJIRA": {
-        "ALTA": 14,
-        "MODERADA": 0,
-        "BAJA": 1
+        "ALTA": 1,
+        "MODERADA": 13,
+        "BAJA": 0
       },
       "MAGDALENA": {
-        "ALTA": 27,
-        "MODERADA": 2,
-        "BAJA": 1
+        "ALTA": 19,
+        "MODERADA": 9,
+        "BAJA": 2
       },
       "TOLIMA": {
-        "ALTA": 1,
-        "MODERADA": 1,
-        "BAJA": 4
+        "ALTA": 0,
+        "MODERADA": 2,
+        "BAJA": 2
       }
     },
     "tolima_icv": [
-      {
-        "municipio": "NATAGAIMA",
-        "cod_dane": "73483",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
       {
         "municipio": "ALPUJARRA",
         "cod_dane": "73024",
         "nivel": "MODERADA",
         "texto": "MODERADA",
-        "fecha": "31/12/2026"
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "NATAGAIMA",
+        "cod_dane": "73483",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
       },
       {
         "municipio": "DOLORES",
         "cod_dane": "73236",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "ESPINAL",
-        "cod_dane": "73268",
-        "nivel": "BAJA",
-        "texto": "BAJA",
-        "fecha": "31/12/2026"
+        "fecha": "01/01/2027"
       },
       {
         "municipio": "PRADO",
         "cod_dane": "73563",
         "nivel": "BAJA",
         "texto": "BAJA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "VALLE DE SAN JUAN",
-        "cod_dane": "73854",
-        "nivel": "BAJA",
-        "texto": "BAJA",
-        "fecha": "31/12/2026"
+        "fecha": "01/01/2027"
       }
     ],
     "guajira_icv": [
-      {
-        "municipio": "ALBANIA",
-        "cod_dane": "44035",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "BARRANCAS",
-        "cod_dane": "44078",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "DIBULLA",
-        "cod_dane": "44090",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "DISTRACCIÓN",
-        "cod_dane": "44098",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "EL MOLINO",
-        "cod_dane": "44110",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "FONSECA",
-        "cod_dane": "44279",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "HATONUEVO",
-        "cod_dane": "44378",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "LA JAGUA DEL PILAR",
-        "cod_dane": "44420",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "MAICAO",
-        "cod_dane": "44430",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "RIOHACHA",
-        "cod_dane": "44001",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "SAN JUAN DEL CESAR",
-        "cod_dane": "44650",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
       {
         "municipio": "URIBIA",
         "cod_dane": "44847",
         "nivel": "ALTA",
         "texto": "ALTA",
-        "fecha": "31/12/2026"
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "ALBANIA",
+        "cod_dane": "44035",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "BARRANCAS",
+        "cod_dane": "44078",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "DIBULLA",
+        "cod_dane": "44090",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "DISTRACCIÓN",
+        "cod_dane": "44098",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "EL MOLINO",
+        "cod_dane": "44110",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "FONSECA",
+        "cod_dane": "44279",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "HATONUEVO",
+        "cod_dane": "44378",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "LA JAGUA DEL PILAR",
+        "cod_dane": "44420",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "MAICAO",
+        "cod_dane": "44430",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "RIOHACHA",
+        "cod_dane": "44001",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
+      },
+      {
+        "municipio": "SAN JUAN DEL CESAR",
+        "cod_dane": "44650",
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
       },
       {
         "municipio": "URUMITA",
         "cod_dane": "44855",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
       },
       {
         "municipio": "VILLANUEVA",
         "cod_dane": "44874",
-        "nivel": "ALTA",
-        "texto": "ALTA",
-        "fecha": "31/12/2026"
-      },
-      {
-        "municipio": "MANAURE",
-        "cod_dane": "44560",
-        "nivel": "BAJA",
-        "texto": "BAJA",
-        "fecha": "31/12/2026"
+        "nivel": "MODERADA",
+        "texto": "MODERADA",
+        "fecha": "01/01/2027"
       }
     ]
   }
